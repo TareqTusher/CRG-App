@@ -1,0 +1,52 @@
+name: crg_flutter_app
+description: A new Flutter project.
+
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ">=2.16.2 <3.0.0"
+
+dependencies:
+  cupertino_icons: ^1.0.2
+  flutter:
+    sdk: flutter
+  get: ^4.6.5
+  flutter_localizations:
+    sdk: flutter
+
+dev_dependencies:
+
+  flutter_lints: ^1.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+
+  uses-material-design: true
+  # assets:
+  #   - images/a_dot_burr.jpeg
+  #   - images/a_dot_ham.jpeg
+
+  fonts:
+    - family: Poppins
+      fonts:
+        - asset: assets/fonts/text/Poppins-Black.ttf
+        - asset: assets/fonts/text/Poppins-BlackItalic.ttf
+        - asset: assets/fonts/text/Poppins-Bold.ttf
+        - asset: assets/fonts/text/Poppins-BoldItalic.ttf
+        - asset: assets/fonts/text/Poppins-ExtraBold.ttf
+        - asset: assets/fonts/text/Poppins-ExtraBoldItalic.ttf
+        - asset: assets/fonts/text/Poppins-ExtraLight.ttf
+        - asset: assets/fonts/text/Poppins-ExtraLightItalic.ttf
+        - asset: assets/fonts/text/Poppins-Italic.ttf
+        - asset: assets/fonts/text/Poppins-Light.ttf
+        - asset: assets/fonts/text/Poppins-LightItalic.ttf
+        - asset: assets/fonts/text/Poppins-Medium.ttf
+        - asset: assets/fonts/text/Poppins-MediumItalic.ttf
+        - asset: assets/fonts/text/Poppins-Regular.ttf
+        - asset: assets/fonts/text/Poppins-SemiBold.ttf
+        - asset: assets/fonts/text/Poppins-SemiBoldItalic.ttf
+        - asset: assets/fonts/text/Poppins-Thin.ttf
+        - asset: assets/fonts/text/Poppins-ThinItalic.ttf
