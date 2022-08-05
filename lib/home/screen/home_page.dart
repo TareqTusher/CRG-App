@@ -47,13 +47,15 @@ class _HomePageState extends State<HomePage> {
             kH16sizedBox,
             const CustomElevatedButton(label: 'label'),
             kH16sizedBox,
-            IntrinsicWidth(
-              child: CustomElevatedButton(
-                label: 'label',
-                isTextButton: true,
-                onPressed: () {},
-                textStyle: subTitleTextStyle(cPrimaryColor),
-              ),
+            Row(
+              children: [
+                CustomElevatedButton(
+                  label: 'label',
+                  isTextButton: true,
+                  onPressed: () {},
+                  textStyle: subTitleTextStyle(cPrimaryColor),
+                ),
+              ],
             ),
             kH16sizedBox,
             CustomElevatedButton(
@@ -66,14 +68,17 @@ class _HomePageState extends State<HomePage> {
             kH16sizedBox,
             CustomElevatedButton(label: 'label', onPressed: () {}),
             kH16sizedBox,
-            CustomElevatedButton(
-              label: 'label',
-              onPressed: () {},
-              isCircularHead: true,
-              buttonColor: cWarningColor,
-              textStyle: bodyTextStyle(cWhiteColor),
-              buttonHeight: kSmallButtonHeight,
-              buttonWidth: w10 * 10,
+            Row(
+              children: [
+                CustomElevatedButton(
+                  label: 'label',
+                  onPressed: () {},
+                  buttonColor: cWarningColor,
+                  isSmall: true,
+                  textStyle: bodyTextStyle(cWhiteColor),
+                  buttonWidth: w10 * 10,
+                ),
+              ],
             ),
           ],
         ),
