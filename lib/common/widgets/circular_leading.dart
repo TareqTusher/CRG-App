@@ -16,11 +16,11 @@ class CircularLeading extends StatelessWidget {
       child: Container(
         height: kCircleLeadingDiameter,
         width: kCircleLeadingDiameter,
-        color: cPrimaryColor.withOpacity(.2),
+        color: cPrimaryColor,
         child: (image == null)
             ? Icon(
                 icon,
-                color: cGrey1Color,
+                color: cWhiteColor,
                 size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
               )
             : CircleAvatar(
