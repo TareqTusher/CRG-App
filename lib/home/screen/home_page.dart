@@ -1,3 +1,5 @@
+import 'package:crg_flutter_app/common/widgets/buttons/custom_icon_button.dart';
+import 'package:crg_flutter_app/common/widgets/buttons/custom_text_button.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 import 'package:crg_flutter_app/utils/utility_functions.dart';
 
@@ -24,9 +26,15 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: Text('title'),
       ),
-      body: Text(
-        'You have pushed the button this many times: $_counter',
-        style: h1TextStyle(cPrimaryColor),
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            CustomTextButton(onPressed: () {}, text: 'See all'),
+            CustomIconButton(onPressed: () {}, icon: Icons.search),
+          ],
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
