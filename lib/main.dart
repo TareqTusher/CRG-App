@@ -58,6 +58,7 @@ class MyApp extends StatelessWidget {
         //* app theme
         theme: ThemeData(
           shadowColor: cWhiteColor,
+          splashColor: cGrey2Color,
           primaryColor: cPrimaryColor,
           scaffoldBackgroundColor: cWhiteColor,
           fontFamily: ksPoppins,
