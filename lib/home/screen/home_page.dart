@@ -27,6 +27,7 @@ class _HomePageState extends State<HomePage> {
       body: Column(
         children: [
           CommonItemContainer(
+            isNew: true,
             leading: CircularLeading(),
             title: 'title',
             subtitle: 'subtitle',

@@ -10,6 +10,7 @@ class CommonItemContainer extends StatelessWidget {
     this.trailing,
     this.itemColor = cWhiteColor,
     this.borderColor = cWhiteColor,
+    this.isNew = false,
     this.textStyle,
   }) : super(key: key);
 
@@ -18,6 +19,7 @@ class CommonItemContainer extends StatelessWidget {
   final Widget? leading, trailing;
   final Color itemColor, borderColor;
   final TextStyle? textStyle;
+  final bool isNew;
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +42,13 @@ class CommonItemContainer extends StatelessWidget {
                 if (leading != null)
                   Padding(
                     padding: const EdgeInsets.only(right: kSmallPaddingUnit * 3),
-                    child: leading!,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        leading!,
+                        if (isNew) const CircleAvatar(backgroundColor: cPrimaryColor, radius: kDotIndicatorDiameter * .5),
+                      ],
+                    ),
                   ),
                 Expanded(
                   child: Column(

@@ -88,3 +88,5 @@ const int k5LinesInputLength = 250;
 
 const double kCommonElevation = 0;
 const double kDialogTitleContainerHeight = 35;
+
+const double kDotIndicatorDiameter = 8;
