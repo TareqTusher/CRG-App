@@ -40,19 +40,34 @@ class CustomButton extends StatelessWidget {
             : RoundedRectangleBorder(
                 borderRadius: isSmall ? kCircularHeadedButtonBorderRadius : k10BorderRadius,
               ),
-        backgroundColor: isTextButton ? cWhiteColor : ((onPressed == null) ? cGrey3Color : buttonColor),
+        backgroundColor: (isTextButton || label is IconData)
+            ? cTransparentColor
+            : (onPressed == null)
+                ? cGrey3Color
+                : buttonColor,
         splashFactory: InkSplash.splashFactory,
-        side: BorderSide(color: isTextButton ? cWhiteColor : ((onPressed == null) ? cGrey3Color : (borderColor ?? buttonColor)), width: 1),
+        side: BorderSide(
+            color: (isTextButton || label is IconData)
+                ? cTransparentColor
+                : (onPressed == null)
+                    ? cGrey3Color
+                    : (borderColor ?? buttonColor),
+            width: 1),
       ).copyWith(overlayColor: MaterialStateProperty.all(cGrey1Color.withOpacity(.2))),
       child: Container(
-        constraints: (isTextButton || isSmall) ? null : const BoxConstraints(maxWidth: kButtonMaxWidth, minWidth: kButtonHeight),
+        constraints: (isTextButton || isSmall)
+            ? null
+            : BoxConstraints(
+                maxWidth: (label is IconData) ? kButtonHeight : kButtonMaxWidth,
+                minWidth: kButtonHeight,
+              ),
         height: (isTextButton || isSmall) ? null : buttonHeight,
         child: Center(
           child: label is String
               ? Text(
                   label,
                   textAlign: TextAlign.center,
-                  style: isTextButton ? captionTextStyle(cPrimaryColor) : (textStyle ?? ((onPressed == null) ? subTitleTextStyle(cGrey1Color) : subTitleTextStyle(cWhiteColor))),
+                  style: textStyle ?? (isTextButton ? captionTextStyle(cPrimaryColor) : ((onPressed == null) ? subTitleTextStyle(cGrey1Color) : subTitleTextStyle(cWhiteColor))),
                 )
               : Icon(
                   label,
