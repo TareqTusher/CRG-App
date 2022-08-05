@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/common/widgets/alert_dialogs/custom_alert_dialog.dart';
 import 'package:crg_flutter_app/utils/utility_functions.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
@@ -24,64 +25,22 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: Text('title'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                CustomButton(
-                  onPressed: () {},
-                  label: 'See all',
-                  isTextButton: true,
-                  textStyle: captionTextStyle(cPrimaryColor),
+      body: Row(
+        children: [
+          CustomButton(
+            label: Icons.search,
+            buttonColor: cTransparentColor,
+            onPressed: () {
+              showAlertDialog(
+                context: context,
+                child: CustomAlertDialog(
+                  addContent: Text('kfjsfk'),
+                  onClose: () => Get.back(),
                 ),
-              ],
-            ),
-            CustomButton(
-              label: Icons.search,
-              buttonColor: cTransparentColor,
-              onPressed: () {},
-            ),
-            kH16sizedBox,
-            const CustomButton(label: 'label'),
-            kH16sizedBox,
-            Row(
-              children: [
-                CustomButton(
-                  label: 'label',
-                  isTextButton: true,
-                  onPressed: () {},
-                  textStyle: subTitleTextStyle(cPrimaryColor),
-                ),
-              ],
-            ),
-            kH16sizedBox,
-            CustomButton(
-              label: 'label',
-              buttonColor: cWhiteColor,
-              borderColor: cPrimaryColor,
-              onPressed: () {},
-              textStyle: subTitleTextStyle(cPrimaryColor),
-            ),
-            kH16sizedBox,
-            CustomButton(label: 'label', onPressed: () {}),
-            kH16sizedBox,
-            Row(
-              children: [
-                CustomButton(
-                  label: 'label',
-                  onPressed: () {},
-                  buttonColor: cWarningColor,
-                  isSmall: true,
-                  textStyle: bodyTextStyle(cWhiteColor),
-                  buttonWidth: w10 * 10,
-                ),
-              ],
-            ),
-          ],
-        ),
+              );
+            },
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
