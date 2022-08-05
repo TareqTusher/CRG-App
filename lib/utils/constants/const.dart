@@ -69,6 +69,7 @@ const double kSmallDeviceSizeLimit = 950;
 //* padding for different component
 const double k8Padding = 8.0;
 const double kHorizontalPadding = 20.0;
+const double kSmallPaddingUnit = 4.0;
 
 //* empty sized box with only width
 const kEmptySizedBox = SizedBox();

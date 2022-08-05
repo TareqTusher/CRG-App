@@ -1,3 +1,5 @@
+import 'package:crg_flutter_app/common/widgets/cards/circular_leading.dart';
+import 'package:crg_flutter_app/common/widgets/cards/custom_list_tile.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 import 'package:crg_flutter_app/utils/utility_functions.dart';
 
@@ -21,12 +23,31 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     heightWidthKeyboardValue(context);
     return Scaffold(
+      backgroundColor: cGrey1Color,
       appBar: AppBar(
         title: Text('title'),
       ),
-      body: Text(
-        'You have pushed the button this many times: $_counter',
-        style: h1TextStyle(cPrimaryColor),
+      body: Column(
+        children: [
+          CommonItemContainer(
+            leading: CircularLeading(),
+            title: 'title',
+            subtitle: 'subtitle',
+            trailing: ClipOval(
+              child: TextButton(
+                onPressed: () {},
+                child: Padding(
+                  padding: const EdgeInsets.all(k8Padding),
+                  child: Icon(
+                    Icons.arrow_back,
+                    size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
+                    color: cGrey1Color,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
