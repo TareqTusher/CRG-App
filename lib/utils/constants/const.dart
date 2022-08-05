@@ -32,6 +32,7 @@ const int kMinNameLength = 4;
 const int kOTPLength = 4;
 
 BorderRadius k10BorderRadius = BorderRadius.circular(10);
+BorderRadius k8BorderRadius = BorderRadius.circular(8);
 BorderRadius kCircularHeadedButtonBorderRadius = BorderRadius.circular(100);
 
 //* info:: box border
@@ -87,3 +88,5 @@ const int k5LinesInputLength = 250;
 
 const double kCommonElevation = 0;
 const double kDialogTitleContainerHeight = 35;
+
+const double h10 = 10;

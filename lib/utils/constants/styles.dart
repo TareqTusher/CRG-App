@@ -32,3 +32,11 @@ TextStyle captionTextStyle(Color color) {
   return TextStyle(
       fontFamily: ksPoppins, fontWeight: FontWeight.w400, fontSize: kFontSize12, height: height > kSmallDeviceSizeLimit ? kFontSize16 : (kFontSize16 - 2), color: color);
 }
+
+//* info: remove extra padding from TextButton
+ButtonStyle? kTextButtonStyle = TextButton.styleFrom(
+  padding: EdgeInsets.zero,
+  minimumSize: Size.zero,
+  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+  splashFactory: InkSplash.splashFactory,
+);
