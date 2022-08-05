@@ -23,7 +23,6 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     heightWidthKeyboardValue(context);
     return Scaffold(
-      backgroundColor: cGrey1Color,
       appBar: AppBar(
         title: Text('title'),
       ),
@@ -35,6 +34,7 @@ class _HomePageState extends State<HomePage> {
             subtitle: 'subtitle',
             trailing: ClipOval(
               child: TextButton(
+                style: kTextButtonStyle,
                 onPressed: () {},
                 child: Padding(
                   padding: const EdgeInsets.all(k8Padding),

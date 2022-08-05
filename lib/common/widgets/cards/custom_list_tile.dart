@@ -32,6 +32,7 @@ class CommonItemContainer extends StatelessWidget {
       child: ClipRRect(
         borderRadius: k10BorderRadius,
         child: TextButton(
+          style: kTextButtonStyle,
           onPressed: () {},
           child: Padding(
             padding: const EdgeInsets.all(kSmallPaddingUnit * 3),
