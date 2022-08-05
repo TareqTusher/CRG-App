@@ -16,9 +16,9 @@ class CustomTextButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: k8BorderRadius,
-      onTap: onPressed,
+    return TextButton(
+      style: kTextButtonStyle,
+      onPressed: onPressed,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: k8Padding, vertical: kSmallPaddingUnit),
         child: Text(

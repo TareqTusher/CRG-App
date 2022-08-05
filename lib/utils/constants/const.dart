@@ -13,6 +13,7 @@ const double kSmallListItemHeight = 56.0;
 const double kInfoButtonHeight = 56.0;
 
 const double kButtonHeight = 48.0;
+const double kSmallButtonHeight = 32.0;
 const double kButtonMaxWidth = 200.0;
 
 const double kAlertDialogMinHeight = 340.0;
@@ -91,3 +92,4 @@ const double kCommonElevation = 0;
 const double kDialogTitleContainerHeight = 35;
 
 const double h10 = 10;
+const double w10 = 10;

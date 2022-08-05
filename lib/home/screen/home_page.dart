@@ -1,7 +1,5 @@
-import 'package:crg_flutter_app/common/widgets/buttons/custom_icon_button.dart';
-import 'package:crg_flutter_app/common/widgets/buttons/custom_text_button.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
 import 'package:crg_flutter_app/utils/utility_functions.dart';
+import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);
@@ -28,11 +26,37 @@ class _HomePageState extends State<HomePage> {
       ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: Column(
           children: [
-            CustomTextButton(onPressed: () {}, text: 'See all'),
-            CustomIconButton(onPressed: () {}, icon: Icons.search),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CustomTextButton(onPressed: () {}, text: 'See all'),
+                CustomIconButton(onPressed: () {}, icon: Icons.search),
+              ],
+            ),
+            const CustomElevatedButton(label: 'label'),
+            kH16sizedBox,
+            CustomElevatedButton(label: 'label', buttonColor: cWarningColor, onPressed: () {}),
+            kH16sizedBox,
+            CustomElevatedButton(
+              label: 'label',
+              buttonColor: cWhiteColor,
+              borderColor: cPrimaryColor,
+              onPressed: () {},
+              textStyle: subTitleTextStyle(cPrimaryColor),
+            ),
+            kH16sizedBox,
+            CustomElevatedButton(label: 'label', onPressed: () {}),
+            kH16sizedBox,
+            CustomElevatedButton(
+              label: 'label',
+              onPressed: () {},
+              isCircularHead: true,
+              textStyle: bodyTextStyle(cWhiteColor),
+              buttonHeight: kSmallButtonHeight,
+              buttonWidth: w10 * 10,
+            ),
           ],
         ),
       ),
