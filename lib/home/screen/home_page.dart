@@ -1,5 +1,5 @@
-
-import 'package:crg_flutter_app/common/utils/constants/imports.dart';
+import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/utils/utility_functions.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);
@@ -19,24 +19,14 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    heightWidthKeyboardValue(context);
     return Scaffold(
       appBar: AppBar(
         title: Text('title'),
       ),
-      body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            Text(
-              'You have pushed the button this many times:',
-              style: titleTextStyle(cWhiteColor),
-            ),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headline4,
-            ),
-          ],
-        ),
+      body: Text(
+        'You have pushed the button this many times: $_counter',
+        style: h1TextStyle(cPrimaryColor),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,

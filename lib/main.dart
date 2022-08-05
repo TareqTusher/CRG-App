@@ -1,8 +1,5 @@
-
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:get/get.dart';
+import 'package:crg_flutter_app/common/controllers/binder_controller.dart';
+import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 // const AndroidNotificationChannel channel = AndroidNotificationChannel(
 //   'high_importance_channel',
@@ -59,11 +56,18 @@ class MyApp extends StatelessWidget {
         ],
         debugShowCheckedModeBanner: false,
         //* app theme
-        // theme: themeData,
-        // initialRoute: krSplashScreen,
-        // getPages: routes,
-        // initialBinding: BinderController(),
-        // defaultTransition: Transition.rightToLeft,
+        theme: ThemeData(
+          shadowColor: cWhiteColor,
+          primaryColor: cPrimaryColor,
+          scaffoldBackgroundColor: cWhiteColor,
+          fontFamily: ksPoppins,
+          inputDecorationTheme: const InputDecorationTheme(),
+          dialogBackgroundColor: cWhiteColor,
+        ),
+        initialRoute: krHome,
+        getPages: routes,
+        initialBinding: BinderController(),
+        defaultTransition: Transition.rightToLeft,
       ),
     );
     //   });

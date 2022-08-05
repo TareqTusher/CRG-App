@@ -1,0 +1,12 @@
+export 'package:flutter/material.dart';
+export 'package:flutter/services.dart';
+export 'package:get/get.dart';
+export 'package:flutter_localizations/flutter_localizations.dart';
+export 'dart:async';
+export 'package:get/get.dart';
+export 'package:crg_flutter_app/utils/constants/strings.dart';
+export 'package:crg_flutter_app/utils/constants/colors.dart';
+export 'package:crg_flutter_app/utils/constants/styles.dart';
+export 'package:crg_flutter_app/utils/constants/const.dart';
+export 'package:crg_flutter_app/home/screen/home_page.dart';
+export 'package:crg_flutter_app/utils/constants/routes.dart';

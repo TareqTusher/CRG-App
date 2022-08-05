@@ -1,4 +1,4 @@
-import 'package:crg_flutter_app/common/utils/constants/imports.dart';
+import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 //* device height and width
 double height = 0.0;
@@ -55,7 +55,6 @@ const double kIconSize24 = 24;
 const double kIconSize32 = 32;
 const double kIconSize28 = 28;
 
-
 const double kUploadingImageDiameter = 44;
 const double kMoreProfileItemHeight = 136;
 const double kProfileInfoUpperContainerHeight = 180;
@@ -65,7 +64,7 @@ const double kRelatedImageDiameter = 156;
 const double kUploadImageContainerHeight = 128;
 
 //* size limit comparison constant
-const double kSmallDeviceSizeLimit = 750;
+const double kSmallDeviceSizeLimit = 950;
 
 //* padding for different component
 const double k8Padding = 8.0;
@@ -83,30 +82,8 @@ const kH16sizedBox = SizedBox(height: k8Padding * 2);
 const kH20sizedBox = SizedBox(height: k8Padding * 5);
 const kH24sizedBox = SizedBox(height: k8Padding * 6);
 
-
-//! old data
-
-const double kOvalBorderRadius = 90;
-
-const double kMoreCardHeight = 56;
-const double kLargeListItemHeight = 70;
-const double kHomeAppBarSize = 50;
-const double kAppBarSize = 80;
-const double kSideBarWidth = 120;
-
 const int k1LineInputLength = 160;
 const int k5LinesInputLength = 250;
 
-const double kAlertDialogMaxWidth = 820;
-const double kAuthContainerMaxWidth = 700;
-
-const double kDialogTitleContainerHeight = 35;
-
-const double kProfileImageSize = 110;
-
-
-const double kMaxPhoneWidth = 768;
-const double kMaxTabletWidth = 992;
-
-//* elevation for different component
 const double kCommonElevation = 0;
+const double kDialogTitleContainerHeight = 35;

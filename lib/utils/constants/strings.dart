@@ -1,4 +1,4 @@
-import 'package:crg_flutter_app/common/utils/constants/imports.dart';
+import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 //* begin::  string
 
