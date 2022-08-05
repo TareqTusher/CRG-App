@@ -34,4 +34,4 @@ ButtonStyle? kTextButtonStyle = TextButton.styleFrom(
   minimumSize: Size.zero,
   tapTargetSize: MaterialTapTargetSize.shrinkWrap,
   splashFactory: InkSplash.splashFactory,
-);
+).copyWith(overlayColor: MaterialStateProperty.all(cGrey1Color.withOpacity(.2)));
