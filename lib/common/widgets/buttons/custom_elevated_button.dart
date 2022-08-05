@@ -1,80 +1,65 @@
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class CustomElevatedButton extends StatelessWidget {
-  final String label;
+  final dynamic label;
   final GestureTapCallback? onPressed;
-  final double? buttonWidth;
-  final double? buttonHeight;
+  final double? buttonWidth, buttonHeight;
   final Color buttonColor;
-  final Color? borderColor;
-  final bool isButtonInPopUp, isCircularHead, autoFocus, isPadding;
+  final Color? borderColor, iconColor;
+  final bool isButtonInPopUp, isCircularHead, autoFocus, isTextButton;
   final IconData? labelIcon;
   final TextStyle? textStyle;
 
   const CustomElevatedButton(
       {Key? key,
       this.buttonColor = cPrimaryColor,
+      this.iconColor = cGrey1Color,
       this.borderColor,
       required this.label,
       this.onPressed,
       this.buttonWidth,
       this.labelIcon,
-      this.buttonHeight,
+      this.buttonHeight = kButtonHeight,
       this.isCircularHead = false,
       this.isButtonInPopUp = true,
       this.autoFocus = false,
-      this.isPadding = false,
+      this.isTextButton = false,
       this.textStyle})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return Center(
-      child: ElevatedButton(
+    return Container(
+      constraints: isTextButton ? null : const BoxConstraints(maxWidth: kButtonMaxWidth, minWidth: kButtonHeight),
+      height: isTextButton ? null : buttonHeight,
+      child: OutlinedButton(
         onPressed: onPressed,
-        style: ButtonStyle(
-          elevation: MaterialStateProperty.all(0),
-          padding: MaterialStateProperty.all(EdgeInsets.zero),
-          minimumSize: MaterialStateProperty.all(Size.zero),
+        style: TextButton.styleFrom(
+          padding: isTextButton ? const EdgeInsets.symmetric(horizontal: kSmallPaddingUnit * 3, vertical: k8Padding) : EdgeInsets.zero,
+          minimumSize: Size.zero,
           tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          shape: MaterialStateProperty.resolveWith<OutlinedBorder?>((Set<MaterialState> states) {
-            if (states.contains(MaterialState.disabled)) {
-              return RoundedRectangleBorder(
-                borderRadius: isCircularHead ? kCircularHeadedButtonBorderRadius : k10BorderRadius,
-                side: const BorderSide(color: cGrey3Color, width: 1),
-              );
-            }
-            return RoundedRectangleBorder(
-              borderRadius: isCircularHead ? kCircularHeadedButtonBorderRadius : k10BorderRadius,
-              side: BorderSide(color: borderColor ?? buttonColor, width: 1),
-            );
-          }),
-          backgroundColor: MaterialStateProperty.resolveWith<Color>((Set<MaterialState> states) {
-            if (states.contains(MaterialState.disabled)) {
-              return cGrey3Color;
-            }
-            return buttonColor;
-          }),
-          splashFactory: InkRipple.splashFactory,
+          shape: (label is IconData)
+              ? const CircleBorder()
+              : RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12),
+                ),
+          backgroundColor: isTextButton ? cWhiteColor : ((onPressed == null) ? cGrey3Color : buttonColor),
+          splashFactory: InkSplash.splashFactory,
+          // elevation: kCommonElevation,
+          side: BorderSide(color: isTextButton ? cWhiteColor : ((onPressed == null) ? cGrey3Color : (borderColor ?? buttonColor)), width: 1),
         ),
-        child: Container(
-          constraints: BoxConstraints(maxWidth: width * .5),
-          height: buttonHeight ?? kButtonHeight,
-          width: buttonWidth ?? width,
-          child: Center(
-            child: Text(
-              label,
-              textAlign: TextAlign.center,
-              style: textStyle ??
-                  MaterialStateTextStyle.resolveWith((Set<MaterialState> states) {
-                    if (states.contains(MaterialState.disabled)) {
-                      return subTitleTextStyle(cGrey1Color);
-                    }
-                    return subTitleTextStyle(cWhiteColor);
-                  }),
-              // style:
-            ),
-          ),
+        child: Center(
+          child: label is String
+              ? Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: isTextButton ? captionTextStyle(cPrimaryColor) : (textStyle ?? ((onPressed == null) ? subTitleTextStyle(cGrey1Color) : subTitleTextStyle(cWhiteColor))),
+                )
+              : Icon(
+                  label,
+                  color: iconColor,
+                  size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
+                ),
         ),
       ),
     );

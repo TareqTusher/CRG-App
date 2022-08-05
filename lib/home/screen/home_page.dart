@@ -31,13 +31,30 @@ class _HomePageState extends State<HomePage> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                CustomTextButton(onPressed: () {}, text: 'See all'),
-                CustomIconButton(onPressed: () {}, icon: Icons.search),
+                CustomElevatedButton(
+                  onPressed: () {},
+                  label: 'See all',
+                  isTextButton: true,
+                  textStyle: captionTextStyle(cPrimaryColor),
+                ),
               ],
             ),
+            CustomElevatedButton(
+              label: Icons.search,
+              buttonColor: cTransparentColor,
+              onPressed: () {},
+            ),
+            kH16sizedBox,
             const CustomElevatedButton(label: 'label'),
             kH16sizedBox,
-            CustomElevatedButton(label: 'label', buttonColor: cWarningColor, onPressed: () {}),
+            IntrinsicWidth(
+              child: CustomElevatedButton(
+                label: 'label',
+                isTextButton: true,
+                onPressed: () {},
+                textStyle: subTitleTextStyle(cPrimaryColor),
+              ),
+            ),
             kH16sizedBox,
             CustomElevatedButton(
               label: 'label',
@@ -53,6 +70,7 @@ class _HomePageState extends State<HomePage> {
               label: 'label',
               onPressed: () {},
               isCircularHead: true,
+              buttonColor: cWarningColor,
               textStyle: bodyTextStyle(cWhiteColor),
               buttonHeight: kSmallButtonHeight,
               buttonWidth: w10 * 10,

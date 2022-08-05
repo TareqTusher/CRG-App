@@ -15,6 +15,7 @@ const double kInfoButtonHeight = 56.0;
 const double kButtonHeight = 48.0;
 const double kSmallButtonHeight = 32.0;
 const double kButtonMaxWidth = 200.0;
+const double kCommonElevation = 5.0;
 
 const double kAlertDialogMinHeight = 340.0;
 
@@ -88,7 +89,6 @@ const kH24sizedBox = SizedBox(height: k8Padding * 6);
 const int k1LineInputLength = 160;
 const int k5LinesInputLength = 250;
 
-const double kCommonElevation = 0;
 const double kDialogTitleContainerHeight = 35;
 
 const double h10 = 10;
