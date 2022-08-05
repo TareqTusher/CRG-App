@@ -1,5 +1,5 @@
-import 'package:crg_flutter_app/utils/constants/imports.dart';
 import 'package:crg_flutter_app/utils/utility_functions.dart';
+import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);
@@ -24,9 +24,64 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: Text('title'),
       ),
-      body: Text(
-        'You have pushed the button this many times: $_counter',
-        style: h1TextStyle(cPrimaryColor),
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CustomElevatedButton(
+                  onPressed: () {},
+                  label: 'See all',
+                  isTextButton: true,
+                  textStyle: captionTextStyle(cPrimaryColor),
+                ),
+              ],
+            ),
+            CustomElevatedButton(
+              label: Icons.search,
+              buttonColor: cTransparentColor,
+              onPressed: () {},
+            ),
+            kH16sizedBox,
+            const CustomElevatedButton(label: 'label'),
+            kH16sizedBox,
+            Row(
+              children: [
+                CustomElevatedButton(
+                  label: 'label',
+                  isTextButton: true,
+                  onPressed: () {},
+                  textStyle: subTitleTextStyle(cPrimaryColor),
+                ),
+              ],
+            ),
+            kH16sizedBox,
+            CustomElevatedButton(
+              label: 'label',
+              buttonColor: cWhiteColor,
+              borderColor: cPrimaryColor,
+              onPressed: () {},
+              textStyle: subTitleTextStyle(cPrimaryColor),
+            ),
+            kH16sizedBox,
+            CustomElevatedButton(label: 'label', onPressed: () {}),
+            kH16sizedBox,
+            Row(
+              children: [
+                CustomElevatedButton(
+                  label: 'label',
+                  onPressed: () {},
+                  buttonColor: cWarningColor,
+                  isSmall: true,
+                  textStyle: bodyTextStyle(cWhiteColor),
+                  buttonWidth: w10 * 10,
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
