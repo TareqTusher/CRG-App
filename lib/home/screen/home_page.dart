@@ -1,5 +1,4 @@
 import 'package:crg_flutter_app/utils/constants/imports.dart';
-import 'package:crg_flutter_app/utils/utility_functions.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);
@@ -9,11 +8,9 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  int _counter = 0;
 
   void _incrementCounter() {
     setState(() {
-      _counter++;
     });
   }
 
@@ -22,11 +19,16 @@ class _HomePageState extends State<HomePage> {
     heightWidthKeyboardValue(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text('title'),
+        title: const Text('title'),
       ),
-      body: Text(
-        'You have pushed the button this many times: $_counter',
-        style: h1TextStyle(cPrimaryColor),
+      body: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: CustomTextField(
+          label: ksPassword.tr,
+          controller: TextEditingController(),
+          inputAction: TextInputAction.go,
+          onChanged: (v) {},
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
