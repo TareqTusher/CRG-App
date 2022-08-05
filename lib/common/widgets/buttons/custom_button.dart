@@ -1,6 +1,6 @@
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
-class CustomElevatedButton extends StatelessWidget {
+class CustomButton extends StatelessWidget {
   final dynamic label;
   final GestureTapCallback? onPressed;
   final double? buttonWidth, buttonHeight;
@@ -10,7 +10,7 @@ class CustomElevatedButton extends StatelessWidget {
   final IconData? labelIcon;
   final TextStyle? textStyle;
 
-  const CustomElevatedButton(
+  const CustomButton(
       {Key? key,
       this.buttonColor = cPrimaryColor,
       this.iconColor = cGrey1Color,

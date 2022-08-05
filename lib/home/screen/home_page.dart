@@ -31,7 +31,7 @@ class _HomePageState extends State<HomePage> {
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                CustomElevatedButton(
+                CustomButton(
                   onPressed: () {},
                   label: 'See all',
                   isTextButton: true,
@@ -39,17 +39,17 @@ class _HomePageState extends State<HomePage> {
                 ),
               ],
             ),
-            CustomElevatedButton(
+            CustomButton(
               label: Icons.search,
               buttonColor: cTransparentColor,
               onPressed: () {},
             ),
             kH16sizedBox,
-            const CustomElevatedButton(label: 'label'),
+            const CustomButton(label: 'label'),
             kH16sizedBox,
             Row(
               children: [
-                CustomElevatedButton(
+                CustomButton(
                   label: 'label',
                   isTextButton: true,
                   onPressed: () {},
@@ -58,7 +58,7 @@ class _HomePageState extends State<HomePage> {
               ],
             ),
             kH16sizedBox,
-            CustomElevatedButton(
+            CustomButton(
               label: 'label',
               buttonColor: cWhiteColor,
               borderColor: cPrimaryColor,
@@ -66,11 +66,11 @@ class _HomePageState extends State<HomePage> {
               textStyle: subTitleTextStyle(cPrimaryColor),
             ),
             kH16sizedBox,
-            CustomElevatedButton(label: 'label', onPressed: () {}),
+            CustomButton(label: 'label', onPressed: () {}),
             kH16sizedBox,
             Row(
               children: [
-                CustomElevatedButton(
+                CustomButton(
                   label: 'label',
                   onPressed: () {},
                   buttonColor: cWarningColor,
