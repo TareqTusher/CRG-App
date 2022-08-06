@@ -9,12 +9,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  int _counter = 0;
-
   void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
+    setState(() {});
   }
 
   @override
@@ -22,11 +18,13 @@ class _HomePageState extends State<HomePage> {
     heightWidthKeyboardValue(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text('title'),
+        title: const Text('title'),
       ),
-      body: Text(
-        'You have pushed the button this many times: $_counter',
-        style: h1TextStyle(cPrimaryColor),
+      body: const Padding(
+        padding: EdgeInsets.all(8.0),
+        child: CustomRequiredText(
+          text: 'Month',
+        ),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
