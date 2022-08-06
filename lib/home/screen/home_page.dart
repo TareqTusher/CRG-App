@@ -40,22 +40,18 @@ class _HomePageState extends State<HomePage> {
                   ),
                   onClose: () => Get.back(),
                   actions: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: CustomButton(
-                            label: 'label',
-                            onPressed: () {},
-                          ),
-                        ),
-                        kW20sizedBox,
-                        Expanded(
-                          child: CustomButton(
-                            label: 'label',
-                            onPressed: () {},
-                          ),
-                        ),
-                      ],
+                    Expanded(
+                      child: CustomButton(
+                        label: 'label',
+                        onPressed: () {},
+                      ),
+                    ),
+                    kW20sizedBox,
+                    Expanded(
+                      child: CustomButton(
+                        label: 'label',
+                        onPressed: () {},
+                      ),
                     ),
                   ],
                 ),
