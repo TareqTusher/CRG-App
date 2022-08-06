@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/common/widgets/app_bar/custom_appbar.dart';
 import 'package:crg_flutter_app/utils/utility_functions.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
@@ -21,8 +22,22 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     heightWidthKeyboardValue(context);
     return Scaffold(
-      appBar: AppBar(
-        title: Text('title'),
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(kAppBarHeight),
+        child: CustomAppBar(
+          onBack: () => Get.back(),
+          title: 'HomePage',
+          action: [
+            CustomButton(
+              label: Icons.message,
+              onPressed: () {},
+            ),
+            CustomButton(
+              label: Icons.menu,
+              onPressed: () {},
+            )
+          ],
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
