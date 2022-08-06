@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/common/widgets/details_row_content.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 import 'package:crg_flutter_app/utils/utility_functions.dart';
 
@@ -22,11 +23,11 @@ class _HomePageState extends State<HomePage> {
     heightWidthKeyboardValue(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text('title'),
+        title: const Text('title'),
       ),
-      body: Text(
-        'You have pushed the button this many times: $_counter',
-        style: h1TextStyle(cPrimaryColor),
+      body: const Padding(
+        padding: EdgeInsets.all(8.0),
+        child: DetailsRowContent(label: ksName, text: 'Nafisa'),
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
