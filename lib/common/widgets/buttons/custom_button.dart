@@ -63,7 +63,7 @@ class CustomButton extends StatelessWidget {
                   minWidth: kButtonHeight,
                 ),
           height: (isTextButton || isSmall) ? null : buttonHeight,
-          width: buttonWidth,
+          width: (isTextButton || isSmall) ? null : buttonWidth,
           child: Center(
             child: label is String
                 ? Text(

@@ -76,7 +76,6 @@ class _HomePageState extends State<HomePage> {
                   buttonColor: cWarningColor,
                   isSmall: true,
                   textStyle: bodyTextStyle(cWhiteColor),
-                  buttonWidth: w10 * 10,
                 ),
               ],
             ),
