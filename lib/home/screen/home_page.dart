@@ -1,5 +1,6 @@
-import 'package:crg_flutter_app/utils/utility_functions.dart';
+import 'package:crg_flutter_app/common/widgets/textfield/custom_textfield.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/utils/utility_functions.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);
@@ -9,12 +10,8 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  int _counter = 0;
-
   void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
+    setState(() {});
   }
 
   @override
@@ -22,65 +19,22 @@ class _HomePageState extends State<HomePage> {
     heightWidthKeyboardValue(context);
     return Scaffold(
       appBar: AppBar(
-        title: Text('title'),
+        title: const Text('title'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                CustomButton(
-                  onPressed: () {},
-                  label: 'See all',
-                  isTextButton: true,
-                  textStyle: captionTextStyle(cPrimaryColor),
-                ),
-              ],
+      body: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: CustomTextField(
+              label: ksPassword.tr,
+              textEditingController: TextEditingController(),
+              inputAction: TextInputAction.go,
+              onChanged: (v) {},
+              // enabled: false,
+              isSearch: true,
             ),
-            CustomButton(
-              label: Icons.search,
-              buttonColor: cTransparentColor,
-              onPressed: () {},
-            ),
-            kH16sizedBox,
-            const CustomButton(label: 'label'),
-            kH16sizedBox,
-            Row(
-              children: [
-                CustomButton(
-                  label: 'label',
-                  isTextButton: true,
-                  onPressed: () {},
-                  textStyle: subTitleTextStyle(cPrimaryColor),
-                ),
-              ],
-            ),
-            kH16sizedBox,
-            CustomButton(
-              label: 'label',
-              buttonColor: cWhiteColor,
-              borderColor: cPrimaryColor,
-              onPressed: () {},
-              textStyle: subTitleTextStyle(cPrimaryColor),
-            ),
-            kH16sizedBox,
-            CustomButton(label: 'label', onPressed: () {}),
-            kH16sizedBox,
-            Row(
-              children: [
-                CustomButton(
-                  label: 'label',
-                  onPressed: () {},
-                  buttonColor: cWarningColor,
-                  isSmall: true,
-                  textStyle: bodyTextStyle(cWhiteColor),
-                ),
-              ],
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
