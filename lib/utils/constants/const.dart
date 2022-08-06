@@ -64,7 +64,7 @@ const double kRelatedImageDiameter = 156;
 const double kUploadImageContainerHeight = 128;
 
 //* size limit comparison constant
-const double kSmallDeviceSizeLimit = 950;
+const double kSmallDeviceSizeLimit = 750;
 
 //* padding for different component
 const double k8Padding = 8.0;
