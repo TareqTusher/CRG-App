@@ -4,10 +4,15 @@ class CustomExpansionTile extends StatelessWidget {
   const CustomExpansionTile({
     Key? key,
     required this.index,
+    required this.selected,
+    required this.title,
+    required this.expansionTileChildren,
   }) : super(key: key);
 
   final int index;
   final RxInt selected;
+  final String title;
+  final dynamic expansionTileChildren;
 
   @override
   Widget build(BuildContext context) {
@@ -20,20 +25,14 @@ class CustomExpansionTile extends StatelessWidget {
         data: Theme.of(context).copyWith(dividerColor: cTransparentColor),
         child: ExpansionTile(
             childrenPadding: EdgeInsets.zero,
-            key: Key(index.toString()), //attention
-            initiallyExpanded: index == selected.value, //attention
+            key: Key(index.toString()),
+            initiallyExpanded: index == selected.value,
             title: Text(
-              'Should I ask the question?',
-              style: height > kSmallDeviceSizeLimit ? sH14MediumTextPrimary : sH12MediumTextPrimary,
+              title,
+              style: smallSubTitleTextStyle(cMainBlackColor),
             ),
-            trailing: CustomButton(
-              onPress: null,
-              icon: index == selected.value ? PriceBondIcons.arrowLeft : PriceBondIcons.arrowDown,
-              //todo:: add arrow up icon
-              size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
-              hasBorder: false,
-            ),
-            children: _productExpandableListBuilder(index),
+            trailing: CustomButton(onPressed: null, label: index == selected.value ? Icons.arrow_right : Icons.arrow_drop_down),
+            children: expansionTileChildren,
             onExpansionChanged: ((newState) {
               if (newState) {
                 selected.value = index;

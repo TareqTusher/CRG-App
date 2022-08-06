@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/common/widgets/custom_expansion_tile.dart';
 import 'package:crg_flutter_app/utils/utility_functions.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
@@ -17,6 +18,8 @@ class _HomePageState extends State<HomePage> {
     });
   }
 
+  final RxInt selected = RxInt(0);
+
   @override
   Widget build(BuildContext context) {
     heightWidthKeyboardValue(context);
@@ -24,63 +27,49 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: Text('title'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                CustomButton(
-                  onPressed: () {},
-                  label: 'See all',
-                  isTextButton: true,
-                  textStyle: captionTextStyle(cPrimaryColor),
+      body: SizedBox(
+        height: height,
+        child: Obx(
+          () => ListView.builder(
+            padding: const EdgeInsets.fromLTRB(kHorizontalPadding, 0, kHorizontalPadding, 30),
+            key: Key('builder ${selected.toString()}'), //attention
+            itemCount: 10,
+            itemBuilder: (context, i) {
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Container(
+                  decoration: BoxDecoration(
+                    border: kMainBoxBorder,
+                    borderRadius: k10BorderRadius,
+                  ),
+                  child: Theme(
+                    data: Theme.of(context).copyWith(dividerColor: cTransparentColor),
+                    child: ExpansionTile(
+                        childrenPadding: EdgeInsets.zero,
+                        // tilePadding: EdgeInsets.zero,
+                        key: Key(i.toString()), //attention
+                        initiallyExpanded: i == selected.value, //attention
+                        title: Text(
+                          'Should I ask the question?',
+                          style: smallSubTitleTextStyle(cMainBlackColor),
+                        ),
+                        trailing: CustomButton(
+                          onPressed: null,
+                          label: i == selected.value ? Icons.arrow_back : Icons.arrow_drop_down,
+                        ),
+                        children: _productExpandableListBuilder(i),
+                        onExpansionChanged: ((newState) {
+                          if (newState) {
+                            selected.value = i;
+                          } else {
+                            selected.value = -1;
+                          }
+                        })),
+                  ),
                 ),
-              ],
-            ),
-            CustomButton(
-              label: Icons.search,
-              buttonColor: cTransparentColor,
-              onPressed: () {},
-            ),
-            kH16sizedBox,
-            const CustomButton(label: 'label'),
-            kH16sizedBox,
-            Row(
-              children: [
-                CustomButton(
-                  label: 'label',
-                  isTextButton: true,
-                  onPressed: () {},
-                  textStyle: subTitleTextStyle(cPrimaryColor),
-                ),
-              ],
-            ),
-            kH16sizedBox,
-            CustomButton(
-              label: 'label',
-              buttonColor: cWhiteColor,
-              borderColor: cPrimaryColor,
-              onPressed: () {},
-              textStyle: subTitleTextStyle(cPrimaryColor),
-            ),
-            kH16sizedBox,
-            CustomButton(label: 'label', onPressed: () {}),
-            kH16sizedBox,
-            Row(
-              children: [
-                CustomButton(
-                  label: 'label',
-                  onPressed: () {},
-                  buttonColor: cWarningColor,
-                  isSmall: true,
-                  textStyle: bodyTextStyle(cWhiteColor),
-                  buttonWidth: w10 * 10,
-                ),
-              ],
-            ),
-          ],
+              );
+            },
+          ),
         ),
       ),
       floatingActionButton: FloatingActionButton(
@@ -89,5 +78,11 @@ class _HomePageState extends State<HomePage> {
         child: const Icon(Icons.add),
       ),
     );
+  }
+
+  dynamic _productExpandableListBuilder(int tileId) {
+    return [
+      Text('kfljslkfsd'),
+    ];
   }
 }
