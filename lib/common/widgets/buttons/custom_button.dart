@@ -29,51 +29,53 @@ class CustomButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton(
-      onPressed: onPressed,
-      style: OutlinedButton.styleFrom(
-        padding: (isTextButton || isSmall) ? const EdgeInsets.symmetric(horizontal: kSmallPaddingUnit * 3, vertical: k8Padding) : EdgeInsets.zero,
-        minimumSize: Size.zero,
-        tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-        shape: (label is IconData)
-            ? const CircleBorder()
-            : RoundedRectangleBorder(
-                borderRadius: isSmall ? kCircularHeadedButtonBorderRadius : k10BorderRadius,
-              ),
-        backgroundColor: (isTextButton || label is IconData)
-            ? cTransparentColor
-            : (onPressed == null)
-                ? cGrey3Color
-                : buttonColor,
-        splashFactory: InkSplash.splashFactory,
-        side: BorderSide(
-            color: (isTextButton || label is IconData)
-                ? cTransparentColor
-                : (onPressed == null)
-                    ? cGrey3Color
-                    : (borderColor ?? buttonColor),
-            width: 1),
-      ).copyWith(overlayColor: MaterialStateProperty.all(cGrey1Color.withOpacity(.2))),
-      child: Container(
-        constraints: (isTextButton || isSmall)
-            ? null
-            : BoxConstraints(
-                maxWidth: (label is IconData) ? kButtonHeight : kButtonMaxWidth,
-                minWidth: kButtonHeight,
-              ),
-        height: (isTextButton || isSmall) ? null : buttonHeight,
-        child: Center(
-          child: label is String
-              ? Text(
-                  label,
-                  textAlign: TextAlign.center,
-                  style: textStyle ?? (isTextButton ? captionTextStyle(cPrimaryColor) : ((onPressed == null) ? subTitleTextStyle(cGrey1Color) : subTitleTextStyle(cWhiteColor))),
-                )
-              : Icon(
-                  label,
-                  color: iconColor,
-                  size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
+    return Center(
+      child: OutlinedButton(
+        onPressed: onPressed,
+        style: OutlinedButton.styleFrom(
+          padding: (isTextButton || isSmall) ? const EdgeInsets.symmetric(horizontal: kSmallPaddingUnit * 3, vertical: k8Padding) : EdgeInsets.zero,
+          minimumSize: Size.zero,
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+          shape: (label is IconData)
+              ? const CircleBorder()
+              : RoundedRectangleBorder(
+                  borderRadius: isSmall ? kCircularHeadedButtonBorderRadius : k10BorderRadius,
                 ),
+          backgroundColor: (isTextButton || label is IconData)
+              ? cTransparentColor
+              : (onPressed == null)
+                  ? cGrey3Color
+                  : buttonColor,
+          splashFactory: InkSplash.splashFactory,
+          side: BorderSide(
+              color: (isTextButton || label is IconData)
+                  ? cTransparentColor
+                  : (onPressed == null)
+                      ? cGrey3Color
+                      : (borderColor ?? buttonColor),
+              width: 1),
+        ).copyWith(overlayColor: MaterialStateProperty.all(cGrey1Color.withOpacity(.2))),
+        child: Container(
+          constraints: (isTextButton || isSmall)
+              ? null
+              : BoxConstraints(
+                  maxWidth: (label is IconData) ? kButtonHeight : kButtonMaxWidth,
+                  minWidth: kButtonHeight,
+                ),
+          height: (isTextButton || isSmall) ? null : buttonHeight,
+          child: Center(
+            child: label is String
+                ? Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    style: textStyle ?? (isTextButton ? captionTextStyle(cPrimaryColor) : ((onPressed == null) ? subTitleTextStyle(cGrey1Color) : subTitleTextStyle(cWhiteColor))),
+                  )
+                : Icon(
+                    label,
+                    color: iconColor,
+                    size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
+                  ),
+          ),
         ),
       ),
     );
