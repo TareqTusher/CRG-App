@@ -1,4 +1,3 @@
-import 'package:crg_flutter_app/common/widgets/alert_dialogs/custom_alert_dialog.dart';
 import 'package:crg_flutter_app/utils/utility_functions.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
@@ -25,7 +24,7 @@ class _HomePageState extends State<HomePage> {
       appBar: AppBar(
         title: Text('title'),
       ),
-      body: Row(
+      body: Column(
         children: [
           CustomButton(
             label: Icons.search,
@@ -34,8 +33,31 @@ class _HomePageState extends State<HomePage> {
               showAlertDialog(
                 context: context,
                 child: CustomAlertDialog(
-                  addContent: Text('kfjsfk'),
+                  title: 'Title',
+                  addContent: Text(
+                    'kfjsfk',
+                    textAlign: TextAlign.center,
+                  ),
                   onClose: () => Get.back(),
+                  actions: [
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CustomButton(
+                            label: 'label',
+                            onPressed: () {},
+                          ),
+                        ),
+                        kW20sizedBox,
+                        Expanded(
+                          child: CustomButton(
+                            label: 'label',
+                            onPressed: () {},
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               );
             },

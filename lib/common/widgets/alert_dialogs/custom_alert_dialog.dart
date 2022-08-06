@@ -17,16 +17,18 @@ class CustomAlertDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      shape: RoundedRectangleBorder(borderRadius: k10BorderRadius),
+      alignment: Alignment.center,
+      shape: RoundedRectangleBorder(
+        borderRadius: k10BorderRadius,
+      ),
       elevation: 0,
       titlePadding: EdgeInsets.zero,
       title: SizedBox(
         height: kDialogTitleContainerHeight,
-        child: Row(
-          // alignment: Alignment.center,
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        width: width,
+        child: Stack(
+          alignment: Alignment.center,
           children: [
-            kEmptySizedBox,
             if (title != null)
               Center(
                 child: Text(
@@ -35,12 +37,24 @@ class CustomAlertDialog extends StatelessWidget {
                   style: smallSubTitleTextStyle(cMainBlackColor),
                 ),
               ),
-            CustomButton(label: Icons.close, onPressed: onClose),
+            Positioned(
+              right: -10,
+              top: -5,
+              child: SizedBox(
+                height: kDialogTitleContainerHeight,
+                child: CustomButton(
+                  onPressed: onClose,
+                  label: Icons.close,
+                ),
+              ),
+            ),
           ],
         ),
       ),
-      contentPadding: const EdgeInsets.all(kSmallPaddingUnit * 4),
+      contentPadding: const EdgeInsets.all(kSmallPaddingUnit * 3),
       insetPadding: const EdgeInsets.all(kSmallPaddingUnit * 5),
+      buttonPadding: EdgeInsets.zero,
+      actionsPadding: const EdgeInsets.symmetric(vertical: kSmallPaddingUnit * 3, horizontal: kSmallPaddingUnit * 5),
       content: addContent,
       actions: actions,
     );
