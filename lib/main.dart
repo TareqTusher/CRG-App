@@ -58,11 +58,12 @@ class MyApp extends StatelessWidget {
         //* app theme
         theme: ThemeData(
           shadowColor: cWhiteColor,
+          splashColor: cGrey2Color,
           primaryColor: cPrimaryColor,
           scaffoldBackgroundColor: cWhiteColor,
           fontFamily: ksPoppins,
+          inputDecorationTheme: const InputDecorationTheme(),
           dialogBackgroundColor: cWhiteColor,
-          textButtonTheme: TextButtonThemeData(style: kTextButtonStyle),
         ),
         initialRoute: krHome,
         getPages: routes,
