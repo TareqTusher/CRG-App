@@ -21,7 +21,8 @@ class CustomAppBar extends StatelessWidget {
       elevation: 0,
       backgroundColor: cTransparentColor,
       leadingWidth: kCommonBackSpace,
-      centerTitle: true,
+      // centerTitle: true,
+      titleSpacing: 0,
       title: title == null
           ? null
           : (title is String)
