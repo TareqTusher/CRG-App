@@ -5,25 +5,27 @@ class CommonItemContainer extends StatelessWidget {
     Key? key,
     this.title,
     this.subtitle,
-    this.onPress,
+    this.onPressed,
     this.leading,
     this.trailing,
     this.itemColor = cWhiteColor,
     this.borderColor = cWhiteColor,
     this.isNew = false,
-    this.textStyle,
+    this.titleTextStyle,
+    this.subTitleTextStyle,
   }) : super(key: key);
 
   final String? title, subtitle;
-  final Function()? onPress;
+  final Function()? onPressed;
   final Widget? leading, trailing;
   final Color itemColor, borderColor;
-  final TextStyle? textStyle;
+  final TextStyle? titleTextStyle, subTitleTextStyle;
   final bool isNew;
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      constraints: const BoxConstraints(minHeight: kSmallListItemHeight),
       decoration: BoxDecoration(
         color: itemColor,
         border: Border.all(color: borderColor, width: 1),
@@ -34,7 +36,7 @@ class CommonItemContainer extends StatelessWidget {
         borderRadius: k10BorderRadius,
         child: TextButton(
           style: kTextButtonStyle,
-          onPressed: () {},
+          onPressed: onPressed,
           child: Padding(
             padding: const EdgeInsets.all(kSmallPaddingUnit * 3),
             child: Row(
@@ -59,13 +61,13 @@ class CommonItemContainer extends StatelessWidget {
                         Text(
                           title!,
                           overflow: TextOverflow.ellipsis,
-                          style: textStyle ?? smallSubTitleTextStyle(cMainBlackColor),
+                          style: titleTextStyle ?? smallSubTitleTextStyle(cMainBlackColor),
                         ),
                       if (subtitle != null)
                         Text(
                           subtitle!,
                           overflow: TextOverflow.ellipsis,
-                          style: textStyle ?? smallBodyTextStyle(cGrey1Color),
+                          style: subTitleTextStyle ?? smallBodyTextStyle(cGrey1Color),
                         ),
                     ],
                   ),
