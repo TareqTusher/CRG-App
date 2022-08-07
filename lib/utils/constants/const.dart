@@ -13,7 +13,9 @@ const double kSmallListItemHeight = 56.0;
 const double kInfoButtonHeight = 56.0;
 
 const double kButtonHeight = 48.0;
+const double kSmallButtonHeight = 32.0;
 const double kButtonMaxWidth = 200.0;
+const double kCommonElevation = 5.0;
 
 const double kAlertDialogMinHeight = 340.0;
 
@@ -32,6 +34,7 @@ const int kMinNameLength = 4;
 const int kOTPLength = 4;
 
 BorderRadius k10BorderRadius = BorderRadius.circular(10);
+BorderRadius k8BorderRadius = BorderRadius.circular(8);
 BorderRadius kCircularHeadedButtonBorderRadius = BorderRadius.circular(100);
 
 //* info:: box border
@@ -64,11 +67,12 @@ const double kRelatedImageDiameter = 156;
 const double kUploadImageContainerHeight = 128;
 
 //* size limit comparison constant
-const double kSmallDeviceSizeLimit = 950;
+const double kSmallDeviceSizeLimit = 750;
 
 //* padding for different component
 const double k8Padding = 8.0;
 const double kHorizontalPadding = 20.0;
+const double kSmallPaddingUnit = 4.0;
 
 //* empty sized box with only width
 const kEmptySizedBox = SizedBox();
@@ -85,5 +89,7 @@ const kH24sizedBox = SizedBox(height: k8Padding * 6);
 const int k1LineInputLength = 160;
 const int k5LinesInputLength = 250;
 
-const double kCommonElevation = 0;
 const double kDialogTitleContainerHeight = 35;
+
+const double h10 = 10;
+const double w10 = 10;
