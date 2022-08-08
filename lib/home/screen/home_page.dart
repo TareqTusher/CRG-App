@@ -1,6 +1,5 @@
-import 'package:crg_flutter_app/common/widgets/textfield/custom_textfield.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
 import 'package:crg_flutter_app/utils/utility_functions.dart';
+import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);
@@ -23,15 +22,24 @@ class _HomePageState extends State<HomePage> {
       ),
       body: Column(
         children: [
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: CustomTextField(
-              label: ksPassword.tr,
-              textEditingController: TextEditingController(),
-              inputAction: TextInputAction.go,
-              onChanged: (v) {},
-              // enabled: false,
-              isSearch: true,
+          CommonItemContainer(
+            isNew: true,
+            leading: CircularLeading(),
+            title: 'title',
+            subtitle: 'subtitle',
+            trailing: ClipOval(
+              child: TextButton(
+                style: kTextButtonStyle,
+                onPressed: () {},
+                child: Padding(
+                  padding: const EdgeInsets.all(k8Padding),
+                  child: Icon(
+                    Icons.arrow_back,
+                    size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
+                    color: cGrey1Color,
+                  ),
+                ),
+              ),
             ),
           ),
         ],
