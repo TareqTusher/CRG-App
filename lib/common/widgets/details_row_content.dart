@@ -2,14 +2,16 @@ import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class DetailsRowContent extends StatelessWidget {
   const DetailsRowContent({
-    required this.label,
-    required this.text,
-    this.textStyle,
+    required this.leftText,
+    required this.rightText,
+    this.rightTextStyle,
+    this.leftTextStyle,
     Key? key,
   }) : super(key: key);
 
-  final String label, text;
-  final TextStyle? textStyle;
+  final String leftText;
+  final dynamic rightText;
+  final TextStyle? rightTextStyle, leftTextStyle;
 
   @override
   Widget build(BuildContext context) {
@@ -17,14 +19,16 @@ class DetailsRowContent extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          label + ':',
-          style: captionTextStyle(cGrey1Color),
+          leftText,
+          style: leftTextStyle ?? captionTextStyle(cGrey1Color),
         ),
         kW20sizedBox,
-        Text(
-          text,
-          style: textStyle ?? smallBodyTextStyle(cMainBlackColor),
-        ),
+        rightText is Widget
+            ? rightText
+            : Text(
+                rightText,
+                style: rightTextStyle ?? smallBodyTextStyle(cMainBlackColor),
+              ),
       ],
     );
   }

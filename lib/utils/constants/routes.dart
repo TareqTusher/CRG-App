@@ -4,5 +4,5 @@ const String krHome = '/home';
 
 List<GetPage<dynamic>>? routes = [
   //* info:: home screens
-  GetPage(name: krHome, page: () => const HomePage(), transition: Transition.noTransition),
+  GetPage(name: krHome, page: () => MainScreen(), transition: Transition.noTransition),
 ];

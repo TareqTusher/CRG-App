@@ -74,7 +74,7 @@ class CustomButton extends StatelessWidget {
                 : Icon(
                     label,
                     color: iconColor,
-                    size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
+                    size: height > kSmallDeviceSizeLimit ? kIconSize20 : kIconSize16,
                   ),
           ),
         ),

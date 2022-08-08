@@ -12,12 +12,11 @@ dependencies:
   cupertino_icons: ^1.0.2
   flutter:
     sdk: flutter
-  get: ^4.6.5
   flutter_localizations:
     sdk: flutter
+  get: ^4.6.5
 
 dev_dependencies:
-
   flutter_lints: ^1.0.0
   flutter_test:
     sdk: flutter
@@ -26,9 +25,8 @@ flutter:
 
   uses-material-design: true
   # assets:
-  #   - images/a_dot_burr.jpeg
+  #   - assets/image/house-new-icon.svg
   #   - images/a_dot_ham.jpeg
-
   fonts:
     - family: Poppins
       fonts:
@@ -50,3 +48,16 @@ flutter:
         - asset: assets/fonts/text/Poppins-SemiBoldItalic.ttf
         - asset: assets/fonts/text/Poppins-Thin.ttf
         - asset: assets/fonts/text/Poppins-ThinItalic.ttf
+
+    - family: CRGAllIcons
+      fonts:
+        - asset: assets/fonts/icon/CRGAllIcons.ttf
+    - family: CRGBottomNav
+      fonts:
+        - asset: assets/fonts/icon/CRGBottomNav.ttf
+    - family: PropertyAndUser
+      fonts:
+        - asset: assets/fonts/icon/PropertyAndUser.ttf
+    - family: PropertyIcons
+      fonts:
+        - asset: assets/fonts/icon/PropertyIcon.ttf

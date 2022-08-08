@@ -3,12 +3,12 @@ import 'package:crg_flutter_app/utils/constants/imports.dart';
 class CircularLeading extends StatelessWidget {
   const CircularLeading({
     this.image,
-    this.icon = Icons.person,
+    this.icon = CRGIcons.user,
     Key? key,
   }) : super(key: key);
 
   final String? image;
-  final IconData icon;
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) {
@@ -21,10 +21,11 @@ class CircularLeading extends StatelessWidget {
             ? Icon(
                 icon,
                 color: cWhiteColor,
-                size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
+                size: height > kSmallDeviceSizeLimit ? kIconSize20 : kIconSize16,
               )
             : CircleAvatar(
                 backgroundImage: NetworkImage(image!),
+                backgroundColor: cPrimaryColor,
               ),
       ),
     );
