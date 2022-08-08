@@ -1,4 +1,5 @@
 import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/utils/utility_functions.dart';
 
 TextStyle h1TextStyle(Color color) {
   return TextStyle(fontFamily: ksPoppins, fontWeight: FontWeight.w600, fontSize: height > kSmallDeviceSizeLimit ? kFontSize24 : (kFontSize24 - 2), color: color);
@@ -9,6 +10,7 @@ TextStyle titleTextStyle(Color color) {
 }
 
 TextStyle subTitleTextStyle(Color color) {
+  ll(height.toString());
   return TextStyle(fontFamily: ksPoppins, fontWeight: FontWeight.w500, fontSize: height > kSmallDeviceSizeLimit ? kFontSize16 : (kFontSize16 - 2), color: color);
 }
 

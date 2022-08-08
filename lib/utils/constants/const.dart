@@ -77,6 +77,7 @@ const double kSmallPaddingUnit = 4.0;
 //* empty sized box with only width
 const kEmptySizedBox = SizedBox();
 const kW8sizedBox = SizedBox(width: k8Padding);
+const kW12sizedBox = SizedBox(width: kSmallPaddingUnit*3);
 const kW16sizedBox = SizedBox(width: k8Padding * 2);
 const kW20sizedBox = SizedBox(width: k8Padding * 5);
 
@@ -91,6 +92,8 @@ const int k1LineInputLength = 160;
 const int k5LinesInputLength = 250;
 
 const double kDialogTitleContainerHeight = 35;
+
+const double kDotIndicatorDiameter = 8;
 
 const double h10 = 10;
 const double w10 = 10;
