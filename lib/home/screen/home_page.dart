@@ -1,4 +1,5 @@
-import 'package:crg_flutter_app/common/widgets/app_bar/custom_appbar.dart';
+import 'package:crg_flutter_app/common/widgets/details_row_content.dart';
+import 'package:crg_flutter_app/utils/constants/imports.dart';
 import 'package:crg_flutter_app/utils/utility_functions.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
@@ -10,93 +11,40 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  int _counter = 0;
-
   void _incrementCounter() {
-    setState(() {
-      _counter++;
-    });
+    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     heightWidthKeyboardValue(context);
     return Scaffold(
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(kAppBarHeight),
-        child: CustomAppBar(
-          onBack: () => Get.back(),
-          title: 'HomePage',
-          action: [
-            CustomButton(
-              label: Icons.message,
-              onPressed: () {},
-            ),
-            CustomButton(
-              label: Icons.menu,
-              onPressed: () {},
-            )
-          ],
-        ),
+      appBar: AppBar(
+        title: const Text('title'),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: Column(
-          children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                CustomButton(
-                  onPressed: () {},
-                  label: 'See all',
-                  isTextButton: true,
-                  textStyle: captionTextStyle(cPrimaryColor),
+      body: Column(
+        children: [
+          CommonItemContainer(
+            isNew: true,
+            leading: CircularLeading(),
+            title: 'title',
+            subtitle: 'subtitle',
+            trailing: ClipOval(
+              child: TextButton(
+                style: kTextButtonStyle,
+                onPressed: () {},
+                child: Padding(
+                  padding: const EdgeInsets.all(k8Padding),
+                  child: Icon(
+                    Icons.arrow_back,
+                    size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
+                    color: cGrey1Color,
+                  ),
                 ),
-              ],
+              ),
             ),
-            CustomButton(
-              label: Icons.search,
-              buttonColor: cTransparentColor,
-              onPressed: () {},
-            ),
-            kH16sizedBox,
-            const CustomButton(label: 'label'),
-            kH16sizedBox,
-            Row(
-              children: [
-                CustomButton(
-                  label: 'label',
-                  isTextButton: true,
-                  onPressed: () {},
-                  textStyle: subTitleTextStyle(cPrimaryColor),
-                ),
-              ],
-            ),
-            kH16sizedBox,
-            CustomButton(
-              label: 'label',
-              buttonColor: cWhiteColor,
-              borderColor: cPrimaryColor,
-              onPressed: () {},
-              textStyle: subTitleTextStyle(cPrimaryColor),
-            ),
-            kH16sizedBox,
-            CustomButton(label: 'label', onPressed: () {}),
-            kH16sizedBox,
-            Row(
-              children: [
-                CustomButton(
-                  label: 'label',
-                  onPressed: () {},
-                  buttonColor: cWarningColor,
-                  isSmall: true,
-                  textStyle: bodyTextStyle(cWhiteColor),
-                  buttonWidth: w10 * 10,
-                ),
-              ],
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: _incrementCounter,
