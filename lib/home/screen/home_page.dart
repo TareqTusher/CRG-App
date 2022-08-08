@@ -1,3 +1,5 @@
+import 'package:crg_flutter_app/common/widgets/details_row_content.dart';
+import 'package:crg_flutter_app/utils/constants/imports.dart';
 import 'package:crg_flutter_app/utils/utility_functions.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
