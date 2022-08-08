@@ -12,3 +12,4 @@ export 'package:crg_flutter_app/home/screen/home_page.dart';
 export 'package:crg_flutter_app/utils/constants/routes.dart';
 export 'package:crg_flutter_app/common/widgets/circular_leading.dart';
 export 'package:crg_flutter_app/common/widgets/cards/custom_list_tile.dart';
+export 'package:crg_flutter_app/common/widgets/buttons/custom_button.dart';
