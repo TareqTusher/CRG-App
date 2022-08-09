@@ -78,15 +78,15 @@ const double kSmallPaddingUnit = 4.0;
 const kEmptySizedBox = SizedBox();
 const kW8sizedBox = SizedBox(width: k8Padding);
 const kW12sizedBox = SizedBox(width: kSmallPaddingUnit * 3);
-const kW16sizedBox = SizedBox(width: k8Padding * 2);
-const kW20sizedBox = SizedBox(width: k8Padding * 5);
+const kW16sizedBox = SizedBox(width: kSmallPaddingUnit * 4);
+const kW20sizedBox = SizedBox(width: kSmallPaddingUnit * 5);
 
 //* empty sized box with only height
-const kH8sizedBox = SizedBox(height: k8Padding);
+const kH8sizedBox = SizedBox(height: kSmallPaddingUnit * 2);
 const kH12sizedBox = SizedBox(height: kSmallPaddingUnit * 3);
-const kH16sizedBox = SizedBox(height: k8Padding * 2);
-const kH20sizedBox = SizedBox(height: k8Padding * 5);
-const kH24sizedBox = SizedBox(height: k8Padding * 6);
+const kH16sizedBox = SizedBox(height: kSmallPaddingUnit * 4);
+const kH20sizedBox = SizedBox(height: kSmallPaddingUnit * 5);
+const kH24sizedBox = SizedBox(height: kSmallPaddingUnit * 6);
 const kH40sizedBox = SizedBox(height: kSmallPaddingUnit * 10);
 
 const int k1LineInputLength = 160;
