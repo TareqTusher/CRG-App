@@ -31,7 +31,7 @@ const double kServiceRequestListItemWidth = 156.0;
 
 const int kMinPasswordLength = 8;
 const int kMinNameLength = 4;
-const int kOTPLength = 4;
+const int kMaxListItemInHome = 5;
 
 BorderRadius k10BorderRadius = BorderRadius.circular(10);
 BorderRadius k8BorderRadius = BorderRadius.circular(8);
@@ -51,8 +51,8 @@ const double kFontSize12 = 12;
 //* end:: font sizes
 
 //* main icon size
+const double kIconSize16 = 16;
 const double kIconSize20 = 20;
-const double kIconSize24 = 24;
 
 //* upload icon size
 const double kIconSize32 = 32;
@@ -77,15 +77,17 @@ const double kSmallPaddingUnit = 4.0;
 //* empty sized box with only width
 const kEmptySizedBox = SizedBox();
 const kW8sizedBox = SizedBox(width: k8Padding);
-const kW12sizedBox = SizedBox(width: kSmallPaddingUnit*3);
+const kW12sizedBox = SizedBox(width: kSmallPaddingUnit * 3);
 const kW16sizedBox = SizedBox(width: k8Padding * 2);
 const kW20sizedBox = SizedBox(width: k8Padding * 5);
 
 //* empty sized box with only height
 const kH8sizedBox = SizedBox(height: k8Padding);
+const kH12sizedBox = SizedBox(height: kSmallPaddingUnit * 3);
 const kH16sizedBox = SizedBox(height: k8Padding * 2);
 const kH20sizedBox = SizedBox(height: k8Padding * 5);
 const kH24sizedBox = SizedBox(height: k8Padding * 6);
+const kH40sizedBox = SizedBox(height: kSmallPaddingUnit * 10);
 
 const int k1LineInputLength = 160;
 const int k5LinesInputLength = 250;

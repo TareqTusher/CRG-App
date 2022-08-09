@@ -15,7 +15,7 @@ class CustomTextField extends StatelessWidget {
   final IconData? suffixIcon;
 
   const CustomTextField({
-    this.label,
+    required this.label,
     this.suffixIcon,
     this.onSuffixPress,
     this.autoFocus = false,
@@ -59,7 +59,7 @@ class CustomTextField extends StatelessWidget {
                   //*info:: text button is cauterized, thats why without intrinsic height it goes to center on text field
                   child: CustomButton(
                     onPressed: onSuffixPress,
-                    label: isSearch ? Icons.search : suffixIcon,
+                    label: isSearch ? CRGIcons.search : suffixIcon,
                   ),
                 ),
               )
@@ -74,12 +74,18 @@ class CustomTextField extends StatelessWidget {
         floatingLabelBehavior: FloatingLabelBehavior.never,
         border: OutlineInputBorder(
           borderRadius: k10BorderRadius,
-          borderSide: isSearch ? const BorderSide(width: 1, color: cGrey1Color) : const BorderSide(width: 0, style: BorderStyle.none),
+          borderSide: const BorderSide(width: 0, style: BorderStyle.none),
         ),
+        enabledBorder: isSearch
+            ? OutlineInputBorder(
+                borderRadius: k10BorderRadius,
+                borderSide: const BorderSide(width: 1, color: cGrey3Color),
+              )
+            : null,
         focusedBorder: isSearch
             ? OutlineInputBorder(
                 borderRadius: k10BorderRadius,
-                borderSide: const BorderSide(width: 1, color: cGrey1Color),
+                borderSide: const BorderSide(width: 1, color: cGrey3Color),
               )
             : null,
       ),

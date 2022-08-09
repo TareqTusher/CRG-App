@@ -6,7 +6,7 @@ class CustomAppBar extends StatelessWidget {
     this.title,
     this.action,
     this.hasBackButton = true,
-    required this.onBack,
+    this.onBack,
   }) : super(key: key);
 
   final dynamic title;
@@ -22,7 +22,7 @@ class CustomAppBar extends StatelessWidget {
       backgroundColor: cTransparentColor,
       leadingWidth: kCommonBackSpace,
       // centerTitle: true,
-      titleSpacing: 0,
+      titleSpacing: hasBackButton ? 0 : (kSmallPaddingUnit * 5),
       title: title == null
           ? null
           : (title is String)
@@ -31,8 +31,8 @@ class CustomAppBar extends StatelessWidget {
                   style: titleTextStyle(cMainBlackColor),
                 )
               : title,
-      leading: CustomButton(onPressed: onBack, label: Icons.arrow_back_ios),
-      actions: [for (var v in action!) v, kW8sizedBox],
+      leading: hasBackButton ? CustomButton(onPressed: onBack, label: CRGIcons.leftArrow) : null,
+      actions: action != null ? [for (var v in action!) v, kW8sizedBox] : null,
     );
   }
 }
