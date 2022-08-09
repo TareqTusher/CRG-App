@@ -1,4 +1,5 @@
 import 'package:crg_flutter_app/common/widgets/app_bar/custom_appbar.dart';
+import 'package:crg_flutter_app/common/widgets/custom_drop_down.dart';
 import 'package:crg_flutter_app/common/widgets/rich_text/custom_required_text.dart';
 import 'package:crg_flutter_app/rent/controller/rent_controller.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
@@ -33,16 +34,16 @@ class EditRentDetails extends StatelessWidget {
                 kH8sizedBox,
                 CustomTextField(
                   label: ksUser,
-                  textEditingController: _rentController.userTextEditingController,
+                  textEditingController: _rentController.editUserTextEditingController,
                 ),
-                kH16sizedBox,
+                kH8sizedBox,
                 const CustomRequiredText(text: ksProperty),
                 kH8sizedBox,
                 CustomTextField(
                   label: ksProperty,
-                  textEditingController: _rentController.propertyTextEditingController,
+                  textEditingController: _rentController.editPropertyTextEditingController,
                 ),
-                kH16sizedBox,
+                kH8sizedBox,
                 Row(
                   children: [
                     Expanded(
@@ -53,7 +54,8 @@ class EditRentDetails extends StatelessWidget {
                           kH8sizedBox,
                           CustomTextField(
                             label: ksPaidAmount,
-                            textEditingController: _rentController.paidAmountTextEditingController,
+                            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                            textEditingController: _rentController.editPaidAmountTextEditingController,
                           ),
                         ],
                       ),
@@ -67,25 +69,36 @@ class EditRentDetails extends StatelessWidget {
                           kH8sizedBox,
                           CustomTextField(
                             label: ksDueAmount,
-                            textEditingController: _rentController.dueAmountTextEditingController,
+                            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                            textEditingController: _rentController.editDueAmountTextEditingController,
                           ),
                         ],
                       ),
                     ),
                   ],
                 ),
-                kH16sizedBox,
+                kH8sizedBox,
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const CustomRequiredText(text: ksMonth),
+                          const CustomRequiredText(text: ksPaymentMonth),
                           kH8sizedBox,
-                          CustomTextField(
-                            label: ksMonth,
-                            textEditingController: _rentController.monthTextEditingController,
+                          Obx(
+                            () => CustomListTile(
+                              title: Text((_rentController.editSelectedPaymentMonth.value ?? ksPaymentMonth).toString(), style: bodyTextStyle(cMainBlackColor)),
+                              itemColor: cGrey3Color,
+                              onPressed: () {
+                                _rentController.pickDate(
+                                  context: context,
+                                  initDate: _rentController.firstDate,
+                                  selectedDate: _rentController.editSelectedPaymentMonth,
+                                );
+                              },
+                            ),
                           ),
                         ],
                       ),
@@ -97,21 +110,34 @@ class EditRentDetails extends StatelessWidget {
                         children: [
                           const CustomRequiredText(text: ksPaymentDate),
                           kH8sizedBox,
-                          CustomTextField(
-                            label: ksPaymentDate,
-                            textEditingController: _rentController.paymentDateTextEditingController,
+                          Obx(
+                            () => CustomListTile(
+                              title: Text(
+                                (_rentController.editSelectedPaymentDate.value ?? ksPaymentDate).toString(),
+                                style: bodyTextStyle(cMainBlackColor),
+                              ),
+                              itemColor: cGrey3Color,
+                              onPressed: () {
+                                _rentController.pickDate(
+                                  context: context,
+                                  initDate: _rentController.firstDate,
+                                  selectedDate: _rentController.editSelectedPaymentDate,
+                                );
+                              },
+                            ),
                           ),
                         ],
                       ),
                     ),
                   ],
                 ),
-                kH16sizedBox,
+                kH8sizedBox,
                 const CustomRequiredText(text: ksDuePaymentConsider),
                 kH8sizedBox,
-                CustomTextField(
-                  label: ksDuePaymentConsider,
-                  textEditingController: _rentController.duePaymentConsiderTextEditingController,
+                CustomDropdownWithName(
+                  list: const ["Yes", "No"],
+                  selected: _rentController.editSelectedDuePaymentConsider,
+                  onChange: (v) => _rentController.editSelectedDuePaymentConsider.value = v.toString(),
                 ),
                 kH16sizedBox,
                 const CustomRequiredText(text: ksPaymentNote),
@@ -120,7 +146,7 @@ class EditRentDetails extends StatelessWidget {
                   label: ksWriteHere,
                   maxLines: 5,
                   maxLength: k5LinesInputLength,
-                  textEditingController: _rentController.paymentNoteTextEditingController,
+                  textEditingController: _rentController.editPaymentNoteTextEditingController,
                 ),
                 kH12sizedBox,
               ],

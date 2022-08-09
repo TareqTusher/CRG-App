@@ -19,7 +19,10 @@ class RentDetails extends StatelessWidget {
           action: [
             CustomButton(
               label: CRGIcons.edit,
-              onPressed: () => Get.toNamed(krEditRentDetails),
+              onPressed: () {
+                _rentController.setupEditRentDetails();
+                Get.toNamed(krEditRentDetails);
+              },
             )
           ],
         ),

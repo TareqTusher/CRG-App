@@ -51,6 +51,7 @@ const String ksEditDetails = 'Edit Details';
 const String ksUser = 'User';
 const String ksPaidAmount = 'Paid Amount';
 const String ksMonth = 'Month';
+const String ksSelect = 'Select';
 const String ksDuePaymentConsider = 'Due Payment Consider';
 const String ksWriteHere = 'Write here...';
 const String ksSaveChanges = 'Save Changes';

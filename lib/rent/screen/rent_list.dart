@@ -16,7 +16,15 @@ class RentList extends StatelessWidget {
         child: CustomAppBar(
           hasBackButton: false,
           title: ksRentList,
-          action: [CustomButton(label: CRGIcons.plus, onPressed: () {})],
+          action: [
+            CustomButton(
+              label: CRGIcons.plus,
+              onPressed: () {
+                _rentController.setupAddRentDetails();
+                Get.toNamed(krAddRent);
+              },
+            )
+          ],
         ),
       ),
       body: Padding(
