@@ -23,69 +23,79 @@ class AddRent extends StatelessWidget {
       body: Container(
         padding: const EdgeInsets.only(top: kHorizontalPadding),
         height: height - kAppBarHeight,
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const CustomRequiredText(text: ksPaymentAmount),
-                          kH8sizedBox,
-                          CustomTextField(
-                            label: ksPaymentAmount,
-                            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                            inputType: TextInputType.number,
-                            textEditingController: _rentController.addPaymentAmountTextEditingController,
-                          ),
-                        ],
+        child: CustomScrollView(
+          slivers: [
+            SliverPadding(
+              padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
+              sliver: SliverList(
+                delegate: SliverChildListDelegate([
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const CustomRequiredText(text: ksPaymentAmount),
+                            kH8sizedBox,
+                            CustomTextField(
+                              label: ksPaymentAmount,
+                              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                              inputType: TextInputType.number,
+                              textEditingController: _rentController.addPaymentAmountTextEditingController,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                    kW20sizedBox,
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const CustomRequiredText(text: ksDueAmount),
-                          kH8sizedBox,
-                          CustomTextField(
-                            label: ksDueAmount,
-                            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                            inputType: TextInputType.number,
-                            textEditingController: _rentController.addDueAmountTextEditingController,
-                          ),
-                        ],
+                      kW20sizedBox,
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            const CustomRequiredText(text: ksDueAmount),
+                            kH8sizedBox,
+                            CustomTextField(
+                              label: ksDueAmount,
+                              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                              inputType: TextInputType.number,
+                              textEditingController: _rentController.addDueAmountTextEditingController,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
-                ),
-                kH8sizedBox,
-                const CustomRequiredText(text: ksDuePaymentConsider),
-                kH8sizedBox,
-                CustomDropdownWithName(
-                  list: const ["Heaven Home Forever", "Heaven Forever"],
-                  selected: _rentController.addSelectedPaymentFor,
-                  onChange: (v) => _rentController.addSelectedPaymentFor.value = v.toString(),
-                ),
-                kH16sizedBox,
-                const CustomRequiredText(text: ksPaymentNote),
-                kH8sizedBox,
-                CustomTextField(
-                  label: ksWriteHere,
-                  maxLines: 5,
-                  maxLength: k5LinesInputLength,
-                  textEditingController: _rentController.addPaymentNoteTextEditingController,
-                ),
-                kH12sizedBox,
-              ],
+                    ],
+                  ),
+                  kH8sizedBox,
+                  const CustomRequiredText(text: ksDuePaymentConsider),
+                  kH8sizedBox,
+                  CustomDropdownWithName(
+                    list: const ["Heaven Home Forever", "Heaven Forever"],
+                    selected: _rentController.addSelectedPaymentFor,
+                    onChange: (v) => _rentController.addSelectedPaymentFor.value = v.toString(),
+                  ),
+                  kH16sizedBox,
+                  const CustomRequiredText(text: ksPaymentNote),
+                  kH8sizedBox,
+                  CustomTextField(
+                    label: ksWriteHere,
+                    maxLines: 5,
+                    maxLength: k5LinesInputLength,
+                    textEditingController: _rentController.addPaymentNoteTextEditingController,
+                  ),
+                ]),
+              ),
             ),
-          ),
+            SliverFillRemaining(
+              hasScrollBody: false,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Expanded(child: kH12sizedBox),
+                  CustomButton(label: ksSave, onPressed: () {}),
+                  kH40sizedBox,
+                ],
+              ),
+            ),
+          ],
         ),
       ),
     );
