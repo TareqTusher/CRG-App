@@ -1,9 +1,10 @@
 import 'package:crg_flutter_app/common/widgets/app_bar/custom_appbar.dart';
+import 'package:crg_flutter_app/common/widgets/rich_text/custom_required_text.dart';
 import 'package:crg_flutter_app/rent/controller/rent_controller.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
-class RentDetails extends StatelessWidget {
-  RentDetails({Key? key}) : super(key: key);
+class EditRentDetails extends StatelessWidget {
+  EditRentDetails({Key? key}) : super(key: key);
 
   final RentController _rentController = Get.find<RentController>();
 
@@ -14,8 +15,8 @@ class RentDetails extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kAppBarHeight),
         child: CustomAppBar(
-          title: ksRentDetails,
-          action: [CustomButton(label: CRGIcons.edit, onPressed: () {})],
+          title: ksEditDetails,
+          onBack: () => Get.back(),
         ),
       ),
       body: Container(
@@ -28,78 +29,100 @@ class RentDetails extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CustomListTile(
-                  leading: const CircularLeading(icon: CRGIcons.property),
-                  title: "Heaven Villa Houston",
-                  trailing: Icon(
-                    CRGIcons.rightArrow,
-                    color: cGrey1Color,
-                    size: height > kSmallDeviceSizeLimit ? kIconSize20 : kIconSize16,
-                  ),
+                const CustomRequiredText(text: ksUser),
+                kH8sizedBox,
+                CustomTextField(
+                  label: ksUser,
+                  textEditingController: _rentController.userTextEditingController,
                 ),
                 kH16sizedBox,
-                Container(
-                  decoration: BoxDecoration(
-                    color: cWhiteColor,
-                    borderRadius: k10BorderRadius,
-                  ),
-                  width: width,
-                  child: Padding(
-                    padding: const EdgeInsets.all(kSmallPaddingUnit * 4),
-                    child: Column(
-                      children: [
-                        DetailsRowContent(
-                          leftText: ksUserName + ':',
-                          rightText: "Hasnain Nisann",
-                          rightTextStyle: captionTextStyle(cPrimaryColor, isUnderLine: true),
-                        ),
-                        kH12sizedBox,
-                        const DetailsRowContent(leftText: ksLeasedID + ':', rightText: "4"),
-                        kH12sizedBox,
-                        const DetailsRowContent(leftText: ksTotalAmount + ':', rightText: "\$12000"),
-                        kH12sizedBox,
-                        const DetailsRowContent(leftText: ksTotalPaid + ':', rightText: "\$12000"),
-                        kH12sizedBox,
-                        const DetailsRowContent(leftText: ksDueAmount + ':', rightText: "\$8000"),
-                        kH12sizedBox,
-                        const DetailsRowContent(leftText: ksLate + ':', rightText: "No"),
-                        kH12sizedBox,
-                        const DetailsRowContent(leftText: ksStatus + ':', rightText: "Paid"),
-                        kH12sizedBox,
-                        const DetailsRowContent(leftText: ksPaymentConsideration + ':', rightText: "No"),
-                        kH12sizedBox,
-                        const DetailsRowContent(leftText: ksPaymentDate + ':', rightText: "01-10-2022"),
-                        kH12sizedBox,
-                        const DetailsRowContent(leftText: ksPaymentMonth + ':', rightText: "October"),
-                        kH12sizedBox,
-                        const DetailsRowContent(leftText: ksPaymentFor + ':', rightText: "Rent Payment"),
-                        kH12sizedBox,
-                        const DetailsRowContent(leftText: ksCreatingTime + ':', rightText: "06:14 | 13/07/2021"),
-                        kH12sizedBox,
-                        const DetailsRowContent(leftText: ksUpdatingTime + ':', rightText: "06:14 | 13/07/2021"),
-                      ],
+                const CustomRequiredText(text: ksProperty),
+                kH8sizedBox,
+                CustomTextField(
+                  label: ksProperty,
+                  textEditingController: _rentController.propertyTextEditingController,
+                ),
+                kH16sizedBox,
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const CustomRequiredText(text: ksPaidAmount),
+                          kH8sizedBox,
+                          CustomTextField(
+                            label: ksPaidAmount,
+                            textEditingController: _rentController.paidAmountTextEditingController,
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
+                    kW20sizedBox,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const CustomRequiredText(text: ksDueAmount),
+                          kH8sizedBox,
+                          CustomTextField(
+                            label: ksDueAmount,
+                            textEditingController: _rentController.dueAmountTextEditingController,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
                 kH16sizedBox,
-                Text(ksPaymentNote + ':', style: smallSubTitleTextStyle(cMainBlackColor)),
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const CustomRequiredText(text: ksMonth),
+                          kH8sizedBox,
+                          CustomTextField(
+                            label: ksMonth,
+                            textEditingController: _rentController.monthTextEditingController,
+                          ),
+                        ],
+                      ),
+                    ),
+                    kW20sizedBox,
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const CustomRequiredText(text: ksPaymentDate),
+                          kH8sizedBox,
+                          CustomTextField(
+                            label: ksPaymentDate,
+                            textEditingController: _rentController.paymentDateTextEditingController,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+                kH16sizedBox,
+                const CustomRequiredText(text: ksDuePaymentConsider),
+                kH8sizedBox,
+                CustomTextField(
+                  label: ksDuePaymentConsider,
+                  textEditingController: _rentController.duePaymentConsiderTextEditingController,
+                ),
+                kH16sizedBox,
+                const CustomRequiredText(text: ksPaymentNote),
+                kH8sizedBox,
+                CustomTextField(
+                  label: ksWriteHere,
+                  maxLines: 5,
+                  maxLength: k5LinesInputLength,
+                  textEditingController: _rentController.paymentNoteTextEditingController,
+                ),
                 kH12sizedBox,
-                Container(
-                  decoration: BoxDecoration(
-                    color: cWhiteColor,
-                    borderRadius: k10BorderRadius,
-                  ),
-                  width: width,
-                  child: Padding(
-                    padding: const EdgeInsets.all(kSmallPaddingUnit * 4),
-                    child: Text(
-                      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Erat lorem aliquam quis mattis eget eu. Eget magna tempus, massa interdum elit convallis aliquet sollicitudin ut. Pharetra ut massa tincidunt elit quisque eget eget mauris. Feugiat duis non amet volutpat. Commodo interdum sapien gravida in odio.",
-                      textAlign: TextAlign.justify,
-                      style: smallBodyTextStyle(cGrey1Color),
-                    ),
-                  ),
-                ),
-                kH20sizedBox,
               ],
             ),
           ),
