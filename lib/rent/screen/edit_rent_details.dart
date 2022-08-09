@@ -55,6 +55,7 @@ class EditRentDetails extends StatelessWidget {
                           CustomTextField(
                             label: ksPaidAmount,
                             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                            inputType: TextInputType.number,
                             textEditingController: _rentController.editPaidAmountTextEditingController,
                           ),
                         ],
@@ -70,6 +71,7 @@ class EditRentDetails extends StatelessWidget {
                           CustomTextField(
                             label: ksDueAmount,
                             inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                            inputType: TextInputType.number,
                             textEditingController: _rentController.editDueAmountTextEditingController,
                           ),
                         ],
