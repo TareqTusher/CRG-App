@@ -1,7 +1,7 @@
 List propertyListData = [
   {
     "name": "Property House of Huston",
-    "image": "https://cdn.pixabay.com/photo/2019/09/30/16/00/house-4516175__340.jpg",
+    "image": "https://cdn1.parksmedia.wdprapps.disney.com/media/blog/wp-content/uploads/2015/06/inhinh657551.jpg",
     "area": 2500,
     "beds": 1,
     "rent": 5200,

@@ -122,18 +122,17 @@ class HomeWidget extends StatelessWidget {
             ),
             kH16sizedBox,
             ListView.builder(
-              padding: EdgeInsets.symmetric(horizontal: kHorizontalPadding),
+              padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
               shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
+              physics: const NeverScrollableScrollPhysics(),
               itemCount: serviceRequestListData.length,
               itemBuilder: (BuildContext listContext, int index) {
-                var _item = serviceRequestListData[index];
                 return Padding(
-                  padding: EdgeInsets.only(bottom: kHorizontalPadding),
+                  padding: const EdgeInsets.only(bottom: k8Padding),
                   child: CustomListTile(
-                    leading: CircularLeading(),
+                    leading: const CircularLeading(),
                     isNew: true,
-                    title: "Light Reparing",
+                    title: "Light Repairing",
                     subtitle: "Property House of Huston",
                     trailing: Icon(
                       CRGIcons.rightArrow,
@@ -144,6 +143,7 @@ class HomeWidget extends StatelessWidget {
                 );
               },
             ),
+            kH16sizedBox,
           ],
         ),
       ),

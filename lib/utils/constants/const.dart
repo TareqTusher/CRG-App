@@ -83,6 +83,7 @@ const kW20sizedBox = SizedBox(width: k8Padding * 5);
 
 //* empty sized box with only height
 const kH8sizedBox = SizedBox(height: k8Padding);
+const kH12sizedBox = SizedBox(height: kSmallPaddingUnit * 3);
 const kH16sizedBox = SizedBox(height: k8Padding * 2);
 const kH20sizedBox = SizedBox(height: k8Padding * 5);
 const kH24sizedBox = SizedBox(height: k8Padding * 6);

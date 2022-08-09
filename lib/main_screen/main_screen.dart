@@ -24,6 +24,7 @@ class MainScreen extends StatelessWidget {
           selectedLabelStyle: smallBodyTextStyle(cPrimaryColor),
           unselectedLabelStyle: smallBodyTextStyle(cGrey1Color),
           type: BottomNavigationBarType.fixed,
+          backgroundColor: cWhiteColor,
           items: <BottomNavigationBarItem>[
             BottomNavigationBarItem(icon: Icon(_selectedBottomIndex.value != 0 ? CRGIcons.homeOutline : CRGIcons.homeFilled), label: ksHome),
             BottomNavigationBarItem(icon: Icon(_selectedBottomIndex.value != 1 ? CRGIcons.rentOutlined : CRGIcons.rentFilled), label: ksRent),
