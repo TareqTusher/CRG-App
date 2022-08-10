@@ -13,7 +13,9 @@ const double kSmallListItemHeight = 56.0;
 const double kInfoButtonHeight = 56.0;
 
 const double kButtonHeight = 48.0;
+const double kSmallButtonHeight = 32.0;
 const double kButtonMaxWidth = 200.0;
+const double kCommonElevation = 5.0;
 
 const double kAlertDialogMinHeight = 340.0;
 
@@ -29,9 +31,10 @@ const double kServiceRequestListItemWidth = 156.0;
 
 const int kMinPasswordLength = 8;
 const int kMinNameLength = 4;
-const int kOTPLength = 4;
+const int kMaxListItemInHome = 5;
 
 BorderRadius k10BorderRadius = BorderRadius.circular(10);
+BorderRadius k8BorderRadius = BorderRadius.circular(8);
 BorderRadius kCircularHeadedButtonBorderRadius = BorderRadius.circular(100);
 
 //* info:: box border
@@ -48,6 +51,7 @@ const double kFontSize12 = 12;
 //* end:: font sizes
 
 //* main icon size
+const double kIconSize16 = 16;
 const double kIconSize20 = 20;
 const double kIconSize24 = 24;
 
@@ -69,21 +73,29 @@ const double kSmallDeviceSizeLimit = 750;
 //* padding for different component
 const double k8Padding = 8.0;
 const double kHorizontalPadding = 20.0;
+const double kSmallPaddingUnit = 4.0;
 
 //* empty sized box with only width
 const kEmptySizedBox = SizedBox();
 const kW8sizedBox = SizedBox(width: k8Padding);
-const kW16sizedBox = SizedBox(width: k8Padding * 2);
-const kW20sizedBox = SizedBox(width: k8Padding * 5);
+const kW12sizedBox = SizedBox(width: kSmallPaddingUnit * 3);
+const kW16sizedBox = SizedBox(width: kSmallPaddingUnit * 4);
+const kW20sizedBox = SizedBox(width: kSmallPaddingUnit * 5);
 
 //* empty sized box with only height
-const kH8sizedBox = SizedBox(height: k8Padding);
-const kH16sizedBox = SizedBox(height: k8Padding * 2);
-const kH20sizedBox = SizedBox(height: k8Padding * 5);
-const kH24sizedBox = SizedBox(height: k8Padding * 6);
+const kH8sizedBox = SizedBox(height: kSmallPaddingUnit * 2);
+const kH12sizedBox = SizedBox(height: kSmallPaddingUnit * 3);
+const kH16sizedBox = SizedBox(height: kSmallPaddingUnit * 4);
+const kH20sizedBox = SizedBox(height: kSmallPaddingUnit * 5);
+const kH24sizedBox = SizedBox(height: kSmallPaddingUnit * 6);
+const kH40sizedBox = SizedBox(height: kSmallPaddingUnit * 10);
 
 const int k1LineInputLength = 160;
 const int k5LinesInputLength = 250;
 
-const double kCommonElevation = 0;
 const double kDialogTitleContainerHeight = 35;
+
+const double kDotIndicatorDiameter = 8;
+
+const double h10 = 10;
+const double w10 = 10;
