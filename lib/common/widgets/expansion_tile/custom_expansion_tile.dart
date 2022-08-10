@@ -30,21 +30,22 @@ class CustomExpansionTile extends StatelessWidget {
           initiallyExpanded: index == selected.value,
           key: Key(index.toString()),
           onExpansionChanged: ((newState) {
+            //todo:: if necessary to add more action, then keep it into common controller 
             if (newState) {
               selected.value = index;
             } else {
               selected.value = -1;
             }
           }),
-          childrenPadding: EdgeInsets.fromLTRB(kSmallPaddingUnit * 4, 0, kSmallPaddingUnit * 4, kSmallPaddingUnit * 4),
-          children: [CustomDivider(), kH12sizedBox, expansionTileChildren],
+          childrenPadding: const EdgeInsets.fromLTRB(kSmallPaddingUnit * 4, 0, kSmallPaddingUnit * 4, kSmallPaddingUnit * 4),
+          children: [const CustomDivider(), kH12sizedBox, expansionTileChildren],
           trailing: Icon(
             index == selected.value ? Icons.arrow_right : Icons.arrow_drop_down,
             color: cGrey1Color,
             size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
           ),
           title: Text(
-            'title titletitle title titletitle titletitle titletitle title titletitle titletitle titletitle title titletitle title',
+            title,
             style: smallSubTitleTextStyle(cMainBlackColor),
             overflow: TextOverflow.ellipsis,
           ),
