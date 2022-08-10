@@ -1,4 +1,4 @@
-import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 
 class CustomExpansionTile extends StatelessWidget {
   const CustomExpansionTile({

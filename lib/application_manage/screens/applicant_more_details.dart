@@ -1,6 +1,5 @@
-import 'package:crg_flutter_app/application_manage/controller/application_manage_controller.dart';
-import 'package:crg_flutter_app/common/widgets/app_bar/custom_appbar.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/application_manage/application_manage_imports.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 
 class ApplicantMoreDetails extends StatelessWidget {
   ApplicantMoreDetails({Key? key, required this.title}) : super(key: key);
@@ -25,49 +24,44 @@ class ApplicantMoreDetails extends StatelessWidget {
         child: CustomScrollView(
           slivers: [
             SliverList(
-              delegate: SliverChildBuilderDelegate(
-                (c, i) {
-                  return Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            CustomListTile(
-                              leading: const CircularLeading(icon: CRGIcons.user),
-                              title: title,
+              delegate: SliverChildBuilderDelegate((c, i) {
+                return Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          CustomListTile(
+                            leading: const CircularLeading(icon: CRGIcons.user),
+                            title: title,
+                          ),
+                          kH16sizedBox,
+                          SingleChildScrollView(
+                            child: ListView.builder(
+                              itemCount: 5,
+                              physics: const NeverScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              padding: const EdgeInsets.all(0.0),
+                              itemBuilder: (BuildContext context, int index) {
+                                return Padding(
+                                  padding: const EdgeInsets.only(bottom: kSmallPaddingUnit * 4),
+                                  child: CustomExpansionTile(
+                                    title: 'title',
+                                    selected: _applicationManageController.selectedMoreDetailsExpansionTile,
+                                    index: i,
+                                    expansionTileChildren: _applicationManageController.extensionTileContent()[index],
+                                  ),
+                                );
+                              },
                             ),
-                            kH16sizedBox,
-                            Obx(
-                              () => ListView.builder(
-                                padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
-                                itemCount: 3,
-                                physics: const NeverScrollableScrollPhysics(),
-                                key: Key('builder ${_applicationManageController.selectedMoreDetailsExpansionTile.toString()}'),
-                                itemBuilder: (context, i) {
-                                  return Padding(
-                                    padding: const EdgeInsets.only(bottom: kSmallPaddingUnit * 4),
-                                    child: IntrinsicHeight(
-                                      child: CustomExpansionTile(
-                                        title: 'title',
-                                        selected: _applicationManageController.selectedMoreDetailsExpansionTile,
-                                        index: i,
-                                        borderColor: cGrey3Color,
-                                        expansionTileChildren: _applicationManageController.extensionTileContent(),
-                                      ),
-                                    ),
-                                  );
-                                },
-                              ),
-                            ),
-                          ],
-                        ),
-                      )
-                    ],
-                  );
-                },
-              ),
+                          )
+                        ],
+                      ),
+                    )
+                  ],
+                );
+              }, childCount: 1),
             ),
             SliverFillRemaining(
               hasScrollBody: false,

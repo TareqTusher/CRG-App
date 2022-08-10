@@ -1,7 +1,5 @@
-import 'package:crg_flutter_app/home/controller/home_controller.dart';
-import 'package:crg_flutter_app/home/widgets/property_list_container.dart';
-import 'package:crg_flutter_app/home/widgets/service_request_list_container.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
+import 'package:crg_flutter_app/home/home_imports.dart';
 
 class HomeWidget extends StatelessWidget {
   HomeWidget({Key? key}) : super(key: key);

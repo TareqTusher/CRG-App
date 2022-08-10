@@ -1,7 +1,5 @@
-import 'package:crg_flutter_app/application_manage/controller/application_manage_controller.dart';
-import 'package:crg_flutter_app/application_manage/screens/applicant_more_details.dart';
-import 'package:crg_flutter_app/common/widgets/app_bar/custom_appbar.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/application_manage/application_manage_imports.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 
 class ApplicantDetails extends StatelessWidget {
   ApplicantDetails({Key? key}) : super(key: key);
