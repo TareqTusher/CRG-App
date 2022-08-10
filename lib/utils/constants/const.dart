@@ -53,6 +53,7 @@ const double kFontSize12 = 12;
 //* main icon size
 const double kIconSize16 = 16;
 const double kIconSize20 = 20;
+const double kIconSize24 = 24;
 
 //* upload icon size
 const double kIconSize32 = 32;
