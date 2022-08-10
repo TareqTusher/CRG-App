@@ -2,6 +2,8 @@ import 'package:crg_flutter_app/utils/constants/imports.dart';
 import 'package:intl/intl.dart';
 
 class GlobalController extends GetxController {
+  final RxInt selectedBottomIndex = RxInt(0);
+  
   final RxMap appLang = RxMap({'langCode': 'en', 'countryCode': 'US'});
 
   //* info:: common date picker
