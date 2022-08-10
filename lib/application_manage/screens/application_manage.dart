@@ -24,7 +24,7 @@ class ApplicationManage extends StatelessWidget {
             return Padding(
               padding: EdgeInsets.only(bottom: (index == 14) ? kSmallPaddingUnit * 5 : k8Padding),
               child: CustomListTile(
-                onPressed: () => Get.toNamed(krRentDetails),
+                onPressed: () => Get.toNamed(krApplicationDetails),
                 leading: const CircularLeading(icon: CRGIcons.user),
                 isNew: true,
                 title: "Shohag Noor",

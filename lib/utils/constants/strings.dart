@@ -62,7 +62,7 @@ const String ksSave = 'Save';
 
 //* Application Manage strings
 const String ksApplicationManage = 'Application Manage';
-const String ksApplicationDetails = 'Application Details';
+const String ksApplicantInformation = "Applicant Information's";
 const String ksFirstName = 'First Name';
 const String ksLastName = 'Last Name';
 const String ksEmail = 'Email';

@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/application_manage/controller/application_manage_controller.dart';
 import 'package:crg_flutter_app/application_manage/screens/application_manage.dart';
 import 'package:crg_flutter_app/common/controllers/global_controller.dart';
 import 'package:crg_flutter_app/home/controller/home_controller.dart';
@@ -41,6 +42,8 @@ class MainScreen extends StatelessWidget {
               Get.delete<HomeController>();
             } else if (_globalController.selectedBottomIndex.value == 1) {
               Get.delete<RentController>();
+            } else if (_globalController.selectedBottomIndex.value == 2) {
+              Get.delete<ApplicationManageController>();
             }
             _globalController.selectedBottomIndex.value = i;
 
@@ -48,6 +51,8 @@ class MainScreen extends StatelessWidget {
               Get.find<HomeController>();
             } else if (_globalController.selectedBottomIndex.value == 1) {
               Get.find<RentController>();
+            } else if (_globalController.selectedBottomIndex.value == 2) {
+              Get.find<ApplicationManageController>();
             }
           },
           fixedColor: cPrimaryColor,
