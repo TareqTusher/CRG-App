@@ -247,5 +247,19 @@ const String ksSelectPriceRange = 'Select price range';
 const String ksSelectCategoryToFindCards = 'Select category first to find your desired card';
 const String ksNoDataAvailable = 'No data available';
 
+//* month names
+const String ksJanuary = 'January';
+const String ksFebruary = 'February';
+const String ksMarch = 'March';
+const String ksApril = 'April';
+const String ksMay = 'May';
+const String ksJune = 'June';
+const String ksJuly = 'July';
+const String ksAugust = 'August';
+const String ksSeptember = 'September';
+const String ksOctober = 'October';
+const String ksNovember = 'November';
+const String ksDecember = 'December';
+
 //* end:: string
 

@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/common/controllers/global_controller.dart';
 import 'package:crg_flutter_app/common/widgets/app_bar/custom_appbar.dart';
 import 'package:crg_flutter_app/common/widgets/custom_drop_down.dart';
 import 'package:crg_flutter_app/common/widgets/rich_text/custom_required_text.dart';
@@ -8,6 +9,7 @@ class EditRentDetails extends StatelessWidget {
   EditRentDetails({Key? key}) : super(key: key);
 
   final RentController _rentController = Get.find<RentController>();
+  final GlobalController _globalController = Get.find<GlobalController>();
 
   @override
   Widget build(BuildContext context) {
@@ -92,18 +94,10 @@ class EditRentDetails extends StatelessWidget {
                               children: [
                                 const CustomRequiredText(text: ksPaymentMonth),
                                 kH8sizedBox,
-                                Obx(
-                                  () => CustomListTile(
-                                    title: Text((_rentController.editSelectedPaymentMonth.value ?? ksPaymentMonth).toString(), style: bodyTextStyle(cMainBlackColor)),
-                                    itemColor: cGrey3Color,
-                                    onPressed: () {
-                                      _rentController.pickDate(
-                                        context: context,
-                                        initDate: _rentController.firstDate,
-                                        selectedDate: _rentController.editSelectedPaymentMonth,
-                                      );
-                                    },
-                                  ),
+                                CustomDropdownWithName(
+                                  list: _globalController.monthList,
+                                  selected: _rentController.editSelectedPaymentMonth,
+                                  onChange: (v) => _rentController.editSelectedPaymentMonth.value = v.toString(),
                                 ),
                               ],
                             ),
