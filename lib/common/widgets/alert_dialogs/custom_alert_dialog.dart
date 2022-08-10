@@ -1,4 +1,3 @@
-
 import 'package:crg_flutter_app/common/common_imports.dart';
 
 class CustomAlertDialog extends StatelessWidget {
@@ -31,7 +30,8 @@ class CustomAlertDialog extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             if (title != null)
-              Center(
+              Positioned(
+                bottom: 0,
                 child: Text(
                   title!,
                   textAlign: TextAlign.center,
@@ -39,8 +39,8 @@ class CustomAlertDialog extends StatelessWidget {
                 ),
               ),
             Positioned(
-              right: -10,
-              top: -5,
+              right: -5,
+              top: 0,
               child: SizedBox(
                 height: kDialogTitleContainerHeight,
                 child: CustomButton(
@@ -52,16 +52,19 @@ class CustomAlertDialog extends StatelessWidget {
           ],
         ),
       ),
-      contentPadding: const EdgeInsets.all(kSmallPaddingUnit * 3),
+      contentPadding: const EdgeInsets.fromLTRB(kSmallPaddingUnit * 4, kSmallPaddingUnit * 4, kSmallPaddingUnit * 4, 0),
       insetPadding: const EdgeInsets.all(kSmallPaddingUnit * 5),
       buttonPadding: EdgeInsets.zero,
-      actionsPadding: const EdgeInsets.symmetric(vertical: kSmallPaddingUnit * 3, horizontal: kSmallPaddingUnit * 5),
+      actionsPadding: const EdgeInsets.symmetric(vertical: kSmallPaddingUnit * 4, horizontal: kSmallPaddingUnit * 5),
       content: addContent,
-      actions: [
-        Row(
-          children: [for (int i = 0; i < actions!.length; i++) actions![i]],
-        )
-      ],
+      actions: actions != null
+          ? [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [for (int i = 0; i < actions!.length; i++) actions![i]],
+              )
+            ]
+          : null,
     );
   }
 }

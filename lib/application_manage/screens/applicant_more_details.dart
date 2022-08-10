@@ -15,7 +15,12 @@ class ApplicantMoreDetails extends StatelessWidget {
         child: CustomAppBar(
           title: title,
           onBack: () => Get.back(),
-          action: const [CustomButton(label: CRGIcons.remarks)],
+          action: [
+            CustomButton(
+              label: CRGIcons.remarks,
+              onPressed: () => _applicationManageController.addRemarkAlertDialog(context),
+            )
+          ],
         ),
       ),
       body: SizedBox(

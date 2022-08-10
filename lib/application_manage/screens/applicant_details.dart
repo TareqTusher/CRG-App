@@ -15,7 +15,12 @@ class ApplicantDetails extends StatelessWidget {
         child: CustomAppBar(
           title: ksApplicantInformation,
           onBack: () => Get.back(),
-          action: const [CustomButton(label: CRGIcons.remarks)],
+          action: [
+            CustomButton(
+              label: CRGIcons.remarks,
+              onPressed: () => _applicationManageController.addRemarkAlertDialog(context),
+            )
+          ],
         ),
       ),
       body: Container(
@@ -81,7 +86,7 @@ class ApplicantDetails extends StatelessWidget {
                     CustomButton(
                       label: ksDelete,
                       buttonColor: cWarningColor,
-                      onPressed: () => Get.back(),
+                      onPressed: () => _applicationManageController.deleteApplicationAlertDialog(context),
                     ),
                     kH40sizedBox,
                   ],
