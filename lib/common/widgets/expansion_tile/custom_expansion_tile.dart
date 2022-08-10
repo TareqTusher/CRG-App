@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:crg_flutter_app/common/common_imports.dart';
 
 class CustomExpansionTile extends StatelessWidget {
@@ -23,6 +25,7 @@ class CustomExpansionTile extends StatelessWidget {
       decoration: BoxDecoration(
         border: Border.all(color: borderColor, width: 1),
         borderRadius: BorderRadius.circular(8.0),
+        color: cWhiteColor,
       ),
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: cTransparentColor),
@@ -39,10 +42,13 @@ class CustomExpansionTile extends StatelessWidget {
           }),
           childrenPadding: const EdgeInsets.fromLTRB(kSmallPaddingUnit * 4, 0, kSmallPaddingUnit * 4, kSmallPaddingUnit * 4),
           children: [const CustomDivider(), kH12sizedBox, expansionTileChildren],
-          trailing: Icon(
-            index == selected.value ? Icons.arrow_right : Icons.arrow_drop_down,
-            color: cGrey1Color,
-            size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
+          trailing: Transform.rotate(
+            angle: index == selected.value ? pi : 0,
+            child: Icon(
+              CRGIcons.downArrow,
+              color: cGrey1Color,
+              size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
+            ),
           ),
           title: Text(
             title,

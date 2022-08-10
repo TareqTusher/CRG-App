@@ -31,7 +31,10 @@ class ApplicantDetails extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     CustomListTile(
-                      onPressed: () => Get.to(() => ApplicantMoreDetails(title: "Shohag Noor")),
+                      onPressed: () {
+                        _applicationManageController.setupMoreApplicationDetails();
+                        Get.to(() => ApplicantMoreDetails(title: "Shohag Noor"));
+                      },
                       leading: const CircularLeading(icon: CRGIcons.user),
                       title: "Shohag Noor",
                       trailing: Icon(

@@ -1,4 +1,3 @@
-
 import 'package:crg_flutter_app/common/common_imports.dart';
 
 class CustomButton extends StatelessWidget {
@@ -72,11 +71,13 @@ class CustomButton extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: textStyle ?? (isTextButton ? captionTextStyle(cPrimaryColor) : ((onPressed == null) ? subTitleTextStyle(cGrey1Color) : subTitleTextStyle(cWhiteColor))),
                   )
-                : Icon(
-                    label,
-                    color: iconColor,
-                    size: height > kSmallDeviceSizeLimit ? kIconSize20 : kIconSize16,
-                  ),
+                : label is IconData
+                    ? Icon(
+                        label,
+                        color: iconColor,
+                        size: height > kSmallDeviceSizeLimit ? kIconSize20 : kIconSize16,
+                      )
+                    : label,
           ),
         ),
       ),

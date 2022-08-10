@@ -1,7 +1,14 @@
 import 'package:crg_flutter_app/common/common_imports.dart';
 
 class ApplicationManageController extends GetxController {
+  /*
+  |--------------------------------------------------------------------------
+  | //! info:: more application details
+  |--------------------------------------------------------------------------
+  */
   final RxInt selectedMoreDetailsExpansionTile = RxInt(0);
+  void setupMoreApplicationDetails() => selectedMoreDetailsExpansionTile.value = 0;
+  List extensionTileTitle = [ksCurrentResidence.tr, ksCurrentEmploymentInformation.tr, ksPreviousEmploymentInformation.tr, ksEmergencyContact.tr, ksAction.tr];
   List extensionTileContent() {
     return [
       Column(
@@ -81,14 +88,30 @@ class ApplicationManageController extends GetxController {
         ],
       ),
       Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(ksApplicationRemarks, style: bodyTextStyle(cMainBlackColor),),
+          Text(ksApplicationRemarks, style: bodyTextStyle(cMainBlackColor)),
           kH12sizedBox,
           Text(
             "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Erat lorem aliquam quis mattis eget eu. Eget magna tempus, massa interdum elit convallis aliquet sollicitudin ut. Pharetra ut massa tincidunt elit quisque eget eget mauris. Feugiat duis non amet volutpat. Commodo interdum sapien gravida in odio.",
             textAlign: TextAlign.justify,
             style: smallBodyTextStyle(cGrey1Color),
           ),
+          kH20sizedBox,
+          Row(
+            children: [
+              Expanded(
+                child: CustomButton(
+                  label: Text(ksReject, style: subTitleTextStyle(cWarningColor)),
+                  borderColor: cWarningColor,
+                  buttonColor: cWhiteColor,
+                  onPressed: () {},
+                ),
+              ),
+              kW60sizedBox,
+              Expanded(child: CustomButton(label: ksAccept, onPressed: () {})),
+            ],
+          )
         ],
       ),
     ];

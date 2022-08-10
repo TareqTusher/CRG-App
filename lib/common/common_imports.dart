@@ -13,7 +13,6 @@ export 'widgets/divider/custom_divider.dart';
 export 'widgets/expansion_tile/custom_expansion_tile.dart';
 export 'widgets/rich_text/custom_required_text.dart';
 export 'widgets/textfield/custom_textfield.dart';
-export 'widgets/textfield/textfield.dart';
 export 'package:flutter/material.dart';
 export 'package:flutter/services.dart';
 export 'package:get/get.dart';
