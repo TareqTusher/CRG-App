@@ -1,56 +1,59 @@
-import 'package:crg_flutter_app/common/widgets/details_row_content.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
-import 'package:crg_flutter_app/utils/utility_functions.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
-class HomePage extends StatefulWidget {
-  const HomePage({Key? key}) : super(key: key);
+class HomePage extends StatelessWidget {
+  HomePage({
+    Key? key,
+  }) : super(key: key);
 
-  @override
-  State<HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<HomePage> {
-  void _incrementCounter() {
-    setState(() {});
-  }
+  final RxInt selected = RxInt(0);
 
   @override
   Widget build(BuildContext context) {
-    heightWidthKeyboardValue(context);
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('title'),
-      ),
-      body: Column(
-        children: [
-          CommonItemContainer(
-            isNew: true,
-            leading: CircularLeading(),
-            title: 'title',
-            subtitle: 'subtitle',
-            trailing: ClipOval(
-              child: TextButton(
-                style: kTextButtonStyle,
-                onPressed: () {},
-                child: Padding(
-                  padding: const EdgeInsets.all(k8Padding),
-                  child: Icon(
-                    Icons.arrow_back,
-                    size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
-                    color: cGrey1Color,
-                  ),
+      backgroundColor: Colors.white,
+      body: Obx(
+        () => Padding(
+          padding: const EdgeInsets.symmetric(vertical: kSmallPaddingUnit * 10),
+          child: ListView.builder(
+            padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
+            itemCount: 3,
+            key: Key('builder ${selected.toString()}'),
+            itemBuilder: (context, i) {
+              return Padding(
+                padding: const EdgeInsets.only(bottom: kSmallPaddingUnit * 4),
+                child: CustomExpansionTile(
+                  title: 'title',
+                  selected: selected,
+                  index: i,
+                  borderColor: cGrey3Color,
+                  expansionTileChildren: extensionTileContent(),
                 ),
-              ),
-            ),
+              );
+            },
           ),
-        ],
+        ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ),
+    );
+  }
+
+  Widget extensionTileContent() {
+    return Column(
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('data'),
+            Text('data'),
+          ],
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text('data'),
+            Text('data'),
+          ],
+        )
+      ],
     );
   }
 }
