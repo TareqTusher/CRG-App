@@ -28,60 +28,65 @@ class AddRent extends StatelessWidget {
             SliverPadding(
               padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
               sliver: SliverList(
-                delegate: SliverChildListDelegate([
-                  Row(
+                delegate: SliverChildBuilderDelegate((c, i) {
+                  return Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const CustomRequiredText(text: ksPaymentAmount),
-                            kH8sizedBox,
-                            CustomTextField(
-                              label: ksPaymentAmount,
-                              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                              inputType: TextInputType.number,
-                              textEditingController: _rentController.addPaymentAmountTextEditingController,
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const CustomRequiredText(text: ksPaymentAmount),
+                                kH8sizedBox,
+                                CustomTextField(
+                                  label: ksPaymentAmount,
+                                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                                  inputType: TextInputType.number,
+                                  textEditingController: _rentController.addPaymentAmountTextEditingController,
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
+                          ),
+                          kW20sizedBox,
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const CustomRequiredText(text: ksDueAmount),
+                                kH8sizedBox,
+                                CustomTextField(
+                                  label: ksDueAmount,
+                                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                                  inputType: TextInputType.number,
+                                  textEditingController: _rentController.addDueAmountTextEditingController,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
                       ),
-                      kW20sizedBox,
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const CustomRequiredText(text: ksDueAmount),
-                            kH8sizedBox,
-                            CustomTextField(
-                              label: ksDueAmount,
-                              inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                              inputType: TextInputType.number,
-                              textEditingController: _rentController.addDueAmountTextEditingController,
-                            ),
-                          ],
-                        ),
+                      kH8sizedBox,
+                      const CustomRequiredText(text: ksDuePaymentConsider),
+                      kH8sizedBox,
+                      CustomDropdownWithName(
+                        list: const ["Heaven Home Forever", "Heaven Forever"],
+                        selected: _rentController.addSelectedPaymentFor,
+                        onChange: (v) => _rentController.addSelectedPaymentFor.value = v.toString(),
+                      ),
+                      kH16sizedBox,
+                      const CustomRequiredText(text: ksPaymentNote),
+                      kH8sizedBox,
+                      CustomTextField(
+                        label: ksWriteHere,
+                        maxLines: 5,
+                        maxLength: k5LinesInputLength,
+                        textEditingController: _rentController.addPaymentNoteTextEditingController,
                       ),
                     ],
-                  ),
-                  kH8sizedBox,
-                  const CustomRequiredText(text: ksDuePaymentConsider),
-                  kH8sizedBox,
-                  CustomDropdownWithName(
-                    list: const ["Heaven Home Forever", "Heaven Forever"],
-                    selected: _rentController.addSelectedPaymentFor,
-                    onChange: (v) => _rentController.addSelectedPaymentFor.value = v.toString(),
-                  ),
-                  kH16sizedBox,
-                  const CustomRequiredText(text: ksPaymentNote),
-                  kH8sizedBox,
-                  CustomTextField(
-                    label: ksWriteHere,
-                    maxLines: 5,
-                    maxLength: k5LinesInputLength,
-                    textEditingController: _rentController.addPaymentNoteTextEditingController,
-                  ),
-                ]),
+                  );
+                }, childCount: 1),
               ),
             ),
             SliverFillRemaining(
@@ -90,7 +95,7 @@ class AddRent extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Expanded(child: kH12sizedBox),
-                  CustomButton(label: ksSave, onPressed: () {}),
+                  CustomButton(label: ksSave, onPressed: () => Get.back()),
                   kH40sizedBox,
                 ],
               ),

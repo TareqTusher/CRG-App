@@ -41,9 +41,10 @@ class EditRentDetails extends StatelessWidget {
                       kH8sizedBox,
                       const CustomRequiredText(text: ksProperty),
                       kH8sizedBox,
-                      CustomTextField(
-                        label: ksProperty,
-                        textEditingController: _rentController.editPropertyTextEditingController,
+                      CustomDropdownWithName(
+                        list: const ["Heaven Home Forever", "Heaven Forever"],
+                        selected: _rentController.editSelectedPayment,
+                        onChange: (v) => _rentController.editSelectedPayment.value = v.toString(),
                       ),
                       kH8sizedBox,
                       Row(
@@ -164,7 +165,7 @@ class EditRentDetails extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Expanded(child: kH12sizedBox),
-                  CustomButton(label: ksSaveChanges, onPressed: () {}),
+                  CustomButton(label: ksSaveChanges, onPressed: () => Get.back()),
                   kH40sizedBox,
                 ],
               ),

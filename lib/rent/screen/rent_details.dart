@@ -38,6 +38,9 @@ class RentDetails extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CustomListTile(
+                  onPressed: (){
+                    //todo:: linkup to property profile
+                  },
                   leading: const CircularLeading(icon: CRGIcons.property),
                   title: "Heaven Villa Houston",
                   trailing: Icon(

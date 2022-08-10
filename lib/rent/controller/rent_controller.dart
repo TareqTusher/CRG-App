@@ -9,7 +9,7 @@ class RentController extends GetxController {
   |--------------------------------------------------------------------------
   */
   final TextEditingController editUserTextEditingController = TextEditingController();
-  final TextEditingController editPropertyTextEditingController = TextEditingController();
+  final RxString editSelectedPayment = RxString('');
   final TextEditingController editPaidAmountTextEditingController = TextEditingController();
   final TextEditingController editDueAmountTextEditingController = TextEditingController();
   final TextEditingController editPaymentNoteTextEditingController = TextEditingController();
@@ -19,7 +19,7 @@ class RentController extends GetxController {
 
   void setupEditRentDetails() {
     editUserTextEditingController.text = "Shohag Noor";
-    editPropertyTextEditingController.text = "Heaven Home Forever";
+    editSelectedPayment.value = "Heaven Home Forever";
     editPaidAmountTextEditingController.text = "1000";
     editDueAmountTextEditingController.text = "0";
     editSelectedPaymentMonth.value = null;
