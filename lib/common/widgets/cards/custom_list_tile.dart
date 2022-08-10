@@ -9,17 +9,14 @@ class CustomListTile extends StatelessWidget {
     this.leading,
     this.trailing,
     this.itemColor = cWhiteColor,
-    this.borderColor = cWhiteColor,
+    this.borderColor = cTransparentColor,
     this.isNew = false,
-    this.titleTextStyle,
-    this.subTitleTextStyle,
   }) : super(key: key);
 
-  final String? title, subtitle;
+  final dynamic title, subtitle;
   final Function()? onPressed;
   final Widget? leading, trailing;
   final Color itemColor, borderColor;
-  final TextStyle? titleTextStyle, subTitleTextStyle;
   final bool isNew;
 
   @override
@@ -58,17 +55,21 @@ class CustomListTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (title != null)
-                        Text(
-                          title!,
-                          overflow: TextOverflow.ellipsis,
-                          style: titleTextStyle ?? smallSubTitleTextStyle(cMainBlackColor),
-                        ),
+                        (title is String)
+                            ? Text(
+                                title,
+                                overflow: TextOverflow.ellipsis,
+                                style: smallSubTitleTextStyle(cMainBlackColor),
+                              )
+                            : title,
                       if (subtitle != null)
-                        Text(
-                          subtitle!,
-                          overflow: TextOverflow.ellipsis,
-                          style: subTitleTextStyle ?? smallBodyTextStyle(cGrey1Color),
-                        ),
+                        (subtitle is String)
+                            ? Text(
+                                subtitle,
+                                overflow: TextOverflow.ellipsis,
+                                style: smallBodyTextStyle(cGrey1Color),
+                              )
+                            : subtitle,
                     ],
                   ),
                 ),
