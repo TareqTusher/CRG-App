@@ -44,7 +44,7 @@ class Login extends StatelessWidget {
                         textEditingController: _homeController.loginEmailTextEditingController,
                         inputAction: TextInputAction.next,
                       ),
-                      kH24sizedBox,
+                      kH8sizedBox,
                       Align(
                         alignment: Alignment.centerLeft,
                         child: Text(ksPassword, style: subTitleTextStyle(cMainBlackColor)),
