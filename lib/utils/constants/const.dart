@@ -8,6 +8,7 @@ double keyboardValue = 0.0;
 const double kBigCircleLeadingDiameter = 64.0;
 const double kCircleLeadingDiameter = 46.0;
 const double kTextFieldHeight = 48.0;
+const double kLoginLogoContainerRadius = 50.0;
 
 const double kListItemHeight = 70.0;
 const double kSmallListItemHeight = 56.0;
@@ -89,6 +90,7 @@ const kH12sizedBox = SizedBox(height: kSmallPaddingUnit * 3);
 const kH16sizedBox = SizedBox(height: kSmallPaddingUnit * 4);
 const kH20sizedBox = SizedBox(height: kSmallPaddingUnit * 5);
 const kH24sizedBox = SizedBox(height: kSmallPaddingUnit * 6);
+const kH28sizedBox = SizedBox(height: kSmallPaddingUnit * 7);
 const kH40sizedBox = SizedBox(height: kSmallPaddingUnit * 10);
 
 const int k1LineInputLength = 160;

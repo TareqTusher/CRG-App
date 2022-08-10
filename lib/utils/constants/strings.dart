@@ -6,6 +6,7 @@ import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 const String ksPoppins = 'Poppins';
 const String ksSQFt = 'sq ft'; //* square feet
+const String ksCRG = 'CRG';
 
 //!  --------------------------------------------
 
@@ -198,8 +199,10 @@ const String ksMoreInformation = "More Information's";
 const String ksLeaseManage = 'Lease Manage';
 const String ksUserLists = 'User Lists';
 const String ksLogout = 'Logout';
+const String ksLogin = 'Login';
 const String ksProfileInformation = 'Profile Information';
 const String ksPassword = 'Password';
+const String ksTypePassword = 'Type Password';
 const String ksDeletedUsers = 'Deleted Users';
 const String ksUserProfile = 'User Profile';
 const String ksMessage = 'Message';
