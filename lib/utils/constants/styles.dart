@@ -21,11 +21,11 @@ TextStyle smallSubTitleTextStyle(Color color) {
 }
 
 TextStyle smallBodyTextStyle(Color color) {
-  return TextStyle(fontFamily: ksPoppins, fontWeight: FontWeight.w400, fontSize: height > kSmallDeviceSizeLimit ? kFontSize12 : (kFontSize12 - 2), color: color);
+  return TextStyle(fontFamily: ksPoppins, fontWeight: FontWeight.w400, fontSize: kFontSize12, color: color);
 }
 
 TextStyle captionTextStyle(Color color) {
-  return TextStyle(fontFamily: ksPoppins, fontWeight: FontWeight.w400, fontSize: height > kSmallDeviceSizeLimit ? kFontSize12 : (kFontSize12 - 2), color: color);
+  return TextStyle(fontFamily: ksPoppins, fontWeight: FontWeight.w400, fontSize: kFontSize12, color: color);
 }
 
 //* info: remove extra padding from TextButton

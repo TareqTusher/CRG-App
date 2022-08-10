@@ -30,7 +30,7 @@ class CustomExpansionTile extends StatelessWidget {
           initiallyExpanded: index == selected.value,
           key: Key(index.toString()),
           onExpansionChanged: ((newState) {
-            //todo:: if necessary to add more action, then keep it into common controller 
+            //todo:: if necessary to add more action, then keep it into common controller
             if (newState) {
               selected.value = index;
             } else {
@@ -42,7 +42,7 @@ class CustomExpansionTile extends StatelessWidget {
           trailing: Icon(
             index == selected.value ? Icons.arrow_right : Icons.arrow_drop_down,
             color: cGrey1Color,
-            size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
+            size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize24,
           ),
           title: Text(
             title,
