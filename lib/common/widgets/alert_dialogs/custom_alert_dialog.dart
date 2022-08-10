@@ -56,7 +56,10 @@ class CustomAlertDialog extends StatelessWidget {
       insetPadding: const EdgeInsets.all(kSmallPaddingUnit * 5),
       buttonPadding: EdgeInsets.zero,
       actionsPadding: const EdgeInsets.symmetric(vertical: kSmallPaddingUnit * 4, horizontal: kSmallPaddingUnit * 5),
-      content: addContent,
+      content: Container(
+        constraints: BoxConstraints(maxHeight: height / 3),
+        child: addContent,
+      ),
       actions: actions != null
           ? [
               Row(
