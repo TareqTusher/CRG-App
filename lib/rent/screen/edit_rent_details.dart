@@ -43,7 +43,7 @@ class EditRentDetails extends StatelessWidget {
                       kH8sizedBox,
                       const CustomRequiredText(text: ksProperty),
                       kH8sizedBox,
-                      CustomDropdownWithName(
+                      CustomDropdown(
                         list: const ["Heaven Home Forever", "Heaven Forever"],
                         selected: _rentController.editSelectedPayment,
                         onChange: (v) => _rentController.editSelectedPayment.value = v.toString(),
@@ -61,6 +61,7 @@ class EditRentDetails extends StatelessWidget {
                                   label: ksPaidAmount,
                                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                                   inputType: TextInputType.number,
+                                  maxLength: kNumberInputLength,
                                   textEditingController: _rentController.editPaidAmountTextEditingController,
                                 ),
                               ],
@@ -77,6 +78,7 @@ class EditRentDetails extends StatelessWidget {
                                   label: ksDueAmount,
                                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                                   inputType: TextInputType.number,
+                                  maxLength: kNumberInputLength,
                                   textEditingController: _rentController.editDueAmountTextEditingController,
                                 ),
                               ],
@@ -94,7 +96,7 @@ class EditRentDetails extends StatelessWidget {
                               children: [
                                 const CustomRequiredText(text: ksPaymentMonth),
                                 kH8sizedBox,
-                                CustomDropdownWithName(
+                                CustomDropdown(
                                   list: _globalController.monthList,
                                   selected: _rentController.editSelectedPaymentMonth,
                                   onChange: (v) => _rentController.editSelectedPaymentMonth.value = v.toString(),
@@ -133,7 +135,7 @@ class EditRentDetails extends StatelessWidget {
                       kH12sizedBox,
                       const CustomRequiredText(text: ksDuePaymentConsider),
                       kH8sizedBox,
-                      CustomDropdownWithName(
+                      CustomDropdown(
                         list: const ["Yes", "No"],
                         selected: _rentController.editSelectedDuePaymentConsider,
                         onChange: (v) => _rentController.editSelectedDuePaymentConsider.value = v.toString(),

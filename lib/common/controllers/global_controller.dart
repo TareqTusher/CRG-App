@@ -8,7 +8,7 @@ class GlobalController extends GetxController {
   final List monthList = [ksJanuary, ksFebruary, ksMarch, ksApril, ksMay, ksJune, ksJuly, ksAugust, ksSeptember, ksOctober, ksNovember, ksDecember];
 
   //* info:: common date picker
-  Future<dynamic> selectDate(BuildContext context, {required DateTime initDate, required DateTime firstDate, DateTime? lastDate}) async {
+  Future<dynamic> selectDate(BuildContext context, {required DateTime initDate, DateTime? firstDate, DateTime? lastDate}) async {
     final RxList<dynamic> dateData = RxList<dynamic>([]);
     final RxString appDate = RxString("");
     final RxString serverDate = RxString("");
@@ -22,7 +22,7 @@ class GlobalController extends GetxController {
       context: context,
       builder: calendarTheme,
       initialDate: initDate,
-      firstDate: firstDate,
+      firstDate: firstDate??DateTime(2000),
       lastDate: lastDate ?? DateTime(3000),
     );
     if (pickedDate != null) {

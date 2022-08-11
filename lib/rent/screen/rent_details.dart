@@ -38,7 +38,7 @@ class RentDetails extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CustomListTile(
-                  onPressed: (){
+                  onPressed: () {
                     //todo:: linkup to property profile
                   },
                   leading: const CircularLeading(icon: CRGIcons.property),
@@ -61,40 +61,40 @@ class RentDetails extends StatelessWidget {
                     child: Column(
                       children: [
                         DetailsRowContent(
-                          leftText: ksUserName + ':',
+                          leftText: ksUserName,
                           rightText: "Hasnain Nisann",
                           rightTextStyle: captionTextStyle(cPrimaryColor, isUnderLine: true),
                         ),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksLeasedID + ':', rightText: "4"),
+                        const DetailsRowContent(leftText: ksLeasedID, rightText: "4"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksTotalAmount + ':', rightText: "\$12000"),
+                        const DetailsRowContent(leftText: ksTotalAmount, rightText: "\$12000"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksTotalPaid + ':', rightText: "\$12000"),
+                        const DetailsRowContent(leftText: ksTotalPaid, rightText: "\$12000"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksDueAmount + ':', rightText: "\$8000"),
+                        const DetailsRowContent(leftText: ksDueAmount, rightText: "\$8000"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksLate + ':', rightText: "No"),
+                        const DetailsRowContent(leftText: ksLate, rightText: "No"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksStatus + ':', rightText: "Paid"),
+                        const DetailsRowContent(leftText: ksStatus, rightText: "Paid"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksPaymentConsideration + ':', rightText: "No"),
+                        const DetailsRowContent(leftText: ksPaymentConsideration, rightText: "No"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksPaymentDate + ':', rightText: "01-10-2022"),
+                        const DetailsRowContent(leftText: ksPaymentDate, rightText: "01-10-2022"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksPaymentMonth + ':', rightText: "October"),
+                        const DetailsRowContent(leftText: ksPaymentMonth, rightText: "October"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksPaymentFor + ':', rightText: "Rent Payment"),
+                        const DetailsRowContent(leftText: ksPaymentFor, rightText: "Rent Payment"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksCreatingTime + ':', rightText: "06:14 | 13/07/2021"),
+                        const DetailsRowContent(leftText: ksCreatingTime, rightText: "06:14 | 13/07/2021"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksUpdatingTime + ':', rightText: "06:14 | 13/07/2021"),
+                        const DetailsRowContent(leftText: ksUpdatingTime, rightText: "06:14 | 13/07/2021"),
                       ],
                     ),
                   ),
                 ),
                 kH16sizedBox,
-                Text(ksPaymentNote + ':', style: smallSubTitleTextStyle(cMainBlackColor)),
+                Text(ksPaymentNote, style: smallSubTitleTextStyle(cMainBlackColor)),
                 kH12sizedBox,
                 Container(
                   decoration: BoxDecoration(

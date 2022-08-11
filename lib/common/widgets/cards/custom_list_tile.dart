@@ -64,10 +64,13 @@ class CustomListTile extends StatelessWidget {
                             : title,
                       if (subtitle != null)
                         (subtitle is String)
-                            ? Text(
-                                subtitle,
-                                overflow: TextOverflow.ellipsis,
-                                style: smallBodyTextStyle(cGrey1Color),
+                            ? Padding(
+                                padding: const EdgeInsets.only(top: kSmallPaddingUnit),
+                                child: Text(
+                                  subtitle,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: smallBodyTextStyle(cGrey1Color),
+                                ),
                               )
                             : subtitle,
                     ],

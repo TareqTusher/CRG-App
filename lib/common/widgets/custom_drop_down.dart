@@ -1,7 +1,7 @@
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
-class CustomDropdownWithName extends StatelessWidget {
-  const CustomDropdownWithName({
+class CustomDropdown extends StatelessWidget {
+  const CustomDropdown({
     required this.list,
     required this.selected,
     required this.onChange,
@@ -23,7 +23,6 @@ class CustomDropdownWithName extends StatelessWidget {
           borderRadius: k10BorderRadius,
         ),
         child: ButtonTheme(
-          padding: const EdgeInsets.symmetric(vertical: kSmallPaddingUnit * 3),
           alignedDropdown: true,
           child: DropdownButtonHideUnderline(
             child: DropdownButton(
@@ -32,7 +31,8 @@ class CustomDropdownWithName extends StatelessWidget {
               hint: Text(
                 selected.value,
                 overflow: TextOverflow.ellipsis,
-                style: bodyTextStyle(cMainBlackColor),
+                textAlign: TextAlign.left,
+                style: bodyTextStyle((list.contains(selected.value)) ? cMainBlackColor : cGrey1Color),
               ),
               underline: const SizedBox(),
               isExpanded: true,

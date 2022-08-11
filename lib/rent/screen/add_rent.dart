@@ -42,6 +42,7 @@ class AddRent extends StatelessWidget {
                                 kH8sizedBox,
                                 CustomTextField(
                                   label: ksPaymentAmount,
+                                  maxLength: kNumberInputLength,
                                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                                   inputType: TextInputType.number,
                                   textEditingController: _rentController.addPaymentAmountTextEditingController,
@@ -60,6 +61,7 @@ class AddRent extends StatelessWidget {
                                   label: ksDueAmount,
                                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                                   inputType: TextInputType.number,
+                                  maxLength: kNumberInputLength,
                                   textEditingController: _rentController.addDueAmountTextEditingController,
                                 ),
                               ],
@@ -70,7 +72,7 @@ class AddRent extends StatelessWidget {
                       kH8sizedBox,
                       const CustomRequiredText(text: ksDuePaymentConsider),
                       kH8sizedBox,
-                      CustomDropdownWithName(
+                      CustomDropdown(
                         list: const ["Heaven Home Forever", "Heaven Forever"],
                         selected: _rentController.addSelectedPaymentFor,
                         onChange: (v) => _rentController.addSelectedPaymentFor.value = v.toString(),
