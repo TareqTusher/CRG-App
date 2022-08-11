@@ -40,7 +40,7 @@ class CustomDropdownWithName extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: kSmallPaddingUnit * 3),
                 child: Icon(
                   CRGIcons.downArrow,
-                  size: height > kSmallDeviceSizeLimit ? kIconSize20 : kIconSize16,
+                  size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
                 ),
               ),
               items: list.map<DropdownMenuItem<String>>((item) {
@@ -61,7 +61,7 @@ class CustomDropdownWithName extends StatelessWidget {
                         child: Icon(
                           Icons.check,
                           color: cGrey1Color,
-                          size: height > kSmallDeviceSizeLimit ? kIconSize20 : kIconSize16,
+                          size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
                         ),
                       )
                     ],
