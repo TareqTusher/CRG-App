@@ -15,6 +15,7 @@ class LeasedProperty extends StatelessWidget {
         preferredSize: const Size.fromHeight(kAppBarHeight),
         child: CustomAppBar(
           title: ksLeasedProperty.tr,
+          onBack: () => Get.back(),
           action: [
             CustomButton(
               label: CRGIcons.plus,
@@ -38,17 +39,11 @@ class LeasedProperty extends StatelessWidget {
                 onPressed: () => Get.toNamed(krRentDetails),
                 leading: const CircularLeading(icon: CRGIcons.property),
                 title: "Heaven Villa Houston",
-                subtitle: "21/07/2022",
-                trailing: Row(
-                  children: [
-                    Text('Due', style: captionTextStyle(cGrey1Color)),
-                    kW16sizedBox,
-                    Icon(
-                      CRGIcons.rightArrow,
-                      color: cGrey1Color,
-                      size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
-                    ),
-                  ],
+                subtitle: "Shohag Noor",
+                trailing: Icon(
+                  CRGIcons.rightArrow,
+                  color: cGrey1Color,
+                  size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
                 ),
               ),
             );
