@@ -5,7 +5,7 @@ import 'package:crg_flutter_app/utils/constants/imports.dart';
 //! note -- this string will not be translated
 
 const String ksPoppins = 'Poppins';
-const String ksSQF = 'sqf'; //* square feet
+const String ksSQFt = 'sq ft'; //* square feet
 
 //!  --------------------------------------------
 
@@ -51,7 +51,8 @@ const String ksEditDetails = 'Edit Details';
 const String ksUser = 'User';
 const String ksPaidAmount = 'Paid Amount';
 const String ksMonth = 'Month';
-const String ksDuePaymentConsider = 'Due payment consider';
+const String ksSelect = 'Select';
+const String ksDuePaymentConsider = 'Due Payment Consider';
 const String ksWriteHere = 'Write here...';
 const String ksSaveChanges = 'Save Changes';
 const String ksAddNewPayment = 'Add New Payment';
@@ -107,7 +108,7 @@ const String ksApplicationRemarks = 'Application Remarks';
 const String ksReject = 'Reject';
 const String ksAccept = 'Accept';
 const String ksAddRemarks = 'Add Remarks';
-const String ksConfirmation= 'Confirmation';
+const String ksConfirmation = 'Confirmation';
 const String ksWouldYouLikeToDeleteTheApplication = 'Would you like to delete the application?';
 
 //* Notification strings
@@ -211,8 +212,6 @@ const String ksTakeAPhoto = 'Take a Photo';
 //* api call related strings
 const String ksNotValidUsername = 'Not valid username';
 const String ksNotValidEmail = 'Not valid email';
-const String ksEmptyOtpWarning = "OTP can't be empty";
-const String ksShortOtpWarning = "OTP can't be less then $kOTPLength digits";
 const String ksEmailWarning = "Email can't be empty";
 const String ksEmailValidationWarning = "Invalid email address";
 const String ksNameWarning = "Name can't be Empty";
@@ -247,6 +246,20 @@ const String ksInfo = 'Info';
 const String ksSelectPriceRange = 'Select price range';
 const String ksSelectCategoryToFindCards = 'Select category first to find your desired card';
 const String ksNoDataAvailable = 'No data available';
+
+//* month names
+const String ksJanuary = 'January';
+const String ksFebruary = 'February';
+const String ksMarch = 'March';
+const String ksApril = 'April';
+const String ksMay = 'May';
+const String ksJune = 'June';
+const String ksJuly = 'July';
+const String ksAugust = 'August';
+const String ksSeptember = 'September';
+const String ksOctober = 'October';
+const String ksNovember = 'November';
+const String ksDecember = 'December';
 
 //* end:: string
 
