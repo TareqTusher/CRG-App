@@ -1,16 +1,23 @@
+import 'package:crg_flutter_app/lease_manage/screens/add_leased_agreement.dart';
 import 'package:crg_flutter_app/rent/screen/add_rent.dart';
 import 'package:crg_flutter_app/rent/screen/edit_rent_details.dart';
 import 'package:crg_flutter_app/rent/screen/rent_details.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 const String krMainScreen = '/main-screen';
+//* info:: rent routes
 const String krRentDetails = '/rent-details';
 const String krEditRentDetails = '/edit-rent-details';
 const String krAddRent = '/add-rent';
+//*info:: lease management route
+const String krAddLeasedAgreement = '/add-leased-agreement';
 
 List<GetPage<dynamic>>? routes = [
   GetPage(name: krMainScreen, page: () => MainScreen(), transition: Transition.noTransition),
+//* info:: rent routes
   GetPage(name: krRentDetails, page: () => RentDetails(), transition: Transition.noTransition),
   GetPage(name: krEditRentDetails, page: () => EditRentDetails(), transition: Transition.noTransition),
   GetPage(name: krAddRent, page: () => AddRent(), transition: Transition.noTransition),
+//*info:: lease management route
+  GetPage(name: krAddLeasedAgreement, page: () => AddLeasedAgreement(), transition: Transition.noTransition),
 ];
