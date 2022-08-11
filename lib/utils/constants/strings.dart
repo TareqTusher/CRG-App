@@ -128,6 +128,7 @@ const String ksLeasedUser = 'Leased User';
 const String ksSelectUser = 'Select User';
 const String ksWriteTitle = 'Write title';
 const String ksSubmit = 'Submit';
+const String ksWouldYouLikeToDeleteThisNotification = 'Would you like to delete this notification?';
 
 //* Lese Manage strings
 const String ksLeasedProperty = 'Leased Property';

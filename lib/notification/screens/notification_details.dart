@@ -101,7 +101,7 @@ class NotificationDetails extends StatelessWidget {
                     CustomButton(
                       label: ksDelete,
                       buttonColor: cWarningColor,
-                      onPressed: () {},
+                      onPressed: () => _notificationController.deleteNotificationAlertDialog(context),
                     ),
                     kH40sizedBox,
                   ],

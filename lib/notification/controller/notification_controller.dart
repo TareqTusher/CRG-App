@@ -19,16 +19,40 @@ class NotificationController extends GetxController {
     showAlertDialog(
       context: context,
       child: CustomAlertDialog(
-        title: ksAddRemarks,
+        title: ksShareDetails.tr,
         onClose: () => Get.back(),
-        addContent: CustomTextField(
-          label: ksEmail,
-          maxLength: k5LinesInputLength,
-          maxLines: 5,
-          textEditingController: emailTextEditingController,
+        addContent: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(ksWriteEmail.tr, style: smallSubTitleTextStyle(cMainBlackColor)),
+              kH8sizedBox,
+              CustomTextField(
+                label: ksEmail.tr,
+                textEditingController: emailTextEditingController,
+              ),
+            ],
+          ),
         ),
         actions: [CustomButton(label: ksShare, buttonWidth: width / 2.5, onPressed: () {})],
       ),
     );
   }
+
+  void deleteNotificationAlertDialog(context) => showAlertDialog(
+        context: context,
+        child: CustomAlertDialog(
+          title: ksConfirmation,
+          onClose: () => Get.back(),
+          addContent: Padding(
+            padding: const EdgeInsets.symmetric(vertical: kSmallPaddingUnit * 2),
+            child: Text(
+              ksWouldYouLikeToDeleteThisNotification,
+              textAlign: TextAlign.center,
+              style: bodyTextStyle(cGrey1Color),
+            ),
+          ),
+          actions: [CustomButton(label: ksDelete, buttonColor: cWarningColor, buttonWidth: width / 2.5, onPressed: () {})],
+        ),
+      );
 }
