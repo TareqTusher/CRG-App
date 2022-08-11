@@ -54,7 +54,6 @@ const double kFontSize12 = 12;
 //* main icon size
 const double kIconSize20 = 20;
 const double kIconSize24 = 24;
-// const double kIconSize24 = 24;
 
 //* upload icon size
 const double kIconSize32 = 32;
@@ -93,6 +92,8 @@ const kH28sizedBox = SizedBox(height: kSmallPaddingUnit * 7);
 const kH40sizedBox = SizedBox(height: kSmallPaddingUnit * 10);
 
 const int k1LineInputLength = 160;
+const int kPhoneInputLength = 13;
+const int kNumberInputLength = 20;
 const int k5LinesInputLength = 250;
 
 const double kDialogTitleContainerHeight = 35;

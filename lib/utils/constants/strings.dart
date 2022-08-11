@@ -51,7 +51,8 @@ const String ksEditDetails = 'Edit Details';
 const String ksUser = 'User';
 const String ksPaidAmount = 'Paid Amount';
 const String ksMonth = 'Month';
-const String ksDuePaymentConsider = 'Due payment consider';
+const String ksSelect = 'Select';
+const String ksDuePaymentConsider = 'Due Payment Consider';
 const String ksWriteHere = 'Write here...';
 const String ksSaveChanges = 'Save Changes';
 const String ksAddNewPayment = 'Add New Payment';
@@ -247,6 +248,20 @@ const String ksInfo = 'Info';
 const String ksSelectPriceRange = 'Select price range';
 const String ksSelectCategoryToFindCards = 'Select category first to find your desired card';
 const String ksNoDataAvailable = 'No data available';
+
+//* month names
+const String ksJanuary = 'January';
+const String ksFebruary = 'February';
+const String ksMarch = 'March';
+const String ksApril = 'April';
+const String ksMay = 'May';
+const String ksJune = 'June';
+const String ksJuly = 'July';
+const String ksAugust = 'August';
+const String ksSeptember = 'September';
+const String ksOctober = 'October';
+const String ksNovember = 'November';
+const String ksDecember = 'December';
 
 //* end:: string
 

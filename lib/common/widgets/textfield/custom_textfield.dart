@@ -69,7 +69,7 @@ class CustomTextField extends StatelessWidget {
         hintText: label,
         hintStyle: bodyTextStyle(cGrey1Color),
         counter: const SizedBox.shrink(),
-        contentPadding: const EdgeInsets.symmetric(horizontal: k8Padding + 4, vertical: k8Padding * 2),
+        contentPadding: const EdgeInsets.symmetric(horizontal: kSmallPaddingUnit * 4, vertical: k8Padding * 2),
         floatingLabelBehavior: FloatingLabelBehavior.never,
         border: OutlineInputBorder(
           borderRadius: k10BorderRadius,

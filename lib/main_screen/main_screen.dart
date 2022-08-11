@@ -5,7 +5,7 @@ import 'package:crg_flutter_app/notification/controller/notification_controller.
 import 'package:crg_flutter_app/notification/screens/notification_manage.dart';
 import 'package:crg_flutter_app/notification/test.dart';
 import 'package:crg_flutter_app/rent/controller/rent_controller.dart';
-import 'package:crg_flutter_app/rent/screen/rent_page.dart';
+import 'package:crg_flutter_app/rent/screen/rent_list.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class MainScreen extends StatelessWidget {
