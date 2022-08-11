@@ -70,7 +70,7 @@ class AddRent extends StatelessWidget {
                         ],
                       ),
                       kH8sizedBox,
-                      const CustomRequiredText(text: ksDuePaymentConsider),
+                      const CustomRequiredText(text: ksPaymentFor),
                       kH8sizedBox,
                       CustomDropdown(
                         list: const ["Heaven Home Forever", "Heaven Forever"],
