@@ -20,7 +20,7 @@ class MainScreen extends StatelessWidget {
         backgroundColor: cGrey2Color,
         body: _bodyList[_globalController.selectedBottomIndex.value],
         bottomNavigationBar: BottomNavigationBar(
-          iconSize: height > kSmallDeviceSizeLimit ? kIconSize20 : kIconSize16,
+          iconSize: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
           selectedIconTheme: const IconThemeData(color: cPrimaryColor),
           unselectedIconTheme: const IconThemeData(color: cGrey1Color),
           selectedLabelStyle: smallBodyTextStyle(cPrimaryColor),
@@ -28,13 +28,13 @@ class MainScreen extends StatelessWidget {
           type: BottomNavigationBarType.fixed,
           backgroundColor: cWhiteColor,
           items: <BottomNavigationBarItem>[
-            BottomNavigationBarItem(icon: Icon(_globalController.selectedBottomIndex.value != 0 ? CRGIcons.homeOutline : CRGIcons.homeFilled), label: ksHome),
-            BottomNavigationBarItem(icon: Icon(_globalController.selectedBottomIndex.value != 1 ? CRGIcons.rentOutlined : CRGIcons.rentFilled), label: ksRent),
+            BottomNavigationBarItem(icon: Icon(_globalController.selectedBottomIndex.value != 0 ? CRGIcons.homeOutline : CRGIcons.homeOutline), label: ksHome),
+            BottomNavigationBarItem(icon: Icon(_globalController.selectedBottomIndex.value != 1 ? CRGIcons.rentOutlined : CRGIcons.rentOutlined), label: ksRent),
             BottomNavigationBarItem(
-                icon: Icon(_globalController.selectedBottomIndex.value != 2 ? CRGIcons.applicationManageOutlined : CRGIcons.applicationManageFilled), label: ksApplication),
+                icon: Icon(_globalController.selectedBottomIndex.value != 2 ? CRGIcons.applicationManageOutlined : CRGIcons.applicationManageOutlined), label: ksApplication),
             BottomNavigationBarItem(
-                icon: Icon(_globalController.selectedBottomIndex.value != 3 ? CRGIcons.notificationOutlined : CRGIcons.notificationFilled), label: ksNotification),
-            BottomNavigationBarItem(icon: Icon(_globalController.selectedBottomIndex.value != 4 ? CRGIcons.moreOutlined : CRGIcons.moreFilled), label: ksMore)
+                icon: Icon(_globalController.selectedBottomIndex.value != 3 ? CRGIcons.notificationOutlined : CRGIcons.notificationOutlined), label: ksNotification),
+            BottomNavigationBarItem(icon: Icon(_globalController.selectedBottomIndex.value != 4 ? CRGIcons.moreOutlined : CRGIcons.moreOutlined), label: ksMore)
           ],
           currentIndex: _globalController.selectedBottomIndex.value,
           onTap: (int i) {

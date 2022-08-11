@@ -1,7 +1,7 @@
 import 'package:crg_flutter_app/common/common_imports.dart';
 
-class CustomDropdownWithName extends StatelessWidget {
-  const CustomDropdownWithName({
+class CustomDropdown extends StatelessWidget {
+  const CustomDropdown({
     required this.list,
     required this.selected,
     required this.onChange,
@@ -23,7 +23,6 @@ class CustomDropdownWithName extends StatelessWidget {
           borderRadius: k10BorderRadius,
         ),
         child: ButtonTheme(
-          padding: const EdgeInsets.symmetric(vertical: kSmallPaddingUnit * 3),
           alignedDropdown: true,
           child: DropdownButtonHideUnderline(
             child: DropdownButton(
@@ -32,7 +31,8 @@ class CustomDropdownWithName extends StatelessWidget {
               hint: Text(
                 selected.value,
                 overflow: TextOverflow.ellipsis,
-                style: bodyTextStyle(cMainBlackColor),
+                textAlign: TextAlign.left,
+                style: bodyTextStyle((list.contains(selected.value)) ? cMainBlackColor : cGrey1Color),
               ),
               underline: const SizedBox(),
               isExpanded: true,
@@ -40,7 +40,7 @@ class CustomDropdownWithName extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: kSmallPaddingUnit * 3),
                 child: Icon(
                   CRGIcons.downArrow,
-                  size: height > kSmallDeviceSizeLimit ? kIconSize20 : kIconSize16,
+                  size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
                 ),
               ),
               items: list.map<DropdownMenuItem<String>>((item) {
@@ -61,7 +61,7 @@ class CustomDropdownWithName extends StatelessWidget {
                         child: Icon(
                           Icons.check,
                           color: cGrey1Color,
-                          size: height > kSmallDeviceSizeLimit ? kIconSize20 : kIconSize16,
+                          size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
                         ),
                       )
                     ],

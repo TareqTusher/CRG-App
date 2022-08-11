@@ -38,7 +38,7 @@ class PropertyItemContainer extends StatelessWidget {
                             ? Icon(
                                 CRGIcons.property,
                                 color: cGrey3Color,
-                                size: height > kSmallDeviceSizeLimit ? kIconSize16 * 5 : kIconSize16 * 4,
+                                size: height > kSmallDeviceSizeLimit ? kIconSize20 * 5 : kIconSize20 * 4,
                               )
                             : Image.network(item["image"], fit: BoxFit.cover),
                       ),
@@ -56,7 +56,12 @@ class PropertyItemContainer extends StatelessWidget {
                   ),
                 ),
                 kH8sizedBox,
-                Text(item["name"], style: subTitleTextStyle(cMainBlackColor)),
+                Text(
+                  item["name"],
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: subTitleTextStyle(cMainBlackColor),
+                ),
                 kH8sizedBox,
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

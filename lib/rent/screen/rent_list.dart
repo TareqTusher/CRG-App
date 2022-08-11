@@ -46,7 +46,7 @@ class RentList extends StatelessWidget {
                     Icon(
                       CRGIcons.rightArrow,
                       color: cGrey1Color,
-                      size: height > kSmallDeviceSizeLimit ? kIconSize20 : kIconSize16,
+                      size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
                     ),
                   ],
                 ),

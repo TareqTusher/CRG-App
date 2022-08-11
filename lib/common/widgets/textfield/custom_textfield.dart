@@ -54,24 +54,23 @@ class CustomTextField extends StatelessWidget {
         enabled: enabled,
         filled: true,
         suffixIcon: (isSearch || suffixIcon != null)
-            ? Transform.scale(
-                scale: .85,
-                child: IntrinsicWidth(
-                  //*info:: text button is cauterized, thats why without intrinsic height it goes to center on text field
-                  child: CustomButton(
-                    onPressed: onSuffixPress,
-                    label: isSearch ? CRGIcons.search : suffixIcon,
-                  ),
+            ? IntrinsicWidth(
+                //*info:: text button is cauterized, thats why without intrinsic height it goes to center on text field
+                child: CustomButton(
+                  onPressed: onSuffixPress,
+                  label: isSearch ? CRGIcons.search : suffixIcon,
+                  iconSize: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
                 ),
               )
             : null,
         fillColor: isSearch ? cTransparentColor : cGrey3Color,
         alignLabelWithHint: true, // This is necessary if the maxLines is greater than line 1.
-        labelText: label,
-        labelStyle: bodyTextStyle(cGrey1Color),
+        // labelText: label,
+        // labelStyle: bodyTextStyle(cGrey1Color),
+        hintText: label,
         hintStyle: bodyTextStyle(cGrey1Color),
         counter: const SizedBox.shrink(),
-        contentPadding: const EdgeInsets.symmetric(horizontal: k8Padding + 4, vertical: k8Padding * 2),
+        contentPadding: const EdgeInsets.symmetric(horizontal: kSmallPaddingUnit * 4, vertical: k8Padding * 2),
         floatingLabelBehavior: FloatingLabelBehavior.never,
         border: OutlineInputBorder(
           borderRadius: k10BorderRadius,
@@ -80,13 +79,13 @@ class CustomTextField extends StatelessWidget {
         enabledBorder: isSearch
             ? OutlineInputBorder(
                 borderRadius: k10BorderRadius,
-                borderSide: const BorderSide(width: 1, color: cGrey3Color),
+                borderSide: BorderSide(width: 1, color: cGrey1Color.withOpacity(.2)),
               )
             : null,
         focusedBorder: isSearch
             ? OutlineInputBorder(
                 borderRadius: k10BorderRadius,
-                borderSide: const BorderSide(width: 1, color: cGrey3Color),
+                borderSide: BorderSide(width: 1, color: cGrey1Color.withOpacity(.2)),
               )
             : null,
       ),
