@@ -1,6 +1,9 @@
 import 'package:crg_flutter_app/common/controllers/global_controller.dart';
 import 'package:crg_flutter_app/home/controller/home_controller.dart';
 import 'package:crg_flutter_app/home/screen/home_page.dart';
+import 'package:crg_flutter_app/notification/controller/notification_controller.dart';
+import 'package:crg_flutter_app/notification/screens/notification_manage.dart';
+import 'package:crg_flutter_app/notification/test.dart';
 import 'package:crg_flutter_app/rent/controller/rent_controller.dart';
 import 'package:crg_flutter_app/rent/screen/rent_page.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
@@ -9,7 +12,7 @@ class MainScreen extends StatelessWidget {
   MainScreen({Key? key}) : super(key: key);
 
   final GlobalController _globalController = Get.find<GlobalController>();
-  final List _bodyList = [HomeWidget(), RentWidget(), RentWidget(), RentWidget(), RentWidget()];
+  final List _bodyList = [HomeWidget(), SampleAnimation(), RentWidget(), NotificationManage(), RentWidget()];
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +44,8 @@ class MainScreen extends StatelessWidget {
               Get.delete<HomeController>();
             } else if (_globalController.selectedBottomIndex.value == 1) {
               Get.delete<RentController>();
+            } else if (_globalController.selectedBottomIndex.value == 3) {
+              Get.delete<NotificationController>();
             }
             _globalController.selectedBottomIndex.value = i;
 
@@ -48,6 +53,8 @@ class MainScreen extends StatelessWidget {
               Get.find<HomeController>();
             } else if (_globalController.selectedBottomIndex.value == 1) {
               Get.find<RentController>();
+            } else if (_globalController.selectedBottomIndex.value == 3) {
+              Get.find<NotificationController>();
             }
           },
           fixedColor: cPrimaryColor,

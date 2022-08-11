@@ -64,8 +64,9 @@ class CustomTextField extends StatelessWidget {
             : null,
         fillColor: isSearch ? cTransparentColor : cGrey3Color,
         alignLabelWithHint: true, // This is necessary if the maxLines is greater than line 1.
-        labelText: label,
-        labelStyle: bodyTextStyle(cGrey1Color),
+        // labelText: label,
+        // labelStyle: bodyTextStyle(cGrey1Color),
+        hintText: label,
         hintStyle: bodyTextStyle(cGrey1Color),
         counter: const SizedBox.shrink(),
         contentPadding: const EdgeInsets.symmetric(horizontal: k8Padding + 4, vertical: k8Padding * 2),

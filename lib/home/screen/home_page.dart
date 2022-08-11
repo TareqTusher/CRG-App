@@ -19,7 +19,7 @@ class HomeWidget extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: kAppBarHeight),
+              kH28sizedBox,
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: kSmallPaddingUnit * 5),
                 child: Text(
@@ -88,7 +88,7 @@ class HomeWidget extends StatelessWidget {
               ),
               kH16sizedBox,
               SizedBox(
-                height: height > kSmallDeviceSizeLimit ? kServiceRequestListItemHeight : (kServiceRequestListItemHeight - 10),
+                height: height > kSmallDeviceSizeLimit ? kServiceRequestListItemHeight : (kServiceRequestListItemHeight - 5),
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   itemCount: serviceRequestListData.length,
