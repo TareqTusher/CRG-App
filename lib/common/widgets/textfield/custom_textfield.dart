@@ -53,14 +53,12 @@ class CustomTextField extends StatelessWidget {
         enabled: enabled,
         filled: true,
         suffixIcon: (isSearch || suffixIcon != null)
-            ? Transform.scale(
-                scale: .85,
-                child: IntrinsicWidth(
-                  //*info:: text button is cauterized, thats why without intrinsic height it goes to center on text field
-                  child: CustomButton(
-                    onPressed: onSuffixPress,
-                    label: isSearch ? CRGIcons.search : suffixIcon,
-                  ),
+            ? IntrinsicWidth(
+                //*info:: text button is cauterized, thats why without intrinsic height it goes to center on text field
+                child: CustomButton(
+                  onPressed: onSuffixPress,
+                  label: isSearch ? CRGIcons.search : suffixIcon,
+                  iconSize: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
                 ),
               )
             : null,
@@ -79,13 +77,13 @@ class CustomTextField extends StatelessWidget {
         enabledBorder: isSearch
             ? OutlineInputBorder(
                 borderRadius: k10BorderRadius,
-                borderSide: const BorderSide(width: 1, color: cGrey3Color),
+                borderSide: BorderSide(width: 1, color: cGrey1Color.withOpacity(.2)),
               )
             : null,
         focusedBorder: isSearch
             ? OutlineInputBorder(
                 borderRadius: k10BorderRadius,
-                borderSide: const BorderSide(width: 1, color: cGrey3Color),
+                borderSide: BorderSide(width: 1, color: cGrey1Color.withOpacity(.2)),
               )
             : null,
       ),

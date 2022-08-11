@@ -30,6 +30,7 @@ class ServiceRequestItemContainer extends StatelessWidget {
               // crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 CircularLeading(
+                  diameter: kBigCircleLeadingDiameter,
                   image: (item["image"] != null) ? item["image"] : null,
                   icon: (item["image"] == null) ? CRGIcons.property : null,
                 ),

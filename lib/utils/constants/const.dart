@@ -5,6 +5,7 @@ double height = 0.0;
 double width = 0.0;
 double keyboardValue = 0.0;
 
+const double kBigCircleLeadingDiameter = 64.0;
 const double kCircleLeadingDiameter = 46.0;
 const double kTextFieldHeight = 48.0;
 
@@ -26,7 +27,7 @@ const double kAppBottomNavigationBarHeight = 80.0;
 const double kPropertyListItemHeight = 236.0;
 const double kPropertyListItemWidth = 256.0;
 
-const double kServiceRequestListItemHeight = 144.0;
+const double kServiceRequestListItemHeight = 152.0;
 const double kServiceRequestListItemWidth = 156.0;
 
 const int kMinPasswordLength = 8;
@@ -51,7 +52,6 @@ const double kFontSize12 = 12;
 //* end:: font sizes
 
 //* main icon size
-const double kIconSize16 = 16;
 const double kIconSize20 = 20;
 const double kIconSize24 = 24;
 

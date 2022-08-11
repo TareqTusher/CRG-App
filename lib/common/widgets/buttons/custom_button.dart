@@ -3,18 +3,19 @@ import 'package:crg_flutter_app/utils/constants/imports.dart';
 class CustomButton extends StatelessWidget {
   final dynamic label;
   final GestureTapCallback? onPressed;
-  final double? buttonWidth, buttonHeight;
+  final double? buttonWidth, buttonHeight, iconSize;
   final Color buttonColor;
   final Color? borderColor, iconColor;
   final bool isButtonInPopUp, autoFocus, isTextButton, isSmall;
   final IconData? labelIcon;
-  final TextStyle? textStyle;
+  final TextStyle? labelTextStyle;
 
   const CustomButton(
       {Key? key,
       this.buttonColor = cPrimaryColor,
       this.iconColor = cGrey1Color,
       this.borderColor,
+      this.iconSize,
       required this.label,
       this.onPressed,
       this.buttonWidth,
@@ -24,7 +25,7 @@ class CustomButton extends StatelessWidget {
       this.autoFocus = false,
       this.isTextButton = false,
       this.isSmall = false,
-      this.textStyle})
+      this.labelTextStyle})
       : super(key: key);
 
   @override
@@ -69,12 +70,12 @@ class CustomButton extends StatelessWidget {
                 ? Text(
                     label,
                     textAlign: TextAlign.center,
-                    style: textStyle ?? (isTextButton ? captionTextStyle(cPrimaryColor) : ((onPressed == null) ? subTitleTextStyle(cGrey1Color) : subTitleTextStyle(cWhiteColor))),
+                    style: labelTextStyle ?? (isTextButton ? captionTextStyle(cPrimaryColor) : ((onPressed == null) ? subTitleTextStyle(cGrey1Color) : subTitleTextStyle(cWhiteColor))),
                   )
                 : Icon(
                     label,
                     color: iconColor,
-                    size: height > kSmallDeviceSizeLimit ? kIconSize20 : kIconSize16,
+                    size: iconSize ?? (height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20),
                   ),
           ),
         ),
