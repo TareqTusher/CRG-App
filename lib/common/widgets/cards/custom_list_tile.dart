@@ -1,7 +1,7 @@
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
-class CommonItemContainer extends StatelessWidget {
-  const CommonItemContainer({
+class CustomListTile extends StatelessWidget {
+  const CustomListTile({
     Key? key,
     this.title,
     this.subtitle,

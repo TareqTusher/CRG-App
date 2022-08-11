@@ -1,59 +1,155 @@
+import 'package:crg_flutter_app/home/controller/home_controller.dart';
+import 'package:crg_flutter_app/home/widgets/property_list_container.dart';
+import 'package:crg_flutter_app/home/widgets/service_request_list_container.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
-class HomePage extends StatelessWidget {
-  HomePage({
-    Key? key,
-  }) : super(key: key);
+class HomeWidget extends StatelessWidget {
+  HomeWidget({Key? key}) : super(key: key);
 
-  final RxInt selected = RxInt(0);
+  final HomeController _homeController = Get.find<HomeController>();
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: Obx(
-        () => Padding(
-          padding: const EdgeInsets.symmetric(vertical: kSmallPaddingUnit * 10),
-          child: ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
-            itemCount: 3,
-            key: Key('builder ${selected.toString()}'),
-            itemBuilder: (context, i) {
-              return Padding(
-                padding: const EdgeInsets.only(bottom: kSmallPaddingUnit * 4),
-                child: CustomExpansionTile(
-                  title: 'title',
-                  selected: selected,
-                  index: i,
-                  borderColor: cGrey3Color,
-                  expansionTileChildren: extensionTileContent(),
+    return SizedBox(
+      height: height,
+      child: Padding(
+        padding: EdgeInsets.only(top: MediaQuery.of(context).viewPadding.top),
+        child: SingleChildScrollView(
+          physics: const AlwaysScrollableScrollPhysics(),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: kAppBarHeight),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: kSmallPaddingUnit * 5),
+                child: Text(
+                  ksWelcome,
+                  style: h1TextStyle(cMainBlackColor),
                 ),
-              );
-            },
+              ),
+              kH40sizedBox,
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
+                child: CustomTextField(
+                  label: ksSearchProperty,
+                  textEditingController: _homeController.homeSearchTextEditingController,
+                  isSearch: true,
+                  inputAction: TextInputAction.done,
+                ),
+              ),
+              kH16sizedBox,
+              Padding(
+                padding: const EdgeInsets.only(left: kHorizontalPadding, right: k8Padding),
+                child: DetailsRowContent(
+                  leftText: ksProperty,
+                  leftTextStyle: titleTextStyle(cMainBlackColor),
+                  rightText: CustomButton(
+                    label: ksSeeAll,
+                    isTextButton: true,
+                    onPressed: () {},
+                  ),
+                ),
+              ),
+              kH16sizedBox,
+              SizedBox(
+                height: height > kSmallDeviceSizeLimit ? kPropertyListItemHeight : (kPropertyListItemHeight - 10),
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: propertyListData.length,
+                  itemBuilder: (BuildContext listContext, int index) {
+                    var _item = propertyListData[index];
+                    return Padding(
+                      padding: EdgeInsets.only(
+                        left: kHorizontalPadding,
+                        right: index == (propertyListData.length - 1) ? kHorizontalPadding : 0,
+                      ),
+                      child: PropertyItemContainer(
+                        item: _item,
+                        onPressed: () {
+                          //todo:: add page navigation
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ),
+              kH20sizedBox,
+              Padding(
+                padding: const EdgeInsets.only(left: kHorizontalPadding, right: k8Padding),
+                child: DetailsRowContent(
+                  leftText: ksServiceRequest,
+                  leftTextStyle: titleTextStyle(cMainBlackColor),
+                  rightText: CustomButton(
+                    label: ksSeeAll,
+                    isTextButton: true,
+                    onPressed: () {},
+                  ),
+                ),
+              ),
+              kH16sizedBox,
+              SizedBox(
+                height: height > kSmallDeviceSizeLimit ? kServiceRequestListItemHeight : (kServiceRequestListItemHeight - 10),
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: serviceRequestListData.length,
+                  itemBuilder: (BuildContext listContext, int index) {
+                    var _item = serviceRequestListData[index];
+                    return Padding(
+                      padding: EdgeInsets.only(
+                        left: kHorizontalPadding,
+                        right: index == (serviceRequestListData.length - 1) ? kHorizontalPadding : 0,
+                      ),
+                      child: ServiceRequestItemContainer(
+                        item: _item,
+                        onPressed: () {
+                          //todo:: add page navigation
+                        },
+                      ),
+                    );
+                  },
+                ),
+              ),
+              kH20sizedBox,
+              Padding(
+                padding: const EdgeInsets.only(left: kHorizontalPadding, right: k8Padding),
+                child: DetailsRowContent(
+                  leftText: ksApplicationRequest,
+                  leftTextStyle: titleTextStyle(cMainBlackColor),
+                  rightText: CustomButton(
+                    label: ksSeeAll,
+                    isTextButton: true,
+                    onPressed: () {},
+                  ),
+                ),
+              ),
+              kH16sizedBox,
+              ListView.builder(
+                padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemCount: serviceRequestListData.length,
+                itemBuilder: (BuildContext listContext, int index) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: k8Padding),
+                    child: CustomListTile(
+                      leading: const CircularLeading(),
+                      isNew: true,
+                      title: "Light Repairing",
+                      subtitle: "Property House of Huston",
+                      trailing: Icon(
+                        CRGIcons.rightArrow,
+                        color: cGrey1Color,
+                        size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
+                      ),
+                    ),
+                  );
+                },
+              ),
+              kH16sizedBox,
+            ],
           ),
         ),
       ),
-    );
-  }
-
-  Widget extensionTileContent() {
-    return Column(
-      children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text('data'),
-            Text('data'),
-          ],
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text('data'),
-            Text('data'),
-          ],
-        )
-      ],
     );
   }
 }

@@ -15,7 +15,7 @@ class CustomTextField extends StatelessWidget {
   final IconData? suffixIcon;
 
   const CustomTextField({
-    this.label,
+    required this.label,
     this.suffixIcon,
     this.onSuffixPress,
     this.autoFocus = false,
@@ -53,14 +53,12 @@ class CustomTextField extends StatelessWidget {
         enabled: enabled,
         filled: true,
         suffixIcon: (isSearch || suffixIcon != null)
-            ? Transform.scale(
-                scale: .85,
-                child: IntrinsicWidth(
-                  //*info:: text button is cauterized, thats why without intrinsic height it goes to center on text field
-                  child: CustomButton(
-                    onPressed: onSuffixPress,
-                    label: isSearch ? Icons.search : suffixIcon,
-                  ),
+            ? IntrinsicWidth(
+                //*info:: text button is cauterized, thats why without intrinsic height it goes to center on text field
+                child: CustomButton(
+                  onPressed: onSuffixPress,
+                  label: isSearch ? CRGIcons.search : suffixIcon,
+                  iconSize: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
                 ),
               )
             : null,
@@ -74,12 +72,18 @@ class CustomTextField extends StatelessWidget {
         floatingLabelBehavior: FloatingLabelBehavior.never,
         border: OutlineInputBorder(
           borderRadius: k10BorderRadius,
-          borderSide: isSearch ? const BorderSide(width: 1, color: cGrey1Color) : const BorderSide(width: 0, style: BorderStyle.none),
+          borderSide: const BorderSide(width: 0, style: BorderStyle.none),
         ),
+        enabledBorder: isSearch
+            ? OutlineInputBorder(
+                borderRadius: k10BorderRadius,
+                borderSide: BorderSide(width: 1, color: cGrey1Color.withOpacity(.2)),
+              )
+            : null,
         focusedBorder: isSearch
             ? OutlineInputBorder(
                 borderRadius: k10BorderRadius,
-                borderSide: const BorderSide(width: 1, color: cGrey1Color),
+                borderSide: BorderSide(width: 1, color: cGrey1Color.withOpacity(.2)),
               )
             : null,
       ),

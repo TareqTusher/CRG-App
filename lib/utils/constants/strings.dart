@@ -5,7 +5,7 @@ import 'package:crg_flutter_app/utils/constants/imports.dart';
 //! note -- this string will not be translated
 
 const String ksPoppins = 'Poppins';
-const String ksSQF = 'sqf'; //* square feet
+const String ksSQFt = 'sq ft'; //* square feet
 
 //!  --------------------------------------------
 
@@ -107,7 +107,7 @@ const String ksApplicationRemarks = 'Application Remarks';
 const String ksReject = 'Reject';
 const String ksAccept = 'Accept';
 const String ksAddRemarks = 'Add Remarks';
-const String ksConfirmation= 'Confirmation';
+const String ksConfirmation = 'Confirmation';
 const String ksWouldYouLikeToDeleteTheApplication = 'Would you like to delete the application?';
 
 //* Notification strings
@@ -211,8 +211,6 @@ const String ksTakeAPhoto = 'Take a Photo';
 //* api call related strings
 const String ksNotValidUsername = 'Not valid username';
 const String ksNotValidEmail = 'Not valid email';
-const String ksEmptyOtpWarning = "OTP can't be empty";
-const String ksShortOtpWarning = "OTP can't be less then $kOTPLength digits";
 const String ksEmailWarning = "Email can't be empty";
 const String ksEmailValidationWarning = "Invalid email address";
 const String ksNameWarning = "Name can't be Empty";

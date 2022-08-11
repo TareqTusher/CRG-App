@@ -44,7 +44,7 @@ class CustomAlertDialog extends StatelessWidget {
                 height: kDialogTitleContainerHeight,
                 child: CustomButton(
                   onPressed: onClose,
-                  label: Icons.close,
+                  label: CRGIcons.cross,
                 ),
               ),
             ),
