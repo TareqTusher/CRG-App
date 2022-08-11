@@ -14,11 +14,13 @@ class AddRent extends StatelessWidget {
         preferredSize: const Size.fromHeight(kAppBarHeight),
         child: CustomAppBar(
           title: ksAddNewPayment,
-          onBack: () => Get.back(),
+          onBack: () {
+            Get.back();
+            _rentController.setupAddRentDetails();
+          },
         ),
       ),
-      body: Container(
-        padding: const EdgeInsets.only(top: kHorizontalPadding),
+      body: SizedBox(
         height: height - kAppBarHeight,
         child: CustomScrollView(
           slivers: [

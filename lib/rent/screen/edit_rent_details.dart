@@ -15,11 +15,13 @@ class EditRentDetails extends StatelessWidget {
         preferredSize: const Size.fromHeight(kAppBarHeight),
         child: CustomAppBar(
           title: ksEditDetails,
-          onBack: () => Get.back(),
+          onBack: () {
+            _rentController.setupEditRentDetails();
+            Get.back();
+          },
         ),
       ),
-      body: Container(
-        padding: const EdgeInsets.only(top: kHorizontalPadding),
+      body: SizedBox(
         height: height - kAppBarHeight,
         child: CustomScrollView(
           slivers: [

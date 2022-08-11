@@ -14,29 +14,26 @@ class ApplicationManage extends StatelessWidget {
         preferredSize: Size.fromHeight(kAppBarHeight),
         child: CustomAppBar(hasBackButton: false, title: ksApplicationManage),
       ),
-      body: Padding(
-        padding: const EdgeInsets.only(top: kSmallPaddingUnit * 5),
-        child: ListView.builder(
-          padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
-          itemCount: 5,
-          itemBuilder: (BuildContext listContext, int index) {
-            return Padding(
-              padding: EdgeInsets.only(bottom: (index == 14) ? kSmallPaddingUnit * 5 : k8Padding),
-              child: CustomListTile(
-                onPressed: () => Get.toNamed(krApplicationDetails),
-                leading: const CircularLeading(icon: CRGIcons.user),
-                isNew: true,
-                title: "Shohag Noor",
-                subtitle: "Property House of Huston",
-                trailing: Icon(
-                  CRGIcons.rightArrow,
-                  color: cGrey1Color,
-                  size: height > kSmallDeviceSizeLimit ? kIconSize20 : kIconSize16,
-                ),
+      body: ListView.builder(
+        padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
+        itemCount: 5,
+        itemBuilder: (BuildContext listContext, int index) {
+          return Padding(
+            padding: EdgeInsets.only(bottom: (index == 14) ? kSmallPaddingUnit * 5 : k8Padding),
+            child: CustomListTile(
+              onPressed: () => Get.toNamed(krApplicationDetails),
+              leading: const CircularLeading(icon: CRGIcons.user),
+              isNew: true,
+              title: "Shohag Noor",
+              subtitle: "Property House of Huston",
+              trailing: Icon(
+                CRGIcons.rightArrow,
+                color: cGrey1Color,
+                size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
               ),
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }

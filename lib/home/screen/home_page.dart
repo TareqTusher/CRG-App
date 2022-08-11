@@ -17,7 +17,7 @@ class HomeWidget extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SizedBox(height: kAppBarHeight),
+              kH20sizedBox,
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: kSmallPaddingUnit * 5),
                 child: Text(

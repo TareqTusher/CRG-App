@@ -23,8 +23,7 @@ class ApplicantDetails extends StatelessWidget {
           ],
         ),
       ),
-      body: Container(
-        padding: const EdgeInsets.only(top: kHorizontalPadding),
+      body: SizedBox(
         height: height - kAppBarHeight,
         child: CustomScrollView(
           slivers: [
@@ -45,7 +44,7 @@ class ApplicantDetails extends StatelessWidget {
                       trailing: Icon(
                         CRGIcons.rightArrow,
                         color: cGrey1Color,
-                        size: height > kSmallDeviceSizeLimit ? kIconSize20 : kIconSize16,
+                        size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
                       ),
                     ),
                     kH16sizedBox,

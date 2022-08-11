@@ -1,4 +1,3 @@
-
 import 'package:crg_flutter_app/common/common_imports.dart';
 
 class DetailsRowContent extends StatelessWidget {
@@ -19,17 +18,22 @@ class DetailsRowContent extends StatelessWidget {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
-          leftText,
-          style: leftTextStyle ?? captionTextStyle(cGrey1Color),
+        Expanded(
+          child: Text(
+            leftText,
+            style: leftTextStyle ?? captionTextStyle(cGrey1Color),
+          ),
         ),
         kW20sizedBox,
-        rightText is Widget
-            ? rightText
-            : Text(
-                rightText,
-                style: rightTextStyle ?? smallBodyTextStyle(cMainBlackColor),
-              ),
+        Expanded(
+          child: rightText is Widget
+              ? rightText
+              : Text(
+                  rightText,
+                  textAlign: TextAlign.end,
+                  style: rightTextStyle ?? smallBodyTextStyle(cMainBlackColor),
+                ),
+        ),
       ],
     );
   }

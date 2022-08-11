@@ -26,8 +26,7 @@ class RentDetails extends StatelessWidget {
           ],
         ),
       ),
-      body: Container(
-        padding: const EdgeInsets.only(top: kHorizontalPadding),
+      body: SizedBox(
         height: height - kAppBarHeight,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
