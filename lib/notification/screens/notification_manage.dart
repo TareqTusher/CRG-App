@@ -18,7 +18,15 @@ class NotificationManage extends StatelessWidget {
         child: CustomAppBar(
           hasBackButton: false,
           title: ksNotificationManage.tr,
-          action: [CustomButton(label: CRGIcons.plus, onPressed: () {})],
+          action: [
+            CustomButton(
+              label: CRGIcons.plus,
+              onPressed: () {
+                _notificationController.setupCreateNewNotification();
+                Get.toNamed(krCreateNewNotification);
+              },
+            )
+          ],
         ),
       ),
       body: SizedBox(

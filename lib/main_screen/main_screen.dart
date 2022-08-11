@@ -12,7 +12,7 @@ class MainScreen extends StatelessWidget {
   MainScreen({Key? key}) : super(key: key);
 
   final GlobalController _globalController = Get.find<GlobalController>();
-  final List _bodyList = [HomeWidget(), SampleAnimation(), RentWidget(), NotificationManage(), RentWidget()];
+  final List _bodyList = [HomeWidget(), SampleAnimation(), RentList(), NotificationManage(), RentList()];
 
   @override
   Widget build(BuildContext context) {

@@ -55,4 +55,20 @@ class NotificationController extends GetxController {
           actions: [CustomButton(label: ksDelete, buttonColor: cWarningColor, buttonWidth: width / 2.5, onPressed: () {})],
         ),
       );
+
+  /*
+  |--------------------------------------------------------------------------
+  | //! info:: create new notification
+  |--------------------------------------------------------------------------
+  */
+
+  final TextEditingController createTitleTextEditingController = TextEditingController();
+  final TextEditingController createDescriptionTextEditingController = TextEditingController();
+  final RxString createSelectedLeasedUser = RxString('');
+
+  void setupCreateNewNotification() {
+    createTitleTextEditingController.clear();
+    createDescriptionTextEditingController.clear();
+    createSelectedLeasedUser.value = ksSelectUser;
+  }
 }
