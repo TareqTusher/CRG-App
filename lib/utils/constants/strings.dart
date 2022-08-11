@@ -121,6 +121,7 @@ const String ksCreatingDate = 'Creating Date';
 const String ksTitle = 'Title';
 const String ksDescription = 'Description';
 const String ksShareDetails = 'Share Details';
+const String ksShare = 'Share';
 const String ksWriteEmail = 'Write Email';
 const String ksCreateNewNotification = 'Create New Notification';
 const String ksLeasedUser = 'Leased User';

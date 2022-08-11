@@ -17,7 +17,7 @@ class NotificationManage extends StatelessWidget {
         preferredSize: const Size.fromHeight(kAppBarHeight),
         child: CustomAppBar(
           hasBackButton: false,
-          title: ksNotificationManage,
+          title: ksNotificationManage.tr,
           action: [CustomButton(label: CRGIcons.plus, onPressed: () {})],
         ),
       ),
@@ -32,7 +32,7 @@ class NotificationManage extends StatelessWidget {
                   children: [
                     Expanded(
                       child: CustomButton(
-                        label: ksToMe,
+                        label: ksToMe.tr,
                         isTextButton: true,
                         onPressed: () => _notificationController.selectedNotificationIndex.value = 0,
                         labelTextStyle: smallSubTitleTextStyle(_notificationController.selectedNotificationIndex.value == 0 ? cPrimaryColor : cGrey1Color),
@@ -40,7 +40,7 @@ class NotificationManage extends StatelessWidget {
                     ),
                     Expanded(
                       child: CustomButton(
-                        label: ksFromMe,
+                        label: ksFromMe.tr,
                         isTextButton: true,
                         onPressed: () => _notificationController.selectedNotificationIndex.value = 1,
                         labelTextStyle: smallSubTitleTextStyle(_notificationController.selectedNotificationIndex.value == 1 ? cPrimaryColor : cGrey1Color),
@@ -109,7 +109,7 @@ class NotificationList extends StatelessWidget {
         return Padding(
           padding: EdgeInsets.only(bottom: (index == 4) ? kSmallPaddingUnit * 5 : k8Padding),
           child: CustomListTile(
-            onPressed: () {},
+            onPressed: () => Get.toNamed(krNotificationDetails),
             leading: const CircularLeading(icon: CRGIcons.user),
             isNew: _item["is_new"],
             title: _item["name"],
