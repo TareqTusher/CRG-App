@@ -42,7 +42,7 @@ class CustomExpansionTile extends StatelessWidget {
           trailing: Icon(
             index == selected.value ? Icons.arrow_right : Icons.arrow_drop_down,
             color: cGrey1Color,
-            size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize24,
+            size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
           ),
           title: Text(
             title,

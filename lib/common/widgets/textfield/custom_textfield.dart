@@ -58,7 +58,7 @@ class CustomTextField extends StatelessWidget {
                 child: CustomButton(
                   onPressed: onSuffixPress,
                   label: isSearch ? CRGIcons.search : suffixIcon,
-                  iconSize: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize24,
+                  iconSize: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
                 ),
               )
             : null,
