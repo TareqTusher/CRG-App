@@ -30,3 +30,17 @@ Future<dynamic> showAlertDialog({context, child}) {
     builder: (ctx) => child,
   );
 }
+
+//* info:: calendar theme
+Widget calendarTheme(BuildContext context, Widget? child) {
+  return Theme(
+    data: ThemeData.light().copyWith(
+      primaryColor: cGrey1Color,
+      colorScheme: const ColorScheme.light(
+        primary: cPrimaryColor,
+      ).copyWith(secondary: cGrey1Color),
+    ),
+    child: child ?? const Text(""),
+  );
+}
+
