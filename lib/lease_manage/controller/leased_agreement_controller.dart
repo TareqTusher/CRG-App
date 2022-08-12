@@ -15,6 +15,7 @@ class LeaseManageController extends GetxController {
   final TextEditingController addLateFeeTextEditingController = TextEditingController();
   final TextEditingController addDeadlineTextEditingController = TextEditingController();
   final TextEditingController addPaymentNoteTextEditingController = TextEditingController();
+  final RxBool isEdit = RxBool(false);
 
   void setupAddLeasedAgreement() {
     addSelectedUser.value = ksSelectUser.tr;
@@ -26,5 +27,19 @@ class LeaseManageController extends GetxController {
     addLateFeeTextEditingController.clear();
     addDeadlineTextEditingController.clear();
     addPaymentNoteTextEditingController.clear();
+    isEdit.value = false;
+  }
+
+  void setupEditLeasedAgreement() {
+    addSelectedUser.value = ksSelectUser.tr;
+    addSelectedProperty.value = ksSelectProperty.tr;
+    addRentFromTextEditingController.text = "1500";
+    addRentToTextEditingController.text = "2500";
+    addRentAmountTextEditingController.text = "1500";
+    addDepositTextEditingController.text = "1500";
+    addLateFeeTextEditingController.text = "1500";
+    addDeadlineTextEditingController.text = "15-01-2022";
+    addPaymentNoteTextEditingController.text = "Note";
+    isEdit.value = true;
   }
 }

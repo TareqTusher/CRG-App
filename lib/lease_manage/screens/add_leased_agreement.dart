@@ -15,12 +15,11 @@ class AddLeasedAgreement extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kAppBarHeight),
         child: CustomAppBar(
-          title: ksAddLeasedAgreement.tr.tr,
+          title: _leaseManageController.isEdit.value ? ksEditDetails.tr : ksAddLeasedAgreement.tr,
           onBack: () => Get.back(),
         ),
       ),
-      body: Container(
-        padding: const EdgeInsets.only(top: kHorizontalPadding),
+      body: SizedBox(
         height: height - kAppBarHeight,
         child: CustomScrollView(
           slivers: [
@@ -181,7 +180,15 @@ class AddLeasedAgreement extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Expanded(child: kH12sizedBox),
-                  CustomButton(label: ksAdd.tr, onPressed: () => Get.back()),
+                  _leaseManageController.isEdit.value
+                      ? CustomButton(
+                          label: ksSaveChanges.tr,
+                          onPressed: () => Get.back(),
+                        )
+                      : CustomButton(
+                          label: ksAdd.tr,
+                          onPressed: () => Get.back(),
+                        ),
                   kH40sizedBox,
                 ],
               ),

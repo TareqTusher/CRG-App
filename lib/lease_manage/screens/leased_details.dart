@@ -1,12 +1,21 @@
+import 'package:crg_flutter_app/common/controllers/global_controller.dart';
 import 'package:crg_flutter_app/common/widgets/app_bar/custom_appbar.dart';
+import 'package:crg_flutter_app/lease_manage/controller/leased_agreement_controller.dart';
 import 'package:crg_flutter_app/rent/controller/rent_controller.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class LeasedAgreementDetails extends StatelessWidget {
   LeasedAgreementDetails({Key? key}) : super(key: key);
 
-  final RentController _rentController = Get.find<RentController>();
-
+  final LeaseManageController _leaseManageController = Get.find<LeaseManageController>();
+  final GlobalController _globalController = Get.find<GlobalController>();
+  final List popupMenuList = [ksRent.tr, ksServiceHistory.tr, ksNotificationHistory.tr];
+  final PageController _pageController = PageController(initialPage: 1, viewportFraction: .6);
+  final List images = [
+    "assets/image/Screenshot.png",
+    "assets/image/Screenshot.png",
+    "assets/image/Screenshot.png",
+  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -14,24 +23,24 @@ class LeasedAgreementDetails extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kAppBarHeight),
         child: CustomAppBar(
-          title: ksDetails,
+          title: ksDetails.tr,
           onBack: () => Get.back(),
           action: [
             CustomButton(
               label: CRGIcons.edit,
               onPressed: () {
-                _rentController.setupEditRentDetails();
-                Get.toNamed(krEditRentDetails);
+                _leaseManageController.setupEditLeasedAgreement();
+                Get.toNamed(krAddLeasedAgreement);
               },
             ),
             ClipOval(
               child: PopupMenuButton(
-                offset: const Offset(0, 50),
+                offset: const Offset(0, kAppBarHeight - 15),
                 elevation: kCommonElevation,
                 padding: EdgeInsets.zero,
                 color: cWhiteColor,
                 shape: RoundedRectangleBorder(borderRadius: k8BorderRadius),
-                child: ClipOval(child: CustomButton(label: CRGIcons.edit)),
+                child: ClipOval(child: CustomButton(label: CRGIcons.menuIcon)),
                 itemBuilder: (context) => [
                   for (int i = 0; i < 3; i++)
                     PopupMenuItem<int>(
@@ -41,22 +50,24 @@ class LeasedAgreementDetails extends StatelessWidget {
                       child: Column(
                         children: [
                           Padding(
-                            padding: const EdgeInsets.only(top: kSmallPaddingUnit, bottom: kSmallPaddingUnit * 2),
-                            child: Text(ksRent.tr, style: bodyTextStyle(cMainBlackColor)),
+                            padding: const EdgeInsets.symmetric(vertical: kSmallPaddingUnit * 2),
+                            child: Text(popupMenuList[i], textAlign: TextAlign.center, style: bodyTextStyle(cMainBlackColor)),
                           ),
-                          if (i < 2) CustomDivider(),
+                          CustomDivider(color: (i < 2) ? cGrey3Color : cTransparentColor),
                         ],
                       ),
                     ),
                 ],
                 onSelected: (item) {
-                  // if (item == 0) {
-                  //   log(item.toString());
-                  // } else if (item == 1) {
-                  //   log(item.toString());
-                  //   _bondsController.getWinningBondData();
-                  //   Get.toNamed(krWonBonds);
-                  // }
+                  if (item == 0) {
+                    _globalController.selectedBottomIndex.value = 1;
+                    Get.toNamed(krMainScreen);
+                  } else if (item == 1) {
+                    //todo:: add route
+                  } else {
+                    _globalController.selectedBottomIndex.value = 3;
+                    Get.toNamed(krMainScreen);
+                  }
                 },
               ),
             ),
@@ -73,19 +84,19 @@ class LeasedAgreementDetails extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                CustomListTile(
-                  onPressed: () {
-                    //todo:: linkup to property profile
-                  },
-                  leading: const CircularLeading(icon: CRGIcons.property),
-                  title: "Heaven Villa Houston",
-                  trailing: Icon(
-                    CRGIcons.rightArrow,
-                    color: cGrey1Color,
-                    size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
+                //todo:: need to improve requirement of image slider
+                SizedBox(
+                  height: 200,
+                  child: PageView.builder(
+                    controller: _pageController,
+                    itemCount: images.length,
+                    itemBuilder: (pageViewContext, position) {
+                      return imageSlider(position);
+                    },
                   ),
                 ),
-                kH16sizedBox,
+                Text(ksLeaseAgreementInfo.tr.tr, style: smallSubTitleTextStyle(cMainBlackColor)),
+                kH8sizedBox,
                 Container(
                   decoration: BoxDecoration(
                     color: cWhiteColor,
@@ -97,41 +108,43 @@ class LeasedAgreementDetails extends StatelessWidget {
                     child: Column(
                       children: [
                         DetailsRowContent(
-                          leftText: ksUserName,
+                          leftText: ksUserName.tr,
                           rightText: "Hasnain Nisann",
                           rightTextStyle: captionTextStyle(cPrimaryColor, isUnderLine: true),
                         ),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksLeasedID, rightText: "4"),
+                        DetailsRowContent(
+                          leftText: ksPropertyName.tr,
+                          rightText: "4",
+                          rightTextStyle: captionTextStyle(cPrimaryColor, isUnderLine: true),
+                        ),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksTotalAmount, rightText: "\$12000"),
+                        DetailsRowContent(leftText: ksCreatingTime.tr, rightText: "\$12000"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksTotalPaid, rightText: "\$12000"),
+                        DetailsRowContent(leftText: ksUpdatingTime.tr, rightText: "\$12000"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksDueAmount, rightText: "\$8000"),
+                        DetailsRowContent(leftText: ksApplicationID.tr, rightText: "\$8000"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksLate, rightText: "No"),
+                        DetailsRowContent(leftText: ksActive.tr, rightText: "No"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksStatus, rightText: "Paid"),
+                        DetailsRowContent(leftText: ksRentFrom.tr, rightText: "Paid"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksPaymentConsideration, rightText: "No"),
+                        DetailsRowContent(leftText: ksRentTo.tr, rightText: "No"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksPaymentDate, rightText: "01-10-2022"),
+                        DetailsRowContent(leftText: ksPaymentDeadline.tr, rightText: "01-10-2022"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksPaymentMonth, rightText: "October"),
+                        DetailsRowContent(leftText: ksRentAmount.tr, rightText: "October"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksPaymentFor, rightText: "Rent Payment"),
+                        DetailsRowContent(leftText: ksDepositAmount.tr, rightText: "Rent Payment"),
                         kH12sizedBox,
-                        const DetailsRowContent(leftText: ksCreatingTime, rightText: "06:14 | 13/07/2021"),
-                        kH12sizedBox,
-                        const DetailsRowContent(leftText: ksUpdatingTime, rightText: "06:14 | 13/07/2021"),
+                        DetailsRowContent(leftText: ksLateFeeAmount.tr, rightText: "06:14 | 13/07/2021"),
                       ],
                     ),
                   ),
                 ),
                 kH16sizedBox,
-                Text(ksPaymentNote, style: smallSubTitleTextStyle(cMainBlackColor)),
-                kH12sizedBox,
+                Text(ksPaymentNote.tr, style: smallSubTitleTextStyle(cMainBlackColor)),
+                kH8sizedBox,
                 Container(
                   decoration: BoxDecoration(
                     color: cWhiteColor,
@@ -147,10 +160,71 @@ class LeasedAgreementDetails extends StatelessWidget {
                     ),
                   ),
                 ),
-                kH20sizedBox,
+                kH16sizedBox,
+                Text(ksApplicationDetails.tr, style: smallSubTitleTextStyle(cMainBlackColor)),
+                kH8sizedBox,
+                Container(
+                  decoration: BoxDecoration(
+                    color: cWhiteColor,
+                    borderRadius: k10BorderRadius,
+                  ),
+                  width: width,
+                  child: Padding(
+                    padding: const EdgeInsets.all(kSmallPaddingUnit * 4),
+                    child: Column(
+                      children: [
+                        DetailsRowContent(leftText: ksFirstName.tr, rightText: "Hasnain Nisann"),
+                        kH12sizedBox,
+                        DetailsRowContent(leftText: ksLastName.tr, rightText: "4"),
+                        kH12sizedBox,
+                        DetailsRowContent(leftText: ksEmail.tr, rightText: "\$12000"),
+                        kH12sizedBox,
+                        DetailsRowContent(leftText: ksPhoneNumber.tr, rightText: "\$12000"),
+                        kH12sizedBox,
+                        DetailsRowContent(leftText: ksSocialSecurityNumber.tr, rightText: "\$8000"),
+                        kH12sizedBox,
+                        DetailsRowContent(leftText: ksDrivingLicense.tr, rightText: "No"),
+                        kH12sizedBox,
+                        DetailsRowContent(leftText: ksDateOfBirth.tr, rightText: "Paid"),
+                        kH12sizedBox,
+                        DetailsRowContent(leftText: ksExpectedMovingDate.tr, rightText: "No"),
+                        kH12sizedBox,
+                        DetailsRowContent(leftText: ksPropertyName.tr, rightText: "01-10-2022"),
+                      ],
+                    ),
+                  ),
+                ),
+                kH40sizedBox,
+                CustomButton(label: ksDelete.tr, buttonColor: cWarningColor, onPressed: () {}),
+                kH40sizedBox,
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  imageSlider(int index) {
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: AnimatedBuilder(
+        animation: _pageController,
+        builder: (animatedBuilderContext, widget) {
+          double value = 1;
+          if (_pageController.position.hasContentDimensions) {
+            value = _pageController.page! - index;
+            value = (1 - (value.abs() * 0.3)).clamp(0.0, 1.0);
+          }
+          return SizedBox(
+            height: Curves.easeInOut.transform(value) * 200,
+            width: Curves.easeInOut.transform(value) * width,
+            child: Center(child: widget),
+          );
+        },
+        child: Image.asset(
+          images[index],
+          fit: BoxFit.contain,
         ),
       ),
     );
