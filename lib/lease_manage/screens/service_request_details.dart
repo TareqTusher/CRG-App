@@ -21,7 +21,10 @@ class ServiceRequestDetails extends StatelessWidget {
           action: [
             CustomButton(
               label: CRGIcons.edit,
-              onPressed: () {},
+              onPressed: () {
+                _leaseManageController.setupEditServiceDetails();
+                Get.toNamed(krEditServiceDetails);
+              },
             ),
           ],
         ),
@@ -66,27 +69,32 @@ class ServiceRequestDetails extends StatelessWidget {
                   ),
                 ),
                 kH16sizedBox,
-                kH8sizedBox,
                 Container(
                   decoration: BoxDecoration(color: cWhiteColor, borderRadius: k10BorderRadius),
                   width: width,
                   child: Padding(
                     padding: const EdgeInsets.all(kSmallPaddingUnit * 4),
                     child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                Text(ksTitle.tr, style: smallSubTitleTextStyle(cMainBlackColor)),
+                        Text(ksTitle.tr, style: smallSubTitleTextStyle(cMainBlackColor)),
+                        kH8sizedBox,
                         Text(
                           "Lorem ipsum dolor sit amet.",
                           textAlign: TextAlign.justify,
                           style: smallBodyTextStyle(cGrey1Color),
                         ),
+                        kH12sizedBox,
                         Text(ksDescription.tr, style: smallSubTitleTextStyle(cMainBlackColor)),
+                        kH8sizedBox,
                         Text(
                           "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Erat lorem aliquam quis mattis eget eu. Eget magna tempus, massa interdum elit convallis aliquet sollicitudin ut. Pharetra ut massa tincidunt elit quisque eget eget mauris. Feugiat duis non amet volutpat. Commodo interdum sapien gravida in odio.",
                           textAlign: TextAlign.justify,
                           style: smallBodyTextStyle(cGrey1Color),
                         ),
+                        kH12sizedBox,
                         Text(ksNote.tr, style: smallSubTitleTextStyle(cMainBlackColor)),
+                        kH8sizedBox,
                         Text(
                           "Lorem ipsum dolor sit amet.",
                           textAlign: TextAlign.justify,

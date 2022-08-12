@@ -3,7 +3,7 @@ import 'package:crg_flutter_app/utils/constants/imports.dart';
 class LeaseManageController extends GetxController {
   /*
   |--------------------------------------------------------------------------
-  | //! info:: add leased agreement
+  | //! info:: add-edit leased agreement
   |--------------------------------------------------------------------------
   */
   final RxString addSelectedUser = RxString('');
@@ -41,5 +41,18 @@ class LeaseManageController extends GetxController {
     addDeadlineTextEditingController.text = "15-01-2022";
     addPaymentNoteTextEditingController.text = "Note";
     isEdit.value = true;
+  }
+
+  /*
+  |--------------------------------------------------------------------------
+  | //! info:: edit service request details
+  |--------------------------------------------------------------------------
+  */
+  final RxString serviceRequestSelectedStatus = RxString('');
+  final TextEditingController serviceNoteTextEditingController = TextEditingController();
+
+  void setupEditServiceDetails() {
+    serviceRequestSelectedStatus.value = ksSelectUser.tr;
+    serviceNoteTextEditingController.text = "note";
   }
 }

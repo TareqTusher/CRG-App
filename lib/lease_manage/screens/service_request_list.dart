@@ -31,7 +31,7 @@ class ServiceRequestList extends StatelessWidget {
           return Padding(
             padding: EdgeInsets.only(bottom: (index == 14) ? kSmallPaddingUnit * 5 : k8Padding),
             child: CustomListTile(
-              onPressed: () => Get.toNamed(krLeasedAgreementDetails),
+              onPressed: () => Get.toNamed(krServiceRequestDetails),
               leading: const CircularLeading(icon: CRGIcons.property),
               title: "Electricity Problem",
               subtitle: "20/20/2022",
