@@ -91,8 +91,7 @@ const kH24sizedBox = SizedBox(height: kSmallPaddingUnit * 6);
 const kH40sizedBox = SizedBox(height: kSmallPaddingUnit * 10);
 
 const int k1LineInputLength = 160;
-const int kPhoneInputLength = 13;
-const int kNumberInputLength = 20;
+const int kNumberInputLength = 13;
 const int k5LinesInputLength = 250;
 
 const double kDialogTitleContainerHeight = 35;
