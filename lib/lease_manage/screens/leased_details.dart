@@ -63,7 +63,7 @@ class LeasedAgreementDetails extends StatelessWidget {
                     _globalController.selectedBottomIndex.value = 1;
                     Get.toNamed(krMainScreen);
                   } else if (item == 1) {
-                    //todo:: add route
+                    Get.toNamed(krServiceRequestList);
                   } else {
                     _globalController.selectedBottomIndex.value = 3;
                     Get.toNamed(krMainScreen);

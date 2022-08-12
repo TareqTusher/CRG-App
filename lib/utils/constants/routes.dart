@@ -3,6 +3,7 @@ import 'package:crg_flutter_app/lease_manage/screens/leased_details.dart';
 import 'package:crg_flutter_app/rent/screen/add_rent.dart';
 import 'package:crg_flutter_app/rent/screen/edit_rent_details.dart';
 import 'package:crg_flutter_app/rent/screen/rent_details.dart';
+import 'package:crg_flutter_app/lease_manage/screens/service_request_list.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 const String krMainScreen = '/main-screen';
@@ -13,6 +14,7 @@ const String krAddRent = '/add-rent';
 //*info:: lease management route
 const String krAddLeasedAgreement = '/add-leased-agreement';
 const String krLeasedAgreementDetails = '/leased-agreement-details';
+const String krServiceRequestList = '/service-request-list';
 
 List<GetPage<dynamic>>? routes = [
   GetPage(name: krMainScreen, page: () => MainScreen(), transition: Transition.noTransition),
@@ -23,4 +25,5 @@ List<GetPage<dynamic>>? routes = [
 //*info:: lease management route
   GetPage(name: krAddLeasedAgreement, page: () => AddLeasedAgreement(), transition: Transition.noTransition),
   GetPage(name: krLeasedAgreementDetails, page: () => LeasedAgreementDetails(), transition: Transition.noTransition),
+  GetPage(name: krServiceRequestList, page: () => ServiceRequestList(), transition: Transition.noTransition),
 ];
