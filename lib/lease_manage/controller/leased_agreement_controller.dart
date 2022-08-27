@@ -82,7 +82,7 @@ class LeaseManageController extends GetxController {
     serviceNoteTextEditingController.text = "note";
   }
 
-  void deleteServiceRequestAlertDialog(context) => showAlertDialog(
+  void deleteAlertDialog({context, isServiceRequest = false}) => showAlertDialog(
         context: context,
         child: CustomAlertDialog(
           title: ksConfirmation,
@@ -90,12 +90,24 @@ class LeaseManageController extends GetxController {
           addContent: Padding(
             padding: const EdgeInsets.symmetric(vertical: kSmallPaddingUnit * 2),
             child: Text(
-              ksWouldYouLikeToDeleteThisServiceRequest.tr,
+              isServiceRequest ? ksWouldYouLikeToDeleteThisServiceRequest.tr : ksWouldYouLikeToDeleteThisLeasedDetails.tr,
               textAlign: TextAlign.center,
               style: bodyTextStyle(cGrey1Color),
             ),
           ),
-          actions: [CustomButton(label: ksDelete, buttonColor: cWarningColor, buttonWidth: width / 2.5, onPressed: () {})],
+          actions: [
+            CustomButton(
+                label: ksDelete,
+                buttonColor: cWarningColor,
+                buttonWidth: width / 2.5,
+                onPressed: () {
+                  if (isServiceRequest) {
+                    //todo:: service request delete action
+                  } else {
+                    //todo:: leased details delete action
+                  }
+                })
+          ],
         ),
       );
 }
