@@ -1,6 +1,8 @@
+import 'package:crg_flutter_app/common/controllers/global_controller.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class LeaseManageController extends GetxController {
+  final GlobalController _globalController = Get.find<GlobalController>();
   /*
   |--------------------------------------------------------------------------
   | //! info:: add leased agreement
@@ -13,9 +15,27 @@ class LeaseManageController extends GetxController {
   final TextEditingController addRentAmountTextEditingController = TextEditingController();
   final TextEditingController addDepositTextEditingController = TextEditingController();
   final TextEditingController addLateFeeTextEditingController = TextEditingController();
-  final TextEditingController addDeadlineTextEditingController = TextEditingController();
   final TextEditingController addPaymentNoteTextEditingController = TextEditingController();
   final RxBool isEdit = RxBool(false);
+  final RxString addRentTo = RxString('');
+  final RxString addRentFrom = RxString('');
+  final Rx<String?> addDeadlineDate = Rx<String?>(null);
+
+  //* pick date
+  final RxList<dynamic> allDate = RxList<dynamic>([]);
+  final Rx<DateTime> addDeadlineDateFirstDate = Rx<DateTime>(DateTime.now());
+  final Rx<DateTime> lastDate = Rx<DateTime>(DateTime.now());
+  Future<dynamic> pickDate({context, required Rx<DateTime> initDate, required Rx<String?> selectedDate /*, RxString? serverDate*/}) async {
+    allDate.clear();
+    allDate.addAll(await _globalController.selectDate(context, initDate: initDate.value));
+    if (allDate[2] != null) {
+      initDate.value = allDate[2];
+      selectedDate.value = allDate[0];
+      // serverDate!.value = allDate[1];
+      return true;
+    }
+    return null;
+  }
 
   void setupAddLeasedAgreement() {
     addSelectedUser.value = ksSelectUser.tr;
@@ -25,8 +45,11 @@ class LeaseManageController extends GetxController {
     addRentAmountTextEditingController.clear();
     addDepositTextEditingController.clear();
     addLateFeeTextEditingController.clear();
-    addDeadlineTextEditingController.clear();
     addPaymentNoteTextEditingController.clear();
+    addRentTo.value = ksSelectMonth;
+    addRentFrom.value = ksSelectMonth;
+    addDeadlineDateFirstDate.value = DateTime.now();
+    addDeadlineDate.value = dateFormat(addDeadlineDateFirstDate.value);
     isEdit.value = false;
   }
 
@@ -38,8 +61,11 @@ class LeaseManageController extends GetxController {
     addRentAmountTextEditingController.text = "1500";
     addDepositTextEditingController.text = "1500";
     addLateFeeTextEditingController.text = "1500";
-    addDeadlineTextEditingController.text = "15-01-2022";
+    addDeadlineDateFirstDate.value = DateTime.now();
+    addDeadlineDate.value = dateFormat(addDeadlineDateFirstDate.value);
     addPaymentNoteTextEditingController.text = "Note";
+    addRentTo.value = ksJanuary.tr;
+    addRentFrom.value = ksJanuary.tr;
     isEdit.value = true;
   }
 }

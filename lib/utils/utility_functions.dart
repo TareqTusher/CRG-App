@@ -1,6 +1,7 @@
 import 'dart:developer';
 
 import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:intl/intl.dart';
 
 void heightWidthKeyboardValue(context) {
   height = MediaQuery.of(context).size.height;
@@ -30,6 +31,14 @@ Future<dynamic> showAlertDialog({context, child}) {
     builder: (ctx) => child,
   );
 }
+
+  //* info:: date formate
+  dateFormat(date) {
+    if ((date.toString().contains(RegExp(r'[a-z]')))) return date;
+    var data = (date is DateTime) ? date : DateTime.parse(date);
+    final DateFormat appFormatter = DateFormat("d MMM, yyyy" /*, appLang['langCode']*/);
+    return appFormatter.format(data);
+  }
 
 //* info:: calendar theme
 Widget calendarTheme(BuildContext context, Widget? child) {

@@ -248,6 +248,7 @@ const String ksSelectCategoryToFindCards = 'Select category first to find your d
 const String ksNoDataAvailable = 'No data available';
 
 //* month names
+const String ksSelectMonth = 'Select Month';
 const String ksJanuary = 'January';
 const String ksFebruary = 'February';
 const String ksMarch = 'March';
