@@ -1,7 +1,6 @@
 import 'package:crg_flutter_app/common/controllers/global_controller.dart';
 import 'package:crg_flutter_app/common/widgets/app_bar/custom_appbar.dart';
 import 'package:crg_flutter_app/lease_manage/controller/leased_agreement_controller.dart';
-import 'package:crg_flutter_app/rent/controller/rent_controller.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class LeasedAgreementDetails extends StatelessWidget {
@@ -40,7 +39,7 @@ class LeasedAgreementDetails extends StatelessWidget {
                 padding: EdgeInsets.zero,
                 color: cWhiteColor,
                 shape: RoundedRectangleBorder(borderRadius: k8BorderRadius),
-                child: ClipOval(child: CustomButton(label: CRGIcons.menuIcon)),
+                child: const ClipOval(child: CustomButton(label: CRGIcons.menuIcon)),
                 itemBuilder: (context) => [
                   for (int i = 0; i < 3; i++)
                     PopupMenuItem<int>(
@@ -63,7 +62,7 @@ class LeasedAgreementDetails extends StatelessWidget {
                     _globalController.selectedBottomIndex.value = 1;
                     Get.toNamed(krMainScreen);
                   } else if (item == 1) {
-                    //todo:: add route
+                    Get.toNamed(krServiceRequestList);
                   } else {
                     _globalController.selectedBottomIndex.value = 3;
                     Get.toNamed(krMainScreen);

@@ -5,7 +5,7 @@ class LeaseManageController extends GetxController {
   final GlobalController _globalController = Get.find<GlobalController>();
   /*
   |--------------------------------------------------------------------------
-  | //! info:: add leased agreement
+  | //! info:: add-edit leased agreement
   |--------------------------------------------------------------------------
   */
   final RxString addSelectedUser = RxString('');
@@ -68,4 +68,34 @@ class LeaseManageController extends GetxController {
     addRentFrom.value = ksJanuary.tr;
     isEdit.value = true;
   }
+
+  /*
+  |--------------------------------------------------------------------------
+  | //! info:: edit service request details
+  |--------------------------------------------------------------------------
+  */
+  final RxString serviceRequestSelectedStatus = RxString('');
+  final TextEditingController serviceNoteTextEditingController = TextEditingController();
+
+  void setupEditServiceDetails() {
+    serviceRequestSelectedStatus.value = ksSelectUser.tr;
+    serviceNoteTextEditingController.text = "note";
+  }
+
+  void deleteServiceRequestAlertDialog(context) => showAlertDialog(
+        context: context,
+        child: CustomAlertDialog(
+          title: ksConfirmation,
+          onClose: () => Get.back(),
+          addContent: Padding(
+            padding: const EdgeInsets.symmetric(vertical: kSmallPaddingUnit * 2),
+            child: Text(
+              ksWouldYouLikeToDeleteThisServiceRequest.tr,
+              textAlign: TextAlign.center,
+              style: bodyTextStyle(cGrey1Color),
+            ),
+          ),
+          actions: [CustomButton(label: ksDelete, buttonColor: cWarningColor, buttonWidth: width / 2.5, onPressed: () {})],
+        ),
+      );
 }
