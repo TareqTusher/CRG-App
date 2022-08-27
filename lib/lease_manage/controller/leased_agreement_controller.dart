@@ -55,4 +55,21 @@ class LeaseManageController extends GetxController {
     serviceRequestSelectedStatus.value = ksSelectUser.tr;
     serviceNoteTextEditingController.text = "note";
   }
+
+  void deleteServiceRequestAlertDialog(context) => showAlertDialog(
+        context: context,
+        child: CustomAlertDialog(
+          title: ksConfirmation,
+          onClose: () => Get.back(),
+          addContent: Padding(
+            padding: const EdgeInsets.symmetric(vertical: kSmallPaddingUnit * 2),
+            child: Text(
+              ksWouldYouLikeToDeleteThisServiceRequest.tr,
+              textAlign: TextAlign.center,
+              style: bodyTextStyle(cGrey1Color),
+            ),
+          ),
+          actions: [CustomButton(label: ksDelete, buttonColor: cWarningColor, buttonWidth: width / 2.5, onPressed: () {})],
+        ),
+      );
 }
