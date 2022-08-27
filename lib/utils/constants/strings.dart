@@ -67,6 +67,7 @@ const String ksApplicationDetails = 'Application Details';
 const String ksFirstName = 'First Name';
 const String ksLastName = 'Last Name';
 const String ksEmail = 'Email';
+const String ksTypeEmail = 'Type Email';
 const String ksPhoneNumber = 'Phone Number';
 const String ksSocialSecurityNumber = 'Social Security Number';
 const String ksDrivingLicense = 'Driving License';

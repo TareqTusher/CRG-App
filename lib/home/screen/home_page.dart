@@ -23,7 +23,7 @@ class HomeWidget extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: kSmallPaddingUnit * 5),
                 child: Text(
-                  ksWelcome,
+                  ksWelcome.tr,
                   style: h1TextStyle(cMainBlackColor),
                 ),
               ),
@@ -31,7 +31,7 @@ class HomeWidget extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
                 child: CustomTextField(
-                  label: ksSearchProperty,
+                  label: ksSearchProperty.tr,
                   textEditingController: _homeController.homeSearchTextEditingController,
                   isSearch: true,
                   inputAction: TextInputAction.done,
@@ -41,10 +41,10 @@ class HomeWidget extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(left: kHorizontalPadding, right: k8Padding),
                 child: DetailsRowContent(
-                  leftText: ksProperty,
+                  leftText: ksProperty.tr,
                   leftTextStyle: titleTextStyle(cMainBlackColor),
                   rightText: CustomButton(
-                    label: ksSeeAll,
+                    label: ksSeeAll.tr,
                     isTextButton: true,
                     onPressed: () {},
                   ),
@@ -77,10 +77,10 @@ class HomeWidget extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(left: kHorizontalPadding, right: k8Padding),
                 child: DetailsRowContent(
-                  leftText: ksServiceRequest,
+                  leftText: ksServiceRequest.tr,
                   leftTextStyle: titleTextStyle(cMainBlackColor),
                   rightText: CustomButton(
-                    label: ksSeeAll,
+                    label: ksSeeAll.tr,
                     isTextButton: true,
                     onPressed: () {},
                   ),
@@ -113,10 +113,10 @@ class HomeWidget extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.only(left: kHorizontalPadding, right: k8Padding),
                 child: DetailsRowContent(
-                  leftText: ksApplicationRequest,
+                  leftText: ksApplicationRequest.tr,
                   leftTextStyle: titleTextStyle(cMainBlackColor),
                   rightText: CustomButton(
-                    label: ksSeeAll,
+                    label: ksSeeAll.tr,
                     isTextButton: true,
                     onPressed: () {},
                   ),

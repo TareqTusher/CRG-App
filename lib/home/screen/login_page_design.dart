@@ -1,6 +1,5 @@
+import 'package:crg_flutter_app/common/widgets/rich_text/custom_required_text.dart';
 import 'package:crg_flutter_app/home/controller/home_controller.dart';
-import 'package:crg_flutter_app/home/widgets/property_list_container.dart';
-import 'package:crg_flutter_app/home/widgets/service_request_list_container.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class Login extends StatelessWidget {
@@ -32,30 +31,30 @@ class Login extends StatelessWidget {
                         child: Text(ksCRG, style: h1TextStyle(cWhiteColor)),
                       ),
                       kH28sizedBox,
-                      Text(ksLogin, style: titleTextStyle(cMainBlackColor)),
+                      Text(ksLogin.tr, style: titleTextStyle(cMainBlackColor)),
                       kH40sizedBox,
                       Align(
                         alignment: Alignment.centerLeft,
-                        child: Text(ksEmail, style: subTitleTextStyle(cMainBlackColor)),
+                        child: CustomRequiredText(text: ksEmail.tr),
                       ),
                       kH8sizedBox,
                       CustomTextField(
-                        label: ksEmail,
+                        label: ksTypeEmail.tr,
                         textEditingController: _homeController.loginEmailTextEditingController,
                         inputAction: TextInputAction.next,
                       ),
                       kH8sizedBox,
                       Align(
                         alignment: Alignment.centerLeft,
-                        child: Text(ksPassword, style: subTitleTextStyle(cMainBlackColor)),
+                        child: CustomRequiredText(text: ksPassword.tr),
                       ),
                       kH8sizedBox,
                       CustomTextField(
-                        label: ksTypePassword,
+                        label: ksTypePassword.tr,
                         textEditingController: _homeController.loginPasswordTextEditingController,
                       ),
                       kH28sizedBox,
-                      CustomButton(label: ksLogin, onPressed: () {}),
+                      CustomButton(label: ksLogin.tr, onPressed: () {}),
                       kH40sizedBox,
                     ],
                   ),

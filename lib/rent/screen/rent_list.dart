@@ -15,7 +15,7 @@ class RentList extends StatelessWidget {
         preferredSize: const Size.fromHeight(kAppBarHeight),
         child: CustomAppBar(
           hasBackButton: false,
-          title: ksRentList,
+          title: ksRentList.tr,
           action: [
             CustomButton(
               label: CRGIcons.plus,

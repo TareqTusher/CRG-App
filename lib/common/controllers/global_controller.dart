@@ -5,7 +5,7 @@ class GlobalController extends GetxController {
   final RxInt selectedBottomIndex = RxInt(0);
 
   final RxMap appLang = RxMap({'langCode': 'en', 'countryCode': 'US'});
-  final List monthList = [ksJanuary, ksFebruary, ksMarch, ksApril, ksMay, ksJune, ksJuly, ksAugust, ksSeptember, ksOctober, ksNovember, ksDecember];
+  final List monthList = [ksJanuary.tr, ksFebruary.tr, ksMarch.tr, ksApril.tr, ksMay.tr, ksJune.tr, ksJuly.tr, ksAugust.tr, ksSeptember.tr, ksOctober.tr, ksNovember.tr, ksDecember.tr];
 
   //* info:: common date picker
   Future<dynamic> selectDate(BuildContext context, {required DateTime initDate, DateTime? firstDate, DateTime? lastDate}) async {
