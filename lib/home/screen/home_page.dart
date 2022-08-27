@@ -88,7 +88,7 @@ class HomeWidget extends StatelessWidget {
               ),
               kH16sizedBox,
               SizedBox(
-                height: height > kSmallDeviceSizeLimit ? kServiceRequestListItemHeight : (kServiceRequestListItemHeight - 10),
+                height: height > kSmallDeviceSizeLimit ? kServiceRequestListItemHeight : (kServiceRequestListItemHeight - 5),
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   itemCount: serviceRequestListData.length,
