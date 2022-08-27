@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/common/widgets/rich_text/custom_required_text.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class NotificationController extends GetxController {
@@ -25,10 +26,10 @@ class NotificationController extends GetxController {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(ksWriteEmail.tr, style: smallSubTitleTextStyle(cMainBlackColor)),
+              CustomRequiredText(text: ksEmail.tr),
               kH8sizedBox,
               CustomTextField(
-                label: ksEmail.tr,
+                label: ksWriteEmail.tr,
                 textEditingController: emailTextEditingController,
               ),
             ],

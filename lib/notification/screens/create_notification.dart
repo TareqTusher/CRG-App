@@ -40,7 +40,7 @@ class CreateNewNotification extends StatelessWidget {
                         onChange: (v) => _notificationController.createSelectedLeasedUser.value = v.toString(),
                       ),
                       kH16sizedBox,
-                      Text(ksTitle.tr, style: subTitleTextStyle(cMainBlackColor)),
+                      CustomRequiredText(text: ksTitle.tr),
                       kH8sizedBox,
                       CustomTextField(
                         label: ksWriteTitle.tr,
