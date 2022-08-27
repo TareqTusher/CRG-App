@@ -38,14 +38,16 @@ class HomeWidget extends StatelessWidget {
               kH16sizedBox,
               Padding(
                 padding: const EdgeInsets.only(left: kHorizontalPadding, right: k8Padding),
-                child: DetailsRowContent(
-                  leftText: ksProperty,
-                  leftTextStyle: titleTextStyle(cMainBlackColor),
-                  rightText: CustomButton(
-                    label: ksSeeAll,
-                    isTextButton: true,
-                    onPressed: () {},
-                  ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(ksProperty, style: titleTextStyle(cMainBlackColor)),
+                    CustomButton(
+                      label: ksSeeAll,
+                      isTextButton: true,
+                      onPressed: () {},
+                    )
+                  ],
                 ),
               ),
               kH16sizedBox,
@@ -74,14 +76,16 @@ class HomeWidget extends StatelessWidget {
               kH20sizedBox,
               Padding(
                 padding: const EdgeInsets.only(left: kHorizontalPadding, right: k8Padding),
-                child: DetailsRowContent(
-                  leftText: ksServiceRequest,
-                  leftTextStyle: titleTextStyle(cMainBlackColor),
-                  rightText: CustomButton(
-                    label: ksSeeAll,
-                    isTextButton: true,
-                    onPressed: () {},
-                  ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(ksServiceRequest, style: titleTextStyle(cMainBlackColor)),
+                    CustomButton(
+                      label: ksSeeAll,
+                      isTextButton: true,
+                      onPressed: () {},
+                    ),
+                  ],
                 ),
               ),
               kH16sizedBox,
@@ -110,14 +114,16 @@ class HomeWidget extends StatelessWidget {
               kH20sizedBox,
               Padding(
                 padding: const EdgeInsets.only(left: kHorizontalPadding, right: k8Padding),
-                child: DetailsRowContent(
-                  leftText: ksApplicationRequest,
-                  leftTextStyle: titleTextStyle(cMainBlackColor),
-                  rightText: CustomButton(
-                    label: ksSeeAll,
-                    isTextButton: true,
-                    onPressed: () {},
-                  ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(ksApplicationRequest, style: titleTextStyle(cMainBlackColor)),
+                    CustomButton(
+                      label: ksSeeAll,
+                      isTextButton: true,
+                      onPressed: () {},
+                    )
+                  ],
                 ),
               ),
               kH16sizedBox,

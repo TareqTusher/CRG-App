@@ -40,8 +40,15 @@ class CustomExpansionTile extends StatelessWidget {
               selected.value = -1;
             }
           }),
-          childrenPadding: const EdgeInsets.fromLTRB(kSmallPaddingUnit * 4, 0, kSmallPaddingUnit * 4, kSmallPaddingUnit * 4),
-          children: [const CustomDivider(), kH12sizedBox, expansionTileChildren],
+          childrenPadding: const EdgeInsets.only(bottom: kSmallPaddingUnit * 4),
+          children: [
+            const CustomDivider(),
+            kH12sizedBox,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: kSmallPaddingUnit * 4),
+              child: expansionTileChildren,
+            )
+          ],
           trailing: Transform.rotate(
             angle: index == selected.value ? pi : 0,
             child: Icon(
