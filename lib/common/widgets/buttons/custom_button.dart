@@ -1,4 +1,4 @@
-import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 
 class CustomButton extends StatelessWidget {
   final dynamic label;
@@ -72,11 +72,13 @@ class CustomButton extends StatelessWidget {
                     textAlign: TextAlign.center,
                     style: labelTextStyle ?? (isTextButton ? captionTextStyle(cPrimaryColor) : ((onPressed == null) ? subTitleTextStyle(cGrey1Color) : subTitleTextStyle(cWhiteColor))),
                   )
-                : Icon(
-                    label,
-                    color: iconColor,
-                    size: iconSize ?? (height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20),
-                  ),
+                : label is IconData
+                    ? Icon(
+                        label,
+                        color: iconColor,
+                        size: height > kSmallDeviceSizeLimit ? kIconSize24 : kIconSize20,
+                      )
+                    : label,
           ),
         ),
       ),
