@@ -25,9 +25,8 @@ dev_dependencies:
 flutter:
 
   uses-material-design: true
-  # assets:
-  #   - assets/image/house-new-icon.svg
-  #   - images/a_dot_ham.jpeg
+  assets:
+    - assets/image/Screenshot.png
   fonts:
     - family: Poppins
       fonts:

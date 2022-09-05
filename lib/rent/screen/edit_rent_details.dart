@@ -10,7 +10,6 @@ class EditRentDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: cGrey2Color,
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kAppBarHeight),
         child: CustomAppBar(

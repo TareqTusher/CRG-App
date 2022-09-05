@@ -13,7 +13,6 @@ class NotificationManage extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kAppBarHeight),
         child: CustomAppBar(
-          hasBackButton: false,
           title: ksNotificationManage.tr,
           action: [
             CustomButton(
