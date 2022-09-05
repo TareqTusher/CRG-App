@@ -1,5 +1,4 @@
-import 'package:crg_flutter_app/common/widgets/rich_text/custom_required_text.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 
 class NotificationController extends GetxController {
   /*

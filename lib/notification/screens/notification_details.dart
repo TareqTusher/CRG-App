@@ -1,6 +1,5 @@
-import 'package:crg_flutter_app/common/widgets/app_bar/custom_appbar.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 import 'package:crg_flutter_app/notification/controller/notification_controller.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class NotificationDetails extends StatelessWidget {
   NotificationDetails({Key? key}) : super(key: key);

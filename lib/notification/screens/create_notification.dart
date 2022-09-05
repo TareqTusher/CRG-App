@@ -1,8 +1,5 @@
-import 'package:crg_flutter_app/common/widgets/app_bar/custom_appbar.dart';
-import 'package:crg_flutter_app/common/widgets/custom_drop_down.dart';
-import 'package:crg_flutter_app/common/widgets/rich_text/custom_required_text.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 import 'package:crg_flutter_app/notification/controller/notification_controller.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class CreateNewNotification extends StatelessWidget {
   CreateNewNotification({Key? key}) : super(key: key);

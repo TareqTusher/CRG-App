@@ -6,7 +6,6 @@ import 'package:crg_flutter_app/rent/screen/add_rent.dart';
 import 'package:crg_flutter_app/rent/screen/edit_rent_details.dart';
 import 'package:crg_flutter_app/rent/screen/rent_details.dart';
 import 'package:crg_flutter_app/notification/screens/notification_details.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 const String krMainScreen = '/main-screen';
 
