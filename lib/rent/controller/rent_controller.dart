@@ -22,9 +22,9 @@ class RentController extends GetxController {
     editSelectedPayment.value = "Heaven Home Forever";
     editPaidAmountTextEditingController.text = "1000";
     editDueAmountTextEditingController.text = "0";
-    editSelectedPaymentMonth.value = ksJanuary;
+    editSelectedPaymentMonth.value = ksJanuary.tr;
     editSelectedPaymentDate.value = null;
-    editSelectedDuePaymentConsider.value = ksSelect + ' ' + ksDuePaymentConsider;
+    editSelectedDuePaymentConsider.value = ksSelect.tr + ' ' + ksDuePaymentConsider.tr;
     editPaymentNoteTextEditingController.text = "abc";
   }
 
@@ -58,6 +58,6 @@ class RentController extends GetxController {
     addPaymentAmountTextEditingController.clear();
     addDueAmountTextEditingController.clear();
     addPaymentNoteTextEditingController.clear();
-    addSelectedPaymentFor.value = ksSelectProperty;
+    addSelectedPaymentFor.value = ksSelectProperty.tr;
   }
 }

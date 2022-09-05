@@ -62,7 +62,7 @@ class MyApp extends StatelessWidget {
           inputDecorationTheme: const InputDecorationTheme(),
           dialogBackgroundColor: cWhiteColor,
         ),
-        initialRoute: krMainScreen,
+        initialRoute: krLogin,
         getPages: routes,
         initialBinding: BinderController(),
         defaultTransition: Transition.rightToLeft,

@@ -6,6 +6,7 @@ import 'package:crg_flutter_app/common/common_imports.dart';
 
 const String ksPoppins = 'Poppins';
 const String ksSQFt = 'sq ft'; //* square feet
+const String ksCRG = 'CRG';
 
 //!  --------------------------------------------
 
@@ -69,6 +70,7 @@ const String ksApplicantInformation = "Applicant Information's";
 const String ksFirstName = 'First Name';
 const String ksLastName = 'Last Name';
 const String ksEmail = 'Email';
+const String ksTypeEmail = 'Type Email';
 const String ksPhoneNumber = 'Phone Number';
 const String ksSocialSecurityNumber = 'Social Security Number';
 const String ksDrivingLicense = 'Driving License';
@@ -205,8 +207,10 @@ const String ksMoreInformation = "More Information's";
 const String ksLeaseManage = 'Lease Manage';
 const String ksUserLists = 'User Lists';
 const String ksLogout = 'Logout';
+const String ksLogin = 'Login';
 const String ksProfileInformation = 'Profile Information';
 const String ksPassword = 'Password';
+const String ksTypePassword = 'Type Password';
 const String ksDeletedUsers = 'Deleted Users';
 const String ksUserProfile = 'User Profile';
 const String ksMessage = 'Message';

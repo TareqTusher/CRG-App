@@ -21,7 +21,7 @@ class HomeWidget extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: kSmallPaddingUnit * 5),
                 child: Text(
-                  ksWelcome,
+                  ksWelcome.tr,
                   style: h1TextStyle(cMainBlackColor),
                 ),
               ),
@@ -29,7 +29,7 @@ class HomeWidget extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),
                 child: CustomTextField(
-                  label: ksSearchProperty,
+                  label: ksSearchProperty.tr,
                   textEditingController: _homeController.homeSearchTextEditingController,
                   isSearch: true,
                   inputAction: TextInputAction.done,

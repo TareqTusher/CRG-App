@@ -36,10 +36,10 @@ class AddRent extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const CustomRequiredText(text: ksPaymentAmount),
+                                CustomRequiredText(text: ksPaymentAmount.tr),
                                 kH8sizedBox,
                                 CustomTextField(
-                                  label: ksPaymentAmount,
+                                  label: ksPaymentAmount.tr,
                                   maxLength: kNumberInputLength,
                                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                                   inputType: TextInputType.number,
@@ -53,10 +53,10 @@ class AddRent extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const CustomRequiredText(text: ksDueAmount),
+                                CustomRequiredText(text: ksDueAmount.tr),
                                 kH8sizedBox,
                                 CustomTextField(
-                                  label: ksDueAmount,
+                                  label: ksDueAmount.tr,
                                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                                   inputType: TextInputType.number,
                                   maxLength: kNumberInputLength,
@@ -68,7 +68,7 @@ class AddRent extends StatelessWidget {
                         ],
                       ),
                       kH8sizedBox,
-                      const CustomRequiredText(text: ksPaymentFor),
+                      CustomRequiredText(text: ksPaymentFor.tr),
                       kH8sizedBox,
                       CustomDropdown(
                         list: const ["Heaven Home Forever", "Heaven Forever"],
@@ -76,10 +76,10 @@ class AddRent extends StatelessWidget {
                         onChange: (v) => _rentController.addSelectedPaymentFor.value = v.toString(),
                       ),
                       kH16sizedBox,
-                      const CustomRequiredText(text: ksPaymentNote),
+                      CustomRequiredText(text: ksPaymentNote.tr),
                       kH8sizedBox,
                       CustomTextField(
-                        label: ksWriteHere,
+                        label: ksWriteHere.tr,
                         maxLines: 5,
                         maxLength: k5LinesInputLength,
                         textEditingController: _rentController.addPaymentNoteTextEditingController,
@@ -95,7 +95,7 @@ class AddRent extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Expanded(child: kH12sizedBox),
-                  CustomButton(label: ksSave, onPressed: () => Get.back()),
+                  CustomButton(label: ksSave.tr, onPressed: () => Get.back()),
                   kH40sizedBox,
                 ],
               ),

@@ -5,10 +5,12 @@ import 'package:crg_flutter_app/common/common_imports.dart';
 double height = 0.0;
 double width = 0.0;
 double keyboardValue = 0.0;
+double statusBarHeight = 0.0;
 
 const double kBigCircleLeadingDiameter = 64.0;
 const double kCircleLeadingDiameter = 46.0;
 const double kTextFieldHeight = 48.0;
+const double kLoginLogoContainerRadius = 50.0;
 
 const double kListItemHeight = 70.0;
 const double kSmallListItemHeight = 56.0;

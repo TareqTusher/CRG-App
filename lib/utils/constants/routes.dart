@@ -10,6 +10,7 @@ import 'package:crg_flutter_app/notification/screens/notification_details.dart';
 import 'package:crg_flutter_app/rent/screen/add_rent.dart';
 import 'package:crg_flutter_app/rent/screen/edit_rent_details.dart';
 import 'package:crg_flutter_app/rent/screen/rent_details.dart';
+import 'package:crg_flutter_app/home/screen/login_page_design.dart';
 import 'package:crg_flutter_app/lease_manage/screens/service_request_list.dart';
 
 const String krMainScreen = '/main-screen';
@@ -29,6 +30,7 @@ const String krCreateNewNotification = '/create-new-notification';
 
 //* application manage pages routes
 const String krApplicationDetails = '/application-details';
+const String krLogin = '/login';
 
 List<GetPage<dynamic>>? routes = [
   GetPage(name: krMainScreen, page: () => MainScreen(), transition: Transition.noTransition),
@@ -48,4 +50,5 @@ List<GetPage<dynamic>>? routes = [
 
 //* application manage pages routes
   GetPage(name: krApplicationDetails, page: () => ApplicantDetails(), transition: Transition.noTransition),
+  GetPage(name: krLogin, page: () => Login(), transition: Transition.noTransition),
 ];

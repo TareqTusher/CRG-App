@@ -31,14 +31,14 @@ class EditRentDetails extends StatelessWidget {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const CustomRequiredText(text: ksUser),
+                      CustomRequiredText(text: ksUser.tr),
                       kH8sizedBox,
                       CustomTextField(
-                        label: ksUser,
+                        label: ksUser.tr,
                         textEditingController: _rentController.editUserTextEditingController,
                       ),
                       kH8sizedBox,
-                      const CustomRequiredText(text: ksProperty),
+                      CustomRequiredText(text: ksProperty.tr),
                       kH8sizedBox,
                       CustomDropdown(
                         list: const ["Heaven Home Forever", "Heaven Forever"],
@@ -52,10 +52,10 @@ class EditRentDetails extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const CustomRequiredText(text: ksPaidAmount),
+                                CustomRequiredText(text: ksPaidAmount.tr),
                                 kH8sizedBox,
                                 CustomTextField(
-                                  label: ksPaidAmount,
+                                  label: ksPaidAmount.tr,
                                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                                   inputType: TextInputType.number,
                                   maxLength: kNumberInputLength,
@@ -69,10 +69,10 @@ class EditRentDetails extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const CustomRequiredText(text: ksDueAmount),
+                                CustomRequiredText(text: ksDueAmount.tr),
                                 kH8sizedBox,
                                 CustomTextField(
-                                  label: ksDueAmount,
+                                  label: ksDueAmount.tr,
                                   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                                   inputType: TextInputType.number,
                                   maxLength: kNumberInputLength,
@@ -91,7 +91,7 @@ class EditRentDetails extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const CustomRequiredText(text: ksPaymentMonth),
+                                CustomRequiredText(text: ksPaymentMonth.tr),
                                 kH8sizedBox,
                                 CustomDropdown(
                                   list: _globalController.monthList,
@@ -106,12 +106,12 @@ class EditRentDetails extends StatelessWidget {
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                const CustomRequiredText(text: ksPaymentDate),
+                                CustomRequiredText(text: ksPaymentDate.tr),
                                 kH8sizedBox,
                                 Obx(
                                   () => CustomListTile(
                                     title: Text(
-                                      (_rentController.editSelectedPaymentDate.value ?? ksPaymentDate).toString(),
+                                      (_rentController.editSelectedPaymentDate.value ?? ksPaymentDate.tr).toString(),
                                       style: bodyTextStyle(cMainBlackColor),
                                     ),
                                     itemColor: cGrey3Color,
@@ -130,7 +130,7 @@ class EditRentDetails extends StatelessWidget {
                         ],
                       ),
                       kH12sizedBox,
-                      const CustomRequiredText(text: ksDuePaymentConsider),
+                      CustomRequiredText(text: ksDuePaymentConsider.tr),
                       kH8sizedBox,
                       CustomDropdown(
                         list: const ["Yes", "No"],
@@ -138,10 +138,10 @@ class EditRentDetails extends StatelessWidget {
                         onChange: (v) => _rentController.editSelectedDuePaymentConsider.value = v.toString(),
                       ),
                       kH16sizedBox,
-                      const CustomRequiredText(text: ksPaymentNote),
+                      CustomRequiredText(text: ksPaymentNote.tr),
                       kH8sizedBox,
                       CustomTextField(
-                        label: ksWriteHere,
+                        label: ksWriteHere.tr,
                         maxLines: 5,
                         maxLength: k5LinesInputLength,
                         textEditingController: _rentController.editPaymentNoteTextEditingController,
@@ -158,7 +158,7 @@ class EditRentDetails extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   const Expanded(child: kH12sizedBox),
-                  CustomButton(label: ksSaveChanges, onPressed: () => Get.back()),
+                  CustomButton(label: ksSaveChanges.tr, onPressed: () => Get.back()),
                   kH40sizedBox,
                 ],
               ),
