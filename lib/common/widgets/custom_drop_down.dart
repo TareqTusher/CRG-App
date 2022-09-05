@@ -16,7 +16,7 @@ class CustomDropdown extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(
       () => Container(
-        height: kSmallListItemHeight - 5,
+        height:height>kSmallDeviceSizeLimit? kSmallListItemHeight:(kSmallListItemHeight-kSmallPaddingUnit),
         width: width,
         decoration: BoxDecoration(
           color: cGrey3Color,

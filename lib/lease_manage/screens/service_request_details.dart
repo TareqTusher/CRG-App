@@ -105,7 +105,7 @@ class ServiceRequestDetails extends StatelessWidget {
                 CustomButton(
                   label: ksDelete.tr,
                   buttonColor: cWarningColor,
-                  onPressed: () => _leaseManageController.deleteServiceRequestAlertDialog(context),
+                  onPressed: () => _leaseManageController.deleteAlertDialog(context: context, isServiceRequest: true),
                 ),
                 kH40sizedBox,
               ],

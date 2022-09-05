@@ -1,9 +1,10 @@
 import 'package:crg_flutter_app/common/common_imports.dart';
+import 'package:crg_flutter_app/lease_manage/controller/leased_agreement_controller.dart';
 
 class ServiceRequestList extends StatelessWidget {
-  const ServiceRequestList({Key? key}) : super(key: key);
+  ServiceRequestList({Key? key}) : super(key: key);
 
-  // final LeaseManageController _leasedManageController = Get.find<LeaseManageController>();
+  final LeaseManageController _leasedManageController = Get.find<LeaseManageController>();
 
   @override
   Widget build(BuildContext context) {

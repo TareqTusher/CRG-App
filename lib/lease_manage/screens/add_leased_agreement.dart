@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/common/controllers/global_controller.dart';
 import 'package:crg_flutter_app/common/common_imports.dart';
 import 'package:crg_flutter_app/lease_manage/controller/leased_agreement_controller.dart';
 
@@ -5,6 +6,7 @@ class AddLeasedAgreement extends StatelessWidget {
   AddLeasedAgreement({Key? key}) : super(key: key);
 
   final LeaseManageController _leaseManageController = Get.find<LeaseManageController>();
+  final GlobalController _globalController = Get.find<GlobalController>();
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +36,7 @@ class AddLeasedAgreement extends StatelessWidget {
                         selected: _leaseManageController.addSelectedUser,
                         onChange: (v) => _leaseManageController.addSelectedUser.value = v.toString(),
                       ),
-                      kH8sizedBox,
+                      kH16sizedBox,
                       CustomRequiredText(text: ksPaymentFor.tr),
                       kH8sizedBox,
                       CustomDropdown(
@@ -42,7 +44,7 @@ class AddLeasedAgreement extends StatelessWidget {
                         selected: _leaseManageController.addSelectedProperty,
                         onChange: (v) => _leaseManageController.addSelectedProperty.value = v.toString(),
                       ),
-                      kH8sizedBox,
+                      kH16sizedBox,
                       Row(
                         children: [
                           Expanded(
@@ -51,12 +53,10 @@ class AddLeasedAgreement extends StatelessWidget {
                               children: [
                                 CustomRequiredText(text: ksRentFrom.tr),
                                 kH8sizedBox,
-                                CustomTextField(
-                                  label: ksRentFrom.tr,
-                                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                                  inputType: TextInputType.number,
-                                  maxLength: kNumberInputLength,
-                                  textEditingController: _leaseManageController.addRentFromTextEditingController,
+                                CustomDropdown(
+                                  list: _globalController.monthList,
+                                  selected: _leaseManageController.addRentFrom,
+                                  onChange: (v) => _leaseManageController.addRentFrom.value = v.toString(),
                                 ),
                               ],
                             ),
@@ -68,19 +68,17 @@ class AddLeasedAgreement extends StatelessWidget {
                               children: [
                                 CustomRequiredText(text: ksRentTo.tr),
                                 kH8sizedBox,
-                                CustomTextField(
-                                  label: ksRentTo.tr,
-                                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                                  inputType: TextInputType.number,
-                                  maxLength: kNumberInputLength,
-                                  textEditingController: _leaseManageController.addRentToTextEditingController,
+                                CustomDropdown(
+                                  list: _globalController.monthList,
+                                  selected: _leaseManageController.addRentTo,
+                                  onChange: (v) => _leaseManageController.addRentTo.value = v.toString(),
                                 ),
                               ],
                             ),
                           ),
                         ],
                       ),
-                      kH8sizedBox,
+                      kH16sizedBox,
                       Row(
                         children: [
                           Expanded(
@@ -144,13 +142,29 @@ class AddLeasedAgreement extends StatelessWidget {
                               children: [
                                 CustomRequiredText(text: ksPaymentDeadline.tr),
                                 kH8sizedBox,
-                                CustomTextField(
-                                  label: ksPaymentDeadline.tr,
-                                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                                  inputType: TextInputType.number,
-                                  maxLength: kNumberInputLength,
-                                  textEditingController: _leaseManageController.addDeadlineTextEditingController,
+                                Obx(
+                                  () => CustomListTile(
+                                    title: Text(
+                                      (_leaseManageController.addDeadlineDate.value ?? ksPaymentDate).toString(),
+                                      style: bodyTextStyle(cMainBlackColor),
+                                    ),
+                                    itemColor: cGrey3Color,
+                                    onPressed: () {
+                                      _leaseManageController.pickDate(
+                                        context: context,
+                                        initDate: _leaseManageController.addDeadlineDateFirstDate,
+                                        selectedDate: _leaseManageController.addDeadlineDate,
+                                      );
+                                    },
+                                  ),
                                 ),
+                                // CustomTextField(
+                                //   label: ksPaymentDeadline.tr,
+                                //   inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                                //   inputType: TextInputType.number,
+                                //   maxLength: kNumberInputLength,
+                                //   textEditingController: _leaseManageController.addDeadlineTextEditingController,
+                                // ),
                               ],
                             ),
                           ),

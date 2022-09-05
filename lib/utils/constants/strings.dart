@@ -16,7 +16,8 @@ const String ksProperty = 'Property';
 const String ksSeeAll = 'See all';
 const String ksOnLease = 'On Lease';
 const String ksServiceRequest = 'Service Request';
-const String ksWouldYouLikeToDeleteThisServiceRequest = 'Would you like to delete this service request';
+const String ksWouldYouLikeToDeleteThisServiceRequest = 'Would you like to delete this service request?';
+const String ksWouldYouLikeToDeleteThisLeasedDetails = 'Would you like to delete this leased details?';
 const String ksApplicationRequest = 'Application Request';
 const String ksHome = 'Home';
 const String ksRent = 'Rent';
@@ -30,6 +31,7 @@ const String ksBeds = 'Beds';
 const String ksRentList = 'Rent List';
 const String ksDue = 'Due';
 const String ksRentDetails = 'Rent Details';
+const String ksPaymentHistoryDetails = 'Payment History Details';
 const String ksUserName = 'User Name';
 const String ksLeasedID = 'Leased ID';
 const String ksTotalAmount = 'Total Amount';
@@ -247,6 +249,7 @@ const String ksSelectCategoryToFindCards = 'Select category first to find your d
 const String ksNoDataAvailable = 'No data available';
 
 //* month names
+const String ksSelectMonth = 'Select Month';
 const String ksJanuary = 'January';
 const String ksFebruary = 'February';
 const String ksMarch = 'March';

@@ -40,7 +40,7 @@ List<GetPage<dynamic>>? routes = [
 //*info:: lease management route
   GetPage(name: krAddLeasedAgreement, page: () => AddLeasedAgreement(), transition: Transition.noTransition),
   GetPage(name: krLeasedAgreementDetails, page: () => LeasedAgreementDetails(), transition: Transition.noTransition),
-  GetPage(name: krServiceRequestList, page: () => const ServiceRequestList(), transition: Transition.noTransition),
+  GetPage(name: krServiceRequestList, page: () => ServiceRequestList(), transition: Transition.noTransition),
   GetPage(name: krServiceRequestDetails, page: () => ServiceRequestDetails(), transition: Transition.noTransition),
   GetPage(name: krEditServiceDetails, page: () => EditServiceDetails(), transition: Transition.noTransition),
   GetPage(name: krNotificationDetails, page: () => NotificationDetails(), transition: Transition.noTransition),

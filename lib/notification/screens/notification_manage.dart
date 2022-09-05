@@ -2,8 +2,9 @@ import 'package:crg_flutter_app/common/common_imports.dart';
 import 'package:crg_flutter_app/notification/controller/notification_controller.dart';
 
 class NotificationManage extends StatelessWidget {
-  NotificationManage({Key? key}) : super(key: key);
+  NotificationManage({Key? key, this.isHistory = false}) : super(key: key);
 
+  final bool isHistory;
   final NotificationController _notificationController = Get.find<NotificationController>();
 
   @override
@@ -13,6 +14,7 @@ class NotificationManage extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kAppBarHeight),
         child: CustomAppBar(
+          onBack: isHistory ? () => Get.back() : null,
           title: ksNotificationManage.tr,
           action: [
             CustomButton(
@@ -72,7 +74,7 @@ class NotificationManage extends StatelessWidget {
               Expanded(
                 child: SingleChildScrollView(
                   physics: const AlwaysScrollableScrollPhysics(),
-                  child: NotificationList(selectedNotificationIndex: _notificationController.selectedNotificationIndex.value),
+                  child: NotificationList(selectedNotificationTypeIndex: _notificationController.selectedNotificationIndex.value),
                 ),
               ),
             ],
@@ -86,20 +88,20 @@ class NotificationManage extends StatelessWidget {
 class NotificationList extends StatelessWidget {
   const NotificationList({
     Key? key,
-    required this.selectedNotificationIndex,
+    required this.selectedNotificationTypeIndex,
   }) : super(key: key);
 
-  final int selectedNotificationIndex;
+  final int selectedNotificationTypeIndex;
 
   @override
   Widget build(BuildContext context) {
     return ListView.builder(
       padding: const EdgeInsets.fromLTRB(kHorizontalPadding, kSmallPaddingUnit * 4, kHorizontalPadding, 0),
-      itemCount: selectedNotificationIndex == 0 ? 5 : 4,
+      itemCount: selectedNotificationTypeIndex == 0 ? 5 : 4,
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (BuildContext listContext, int index) {
-        dynamic _item = selectedNotificationIndex == 0
+        dynamic _item = selectedNotificationTypeIndex == 0
             ? {
                 "name": "Electricity Problem",
                 "property_name": "Property House of Huston",
