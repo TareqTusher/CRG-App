@@ -1,9 +1,5 @@
-import 'package:crg_flutter_app/common/controllers/global_controller.dart';
-import 'package:crg_flutter_app/common/widgets/app_bar/custom_appbar.dart';
-import 'package:crg_flutter_app/common/widgets/custom_drop_down.dart';
-import 'package:crg_flutter_app/common/widgets/rich_text/custom_required_text.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 import 'package:crg_flutter_app/rent/controller/rent_controller.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class EditRentDetails extends StatelessWidget {
   EditRentDetails({Key? key}) : super(key: key);
@@ -19,11 +15,13 @@ class EditRentDetails extends StatelessWidget {
         preferredSize: const Size.fromHeight(kAppBarHeight),
         child: CustomAppBar(
           title: ksEditDetails,
-          onBack: () => Get.back(),
+          onBack: () {
+            _rentController.setupEditRentDetails();
+            Get.back();
+          },
         ),
       ),
-      body: Container(
-        padding: const EdgeInsets.only(top: kHorizontalPadding),
+      body: SizedBox(
         height: height - kAppBarHeight,
         child: CustomScrollView(
           slivers: [

@@ -1,5 +1,4 @@
-import 'package:crg_flutter_app/common/controllers/binder_controller.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 
 // const AndroidNotificationChannel channel = AndroidNotificationChannel(
 //   'high_importance_channel',
@@ -39,8 +38,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // return GetBuilder<MoreController>(builder: (_) {
-    //   return GetBuilder<HomeController>(builder: (_) {
     return GestureDetector(
       onTap: () {
         FocusScopeNode currentFocus = FocusScope.of(context);
@@ -71,7 +68,5 @@ class MyApp extends StatelessWidget {
         defaultTransition: Transition.rightToLeft,
       ),
     );
-    //   });
-    // });9611
   }
 }

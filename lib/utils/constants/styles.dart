@@ -1,4 +1,4 @@
-import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 
 TextStyle h1TextStyle(Color color) {
   return TextStyle(fontFamily: ksPoppins, fontWeight: FontWeight.w600, fontSize: height > kSmallDeviceSizeLimit ? kFontSize24 : (kFontSize24 - 2), color: color);

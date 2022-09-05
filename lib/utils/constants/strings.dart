@@ -1,4 +1,4 @@
-import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 
 //* begin::  string
 
@@ -62,7 +62,7 @@ const String ksSave = 'Save';
 
 //* Application Manage strings
 const String ksApplicationManage = 'Application Manage';
-const String ksApplicationDetails = 'Application Details';
+const String ksApplicantInformation = "Applicant Information's";
 const String ksFirstName = 'First Name';
 const String ksLastName = 'Last Name';
 const String ksEmail = 'Email';
@@ -222,18 +222,13 @@ const String ksSubjectWarning = "Subject can't be empty";
 const String ksMessageWarning = "Message can't be empty";
 const String ksPhoneWarning = "Phone number can't be empty";
 const String ksShortPhoneWarning = "Invalid phone number";
-const String ksPostCodeWarning = "Postcode can't be empty";
 const String ksShortPostCodeWarning = "Invalid postcode";
 const String ksCityWarning = "City can't be empty";
 const String ksAddressWarning = "Address can't be empty";
 const String ksNoteWarning = "Note can't be empty";
-const String ksConfirmPassNotMatchedWarning = "Confirm password didn't matched";
 const String ksShortPasswordWarning = "Password can't be less then $kMinPasswordLength characters";
 const String ksShortNameWarning = "User name can't be less then $kMinNameLength characters";
 const String ksPasswordWarning = "Password can't be empty";
-const String ksCurrentPasswordWarning = "Current password can't be empty";
-const String ksNewPasswordWarning = "New password can't be empty";
-const String ksConfirmPasswordWarning = "Confirm password can't be empty";
 const String ksWarning = 'Warning';
 
 const String ksAnErrorOccurred = 'An error occurred, unable to complete request now';

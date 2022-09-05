@@ -1,4 +1,6 @@
-import 'package:crg_flutter_app/common/controllers/global_controller.dart';
+import 'package:crg_flutter_app/application_manage/controller/application_manage_controller.dart';
+import 'package:crg_flutter_app/application_manage/screens/application_manage.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 import 'package:crg_flutter_app/home/controller/home_controller.dart';
 import 'package:crg_flutter_app/home/screen/home_page.dart';
 import 'package:crg_flutter_app/notification/controller/notification_controller.dart';
@@ -6,7 +8,6 @@ import 'package:crg_flutter_app/notification/screens/notification_manage.dart';
 import 'package:crg_flutter_app/notification/test.dart';
 import 'package:crg_flutter_app/rent/controller/rent_controller.dart';
 import 'package:crg_flutter_app/rent/screen/rent_list.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class MainScreen extends StatelessWidget {
   MainScreen({Key? key}) : super(key: key);
