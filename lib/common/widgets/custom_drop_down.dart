@@ -1,4 +1,4 @@
-import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 
 class CustomDropdown extends StatelessWidget {
   const CustomDropdown({
@@ -16,7 +16,7 @@ class CustomDropdown extends StatelessWidget {
   Widget build(BuildContext context) {
     return Obx(
       () => Container(
-        height: kSmallListItemHeight,
+        height: kSmallListItemHeight - 5,
         width: width,
         decoration: BoxDecoration(
           color: cGrey3Color,

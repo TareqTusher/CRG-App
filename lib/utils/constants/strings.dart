@@ -1,4 +1,4 @@
-import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 
 //* begin::  string
 
@@ -63,7 +63,7 @@ const String ksSave = 'Save';
 
 //* Application Manage strings
 const String ksApplicationManage = 'Application Manage';
-const String ksApplicationDetails = 'Application Details';
+const String ksApplicantInformation = "Applicant Information's";
 const String ksFirstName = 'First Name';
 const String ksLastName = 'Last Name';
 const String ksEmail = 'Email';
@@ -123,12 +123,14 @@ const String ksCreatingDate = 'Creating Date';
 const String ksTitle = 'Title';
 const String ksDescription = 'Description';
 const String ksShareDetails = 'Share Details';
+const String ksShare = 'Share';
 const String ksWriteEmail = 'Write Email';
 const String ksCreateNewNotification = 'Create New Notification';
 const String ksLeasedUser = 'Leased User';
 const String ksSelectUser = 'Select User';
 const String ksWriteTitle = 'Write title';
 const String ksSubmit = 'Submit';
+const String ksWouldYouLikeToDeleteThisNotification = 'Would you like to delete this notification?';
 
 //* Lese Manage strings
 const String ksLeasedProperty = 'Leased Property';
@@ -221,18 +223,13 @@ const String ksSubjectWarning = "Subject can't be empty";
 const String ksMessageWarning = "Message can't be empty";
 const String ksPhoneWarning = "Phone number can't be empty";
 const String ksShortPhoneWarning = "Invalid phone number";
-const String ksPostCodeWarning = "Postcode can't be empty";
 const String ksShortPostCodeWarning = "Invalid postcode";
 const String ksCityWarning = "City can't be empty";
 const String ksAddressWarning = "Address can't be empty";
 const String ksNoteWarning = "Note can't be empty";
-const String ksConfirmPassNotMatchedWarning = "Confirm password didn't matched";
 const String ksShortPasswordWarning = "Password can't be less then $kMinPasswordLength characters";
 const String ksShortNameWarning = "User name can't be less then $kMinNameLength characters";
 const String ksPasswordWarning = "Password can't be empty";
-const String ksCurrentPasswordWarning = "Current password can't be empty";
-const String ksNewPasswordWarning = "New password can't be empty";
-const String ksConfirmPasswordWarning = "Confirm password can't be empty";
 const String ksWarning = 'Warning';
 
 const String ksAnErrorOccurred = 'An error occurred, unable to complete request now';

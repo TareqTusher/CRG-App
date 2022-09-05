@@ -1,16 +1,15 @@
-
-import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 
 class CustomDivider extends StatelessWidget {
   const CustomDivider({
     Key? key,
     this.height = 1,
     this.thickness = 1,
-    this.color = cGrey3Color,
+    this.color,
   }) : super(key: key);
 
   final double thickness, height;
-  final Color color;
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +18,7 @@ class CustomDivider extends StatelessWidget {
       thickness: thickness,
       indent: 0,
       endIndent: 0,
-      color: color,
+      color: color ?? cGrey1Color.withOpacity(.1),
     );
   }
 }

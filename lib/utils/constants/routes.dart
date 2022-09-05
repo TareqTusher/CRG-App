@@ -2,6 +2,10 @@ import 'package:crg_flutter_app/lease_manage/screens/add_leased_agreement.dart';
 import 'package:crg_flutter_app/lease_manage/screens/edit_service_details.dart';
 import 'package:crg_flutter_app/lease_manage/screens/leased_details.dart';
 import 'package:crg_flutter_app/lease_manage/screens/service_request_details.dart';
+import 'package:crg_flutter_app/notification/screens/create_notification.dart';
+import 'package:crg_flutter_app/application_manage/screens/applicant_details.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
+import 'package:crg_flutter_app/main_screen/main_screen.dart';
 import 'package:crg_flutter_app/rent/screen/add_rent.dart';
 import 'package:crg_flutter_app/rent/screen/edit_rent_details.dart';
 import 'package:crg_flutter_app/rent/screen/rent_details.dart';
@@ -9,7 +13,8 @@ import 'package:crg_flutter_app/lease_manage/screens/service_request_list.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 const String krMainScreen = '/main-screen';
-//* info:: rent routes
+
+//* rent pages routes
 const String krRentDetails = '/rent-details';
 const String krEditRentDetails = '/edit-rent-details';
 const String krAddRent = '/add-rent';
@@ -19,10 +24,16 @@ const String krLeasedAgreementDetails = '/leased-agreement-details';
 const String krServiceRequestList = '/service-request-list';
 const String krServiceRequestDetails = '/service-request-details';
 const String krEditServiceDetails = '/edit-service-details';
+const String krNotificationDetails = '/notification-details';
+const String krCreateNewNotification = '/create-new-notification';
+
+//* application manage pages routes
+const String krApplicationDetails = '/application-details';
 
 List<GetPage<dynamic>>? routes = [
   GetPage(name: krMainScreen, page: () => MainScreen(), transition: Transition.noTransition),
-//* info:: rent routes
+
+//* rent pages routes
   GetPage(name: krRentDetails, page: () => RentDetails(), transition: Transition.noTransition),
   GetPage(name: krEditRentDetails, page: () => EditRentDetails(), transition: Transition.noTransition),
   GetPage(name: krAddRent, page: () => AddRent(), transition: Transition.noTransition),
@@ -32,4 +43,9 @@ List<GetPage<dynamic>>? routes = [
   GetPage(name: krServiceRequestList, page: () => const ServiceRequestList(), transition: Transition.noTransition),
   GetPage(name: krServiceRequestDetails, page: () => ServiceRequestDetails(), transition: Transition.noTransition),
   GetPage(name: krEditServiceDetails, page: () => EditServiceDetails(), transition: Transition.noTransition),
+  GetPage(name: krNotificationDetails, page: () => NotificationDetails(), transition: Transition.noTransition),
+  GetPage(name: krCreateNewNotification, page: () => CreateNewNotification(), transition: Transition.noTransition),
+
+//* application manage pages routes
+  GetPage(name: krApplicationDetails, page: () => ApplicantDetails(), transition: Transition.noTransition),
 ];

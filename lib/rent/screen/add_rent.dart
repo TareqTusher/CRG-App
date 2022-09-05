@@ -1,8 +1,5 @@
-import 'package:crg_flutter_app/common/widgets/app_bar/custom_appbar.dart';
-import 'package:crg_flutter_app/common/widgets/custom_drop_down.dart';
-import 'package:crg_flutter_app/common/widgets/rich_text/custom_required_text.dart';
-import 'package:crg_flutter_app/rent/controller/rent_controller.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
+import 'package:crg_flutter_app/rent/rent_imports.dart';
 
 class AddRent extends StatelessWidget {
   AddRent({Key? key}) : super(key: key);
@@ -16,11 +13,13 @@ class AddRent extends StatelessWidget {
         preferredSize: const Size.fromHeight(kAppBarHeight),
         child: CustomAppBar(
           title: ksAddNewPayment,
-          onBack: () => Get.back(),
+          onBack: () {
+            Get.back();
+            _rentController.setupAddRentDetails();
+          },
         ),
       ),
-      body: Container(
-        padding: const EdgeInsets.only(top: kHorizontalPadding),
+      body: SizedBox(
         height: height - kAppBarHeight,
         child: CustomScrollView(
           slivers: [
