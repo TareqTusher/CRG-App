@@ -71,9 +71,15 @@ class LeaseManageController extends GetxController {
 
   /*
   |--------------------------------------------------------------------------
-  | //! info:: edit service request details
+  | //! info:: service request
   |--------------------------------------------------------------------------
   */
+  final RxBool isServiceHistory = RxBool(false);
+
+  void setupServiceRequest() => isServiceHistory.value = false;
+  void setupServiceHistory() => isServiceHistory.value = true;
+
+  //* edit service request details
   final RxString serviceRequestSelectedStatus = RxString('');
   final TextEditingController serviceNoteTextEditingController = TextEditingController();
 

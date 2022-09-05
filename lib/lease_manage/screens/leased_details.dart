@@ -1,6 +1,8 @@
 import 'package:crg_flutter_app/common/controllers/global_controller.dart';
 import 'package:crg_flutter_app/common/widgets/app_bar/custom_appbar.dart';
 import 'package:crg_flutter_app/lease_manage/controller/leased_agreement_controller.dart';
+import 'package:crg_flutter_app/rent/screen/rent_details.dart';
+import 'package:crg_flutter_app/rent/screen/rent_list.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class LeasedAgreementDetails extends StatelessWidget {
@@ -60,13 +62,15 @@ class LeasedAgreementDetails extends StatelessWidget {
                 ],
                 onSelected: (item) {
                   if (item == 0) {
-                    _globalController.selectedBottomIndex.value = 1;
-                    Get.toNamed(krMainScreen);
+                    Get.to(() => RentList(isHistory: true));
+                    // _globalController.selectedBottomIndex.value = 1;
+                    // Get.toNamed(krMainScreen);
                   } else if (item == 1) {
+                    // _leaseManageController.setupServiceHistory();
                     Get.toNamed(krServiceRequestList);
-                  } else {
-                    _globalController.selectedBottomIndex.value = 3;
-                    Get.toNamed(krMainScreen);
+                  } else if (item == 2) {
+                    // _globalController.selectedBottomIndex.value = 3;
+                    // Get.toNamed(krMainScreen);
                   }
                 },
               ),

@@ -14,17 +14,17 @@ class RentDetails extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kAppBarHeight),
         child: CustomAppBar(
-          title: ksRentDetails,
+          title: ksRentDetails.tr,
           onBack: () => Get.back(),
           action: [
-            CustomButton(
-              label: CRGIcons.edit,
-              onPressed: () {
-                _rentController.setupEditRentDetails();
-                Get.toNamed(krEditRentDetails);
-              },
-            )
-          ],
+                  CustomButton(
+                    label: CRGIcons.edit,
+                    onPressed: () {
+                      _rentController.setupEditRentDetails();
+                      Get.toNamed(krEditRentDetails);
+                    },
+                  )
+                ],
         ),
       ),
       body: Container(

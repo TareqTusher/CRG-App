@@ -3,8 +3,9 @@ import 'package:crg_flutter_app/rent/controller/rent_controller.dart';
 import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class RentList extends StatelessWidget {
-  RentList({Key? key}) : super(key: key);
+  RentList({Key? key, this.isHistory = false}) : super(key: key);
 
+  final bool isHistory;
   final RentController _rentController = Get.find<RentController>();
 
   @override
@@ -14,7 +15,9 @@ class RentList extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kAppBarHeight),
         child: CustomAppBar(
-          title: ksRentList,
+          onBack: isHistory ? () => Get.back() : null,
+          // title: isHistory ? ksRentPaymentHistory.tr : ksRentList.tr,
+          title: ksRentList.tr,
           action: [
             CustomButton(
               label: CRGIcons.plus,
@@ -35,7 +38,10 @@ class RentList extends StatelessWidget {
             return Padding(
               padding: EdgeInsets.only(bottom: (index == 14) ? kSmallPaddingUnit * 5 : k8Padding),
               child: CustomListTile(
-                onPressed: () => Get.toNamed(krRentDetails),
+                onPressed: () {
+                  // _rentController.isPaymentHistoryDetails.value = isHistory;
+                  Get.toNamed(krRentDetails);
+                },
                 leading: const CircularLeading(icon: CRGIcons.property),
                 title: "Heaven Villa Houston",
                 subtitle: "21/07/2022",

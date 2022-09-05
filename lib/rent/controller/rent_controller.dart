@@ -8,6 +8,7 @@ class RentController extends GetxController {
   | //! info:: edit rent details
   |--------------------------------------------------------------------------
   */
+  // final RxBool isPaymentHistoryDetails = RxBool(false);
   final TextEditingController editUserTextEditingController = TextEditingController();
   final RxString editSelectedPayment = RxString('');
   final TextEditingController editPaidAmountTextEditingController = TextEditingController();

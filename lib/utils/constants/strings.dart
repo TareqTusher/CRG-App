@@ -31,6 +31,7 @@ const String ksBeds = 'Beds';
 const String ksRentList = 'Rent List';
 const String ksDue = 'Due';
 const String ksRentDetails = 'Rent Details';
+const String ksPaymentHistoryDetails = 'Payment History Details';
 const String ksUserName = 'User Name';
 const String ksLeasedID = 'Leased ID';
 const String ksTotalAmount = 'Total Amount';
