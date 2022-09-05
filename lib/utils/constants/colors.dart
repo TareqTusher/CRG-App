@@ -1,6 +1,4 @@
-
-//* In App colors
-import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:flutter/material.dart';
 
 const Color cPrimaryColor = Color(0xFF0E9EAC);
 const Color cPrimaryColorShade = Color(0xFFEBF7F9);

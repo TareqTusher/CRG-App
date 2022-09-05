@@ -1,6 +1,7 @@
-import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 
 //* device height and width
+
 double height = 0.0;
 double width = 0.0;
 double keyboardValue = 0.0;
@@ -82,8 +83,11 @@ const kW8sizedBox = SizedBox(width: k8Padding);
 const kW12sizedBox = SizedBox(width: kSmallPaddingUnit * 3);
 const kW16sizedBox = SizedBox(width: kSmallPaddingUnit * 4);
 const kW20sizedBox = SizedBox(width: kSmallPaddingUnit * 5);
+const kW40sizedBox = SizedBox(width: kSmallPaddingUnit * 10);
+const kW60sizedBox = SizedBox(width: kSmallPaddingUnit * 15);
 
 //* empty sized box with only height
+const kH4sizedBox = SizedBox(height: kSmallPaddingUnit);
 const kH8sizedBox = SizedBox(height: kSmallPaddingUnit * 2);
 const kH12sizedBox = SizedBox(height: kSmallPaddingUnit * 3);
 const kH16sizedBox = SizedBox(height: kSmallPaddingUnit * 4);
@@ -93,8 +97,7 @@ const kH28sizedBox = SizedBox(height: kSmallPaddingUnit * 7);
 const kH40sizedBox = SizedBox(height: kSmallPaddingUnit * 10);
 
 const int k1LineInputLength = 160;
-const int kPhoneInputLength = 13;
-const int kNumberInputLength = 20;
+const int kNumberInputLength = 13;
 const int k5LinesInputLength = 250;
 
 const double kDialogTitleContainerHeight = 35;

@@ -1,18 +1,16 @@
-import 'package:crg_flutter_app/utils/constants/imports.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 
 class CustomAppBar extends StatelessWidget {
   const CustomAppBar({
     Key? key,
     this.title,
     this.action,
-    this.hasBackButton = true,
     this.onBack,
   }) : super(key: key);
 
   final dynamic title;
   final List<Widget>? action;
   final Function()? onBack;
-  final bool hasBackButton;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +24,7 @@ class CustomAppBar extends StatelessWidget {
       backgroundColor: cTransparentColor,
       leadingWidth: kCommonBackSpace,
       // centerTitle: true,
-      titleSpacing: hasBackButton ? 0 : (kSmallPaddingUnit * 5),
+      titleSpacing: onBack != null ? 0 : (kSmallPaddingUnit * 5),
       title: title == null
           ? null
           : (title is String)
@@ -35,7 +33,7 @@ class CustomAppBar extends StatelessWidget {
                   style: titleTextStyle(cMainBlackColor),
                 )
               : title,
-      leading: hasBackButton ? CustomButton(onPressed: onBack, label: CRGIcons.leftArrow) : null,
+      leading: onBack!=null ? CustomButton(onPressed: onBack, label: CRGIcons.leftArrow) : null,
       actions: action != null ? [for (var v in action!) v, kW8sizedBox] : null,
     );
   }
