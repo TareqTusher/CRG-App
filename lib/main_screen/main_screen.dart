@@ -3,6 +3,9 @@ import 'package:crg_flutter_app/application_manage/screens/application_manage.da
 import 'package:crg_flutter_app/common/common_imports.dart';
 import 'package:crg_flutter_app/home/controller/home_controller.dart';
 import 'package:crg_flutter_app/home/screen/home_page.dart';
+import 'package:crg_flutter_app/notification/controller/notification_controller.dart';
+import 'package:crg_flutter_app/notification/screens/notification_manage.dart';
+import 'package:crg_flutter_app/notification/test.dart';
 import 'package:crg_flutter_app/rent/controller/rent_controller.dart';
 import 'package:crg_flutter_app/rent/screen/rent_list.dart';
 
@@ -10,7 +13,7 @@ class MainScreen extends StatelessWidget {
   MainScreen({Key? key}) : super(key: key);
 
   final GlobalController _globalController = Get.find<GlobalController>();
-  final List _bodyList = [HomeWidget(), RentList(), ApplicationManage(), RentList(), RentList()];
+  final List _bodyList = [HomeWidget(), SampleAnimation(), RentList(), NotificationManage(), RentList()];
 
   @override
   Widget build(BuildContext context) {
@@ -42,8 +45,8 @@ class MainScreen extends StatelessWidget {
               Get.delete<HomeController>();
             } else if (_globalController.selectedBottomIndex.value == 1) {
               Get.delete<RentController>();
-            } else if (_globalController.selectedBottomIndex.value == 2) {
-              Get.delete<ApplicationManageController>();
+            } else if (_globalController.selectedBottomIndex.value == 3) {
+              Get.delete<NotificationController>();
             }
             _globalController.selectedBottomIndex.value = i;
 
@@ -51,8 +54,8 @@ class MainScreen extends StatelessWidget {
               Get.find<HomeController>();
             } else if (_globalController.selectedBottomIndex.value == 1) {
               Get.find<RentController>();
-            } else if (_globalController.selectedBottomIndex.value == 2) {
-              Get.find<ApplicationManageController>();
+            } else if (_globalController.selectedBottomIndex.value == 3) {
+              Get.find<NotificationController>();
             }
           },
           fixedColor: cPrimaryColor,
