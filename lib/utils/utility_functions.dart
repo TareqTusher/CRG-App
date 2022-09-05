@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 void heightWidthKeyboardValue(context) {
   height = MediaQuery.of(context).size.height;
   width = MediaQuery.of(context).size.width;
+  statusBarHeight = MediaQuery.of(context).viewPadding.top;
   keyboardValue = MediaQuery.of(context).viewInsets.bottom;
 }
 
@@ -31,13 +32,13 @@ Future<dynamic> showAlertDialog({context, child}) {
   );
 }
 
-  //* info:: date formate
-  dateFormat(date) {
-    if ((date.toString().contains(RegExp(r'[a-z]')))) return date;
-    var data = (date is DateTime) ? date : DateTime.parse(date);
-    final DateFormat appFormatter = DateFormat("d MMM, yyyy" /*, appLang['langCode']*/);
-    return appFormatter.format(data);
-  }
+//* info:: date formate
+dateFormat(date) {
+  if ((date.toString().contains(RegExp(r'[a-z]')))) return date;
+  var data = (date is DateTime) ? date : DateTime.parse(date);
+  final DateFormat appFormatter = DateFormat("d MMM, yyyy" /*, appLang['langCode']*/);
+  return appFormatter.format(data);
+}
 
 //* info:: calendar theme
 Widget calendarTheme(BuildContext context, Widget? child) {
@@ -51,4 +52,3 @@ Widget calendarTheme(BuildContext context, Widget? child) {
     child: child ?? const Text(""),
   );
 }
-

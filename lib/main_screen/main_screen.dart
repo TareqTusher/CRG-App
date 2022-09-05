@@ -5,7 +5,6 @@ import 'package:crg_flutter_app/home/controller/home_controller.dart';
 import 'package:crg_flutter_app/home/screen/home_page.dart';
 import 'package:crg_flutter_app/notification/controller/notification_controller.dart';
 import 'package:crg_flutter_app/notification/screens/notification_manage.dart';
-import 'package:crg_flutter_app/notification/test.dart';
 import 'package:crg_flutter_app/lease_manage/screens/leased_property.dart';
 import 'package:crg_flutter_app/rent/controller/rent_controller.dart';
 import 'package:crg_flutter_app/rent/screen/rent_list.dart';
@@ -14,7 +13,7 @@ class MainScreen extends StatelessWidget {
   MainScreen({Key? key}) : super(key: key);
 
   final GlobalController _globalController = Get.find<GlobalController>();
-  final List _bodyList = [HomeWidget(), SampleAnimation(), RentList(), NotificationManage(), LeasedProperty()];
+  final List _bodyList = [HomeWidget(), RentList(), const ApplicationManage(), NotificationManage(), LeasedProperty()];
   //todo:: need to add more page after implementation
 
   @override
