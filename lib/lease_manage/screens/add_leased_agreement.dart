@@ -1,9 +1,6 @@
 import 'package:crg_flutter_app/common/controllers/global_controller.dart';
-import 'package:crg_flutter_app/common/widgets/app_bar/custom_appbar.dart';
-import 'package:crg_flutter_app/common/widgets/custom_drop_down.dart';
-import 'package:crg_flutter_app/common/widgets/rich_text/custom_required_text.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 import 'package:crg_flutter_app/lease_manage/controller/leased_agreement_controller.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class AddLeasedAgreement extends StatelessWidget {
   AddLeasedAgreement({Key? key}) : super(key: key);

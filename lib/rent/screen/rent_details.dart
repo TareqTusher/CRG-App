@@ -1,6 +1,5 @@
-import 'package:crg_flutter_app/common/widgets/app_bar/custom_appbar.dart';
+import 'package:crg_flutter_app/common/common_imports.dart';
 import 'package:crg_flutter_app/rent/controller/rent_controller.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class RentDetails extends StatelessWidget {
   RentDetails({Key? key}) : super(key: key);
@@ -27,8 +26,7 @@ class RentDetails extends StatelessWidget {
                 ],
         ),
       ),
-      body: Container(
-        padding: const EdgeInsets.only(top: kHorizontalPadding),
+      body: SizedBox(
         height: height - kAppBarHeight,
         child: SingleChildScrollView(
           physics: const AlwaysScrollableScrollPhysics(),
