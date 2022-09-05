@@ -1,8 +1,7 @@
 import 'package:crg_flutter_app/common/common_imports.dart';
 import 'package:crg_flutter_app/lease_manage/controller/leased_agreement_controller.dart';
-import 'package:crg_flutter_app/rent/screen/rent_details.dart';
+import 'package:crg_flutter_app/notification/screens/notification_manage.dart';
 import 'package:crg_flutter_app/rent/screen/rent_list.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 class LeasedAgreementDetails extends StatelessWidget {
   LeasedAgreementDetails({Key? key}) : super(key: key);
@@ -68,6 +67,7 @@ class LeasedAgreementDetails extends StatelessWidget {
                     // _leaseManageController.setupServiceHistory();
                     Get.toNamed(krServiceRequestList);
                   } else if (item == 2) {
+                    Get.to(() => NotificationManage(isHistory: true));
                     // _globalController.selectedBottomIndex.value = 3;
                     // Get.toNamed(krMainScreen);
                   }
