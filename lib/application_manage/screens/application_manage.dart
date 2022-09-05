@@ -2,9 +2,9 @@ import 'package:crg_flutter_app/application_manage/application_manage_imports.da
 import 'package:crg_flutter_app/common/common_imports.dart';
 
 class ApplicationManage extends StatelessWidget {
-  ApplicationManage({Key? key}) : super(key: key);
+  const ApplicationManage({Key? key}) : super(key: key);
 
-  final ApplicationManageController _applicationManageController = Get.find<ApplicationManageController>();
+  // final ApplicationManageController _applicationManageController = Get.find<ApplicationManageController>();
 
   @override
   Widget build(BuildContext context) {
@@ -12,7 +12,7 @@ class ApplicationManage extends StatelessWidget {
       backgroundColor: cGrey2Color,
       appBar: const PreferredSize(
         preferredSize: Size.fromHeight(kAppBarHeight),
-        child: CustomAppBar(hasBackButton: false, title: ksApplicationManage),
+        child: CustomAppBar(title: ksApplicationManage),
       ),
       body: ListView.builder(
         padding: const EdgeInsets.symmetric(horizontal: kHorizontalPadding),

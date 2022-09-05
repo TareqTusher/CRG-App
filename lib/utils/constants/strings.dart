@@ -180,6 +180,7 @@ const String ksPropertyDescription = 'Property Description';
 const String ksRentPaymentHistory = 'Rent Payment History';
 const String ksLeaseHistory = 'Lease History';
 const String ksApplicationHistory = 'Application History';
+const String ksApplicationDetails = 'Application Details';
 const String ksUploadImage = 'Upload Image';
 const String ksRental = 'Rental';
 const String ksPropertyAddress = 'Property Address';

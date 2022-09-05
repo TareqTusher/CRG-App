@@ -6,11 +6,11 @@ import 'package:crg_flutter_app/notification/screens/create_notification.dart';
 import 'package:crg_flutter_app/application_manage/screens/applicant_details.dart';
 import 'package:crg_flutter_app/common/common_imports.dart';
 import 'package:crg_flutter_app/main_screen/main_screen.dart';
+import 'package:crg_flutter_app/notification/screens/notification_details.dart';
 import 'package:crg_flutter_app/rent/screen/add_rent.dart';
 import 'package:crg_flutter_app/rent/screen/edit_rent_details.dart';
 import 'package:crg_flutter_app/rent/screen/rent_details.dart';
 import 'package:crg_flutter_app/lease_manage/screens/service_request_list.dart';
-import 'package:crg_flutter_app/utils/constants/imports.dart';
 
 const String krMainScreen = '/main-screen';
 
