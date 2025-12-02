@@ -10,7 +10,8 @@ class CustomElevatedButton extends StatelessWidget {
     required this.onPressed,
     this.buttonColor = AppColors.primaryColor,
     this.buttonText,
-    this.radius=10,
+    this.radius = 10,
+    this.fontSize
   });
 
   final double? buttonHeight, buttonWidth;
@@ -18,23 +19,22 @@ class CustomElevatedButton extends StatelessWidget {
   final Color? buttonColor;
   final dynamic buttonText;
   final double? radius;
+  final double? fontSize;
 
   @override
   Widget build(BuildContext context) {
     return Material(
-      borderRadius: const BorderRadius.all(Radius.circular(8)),
+      borderRadius: BorderRadius.all(Radius.circular(radius!)),
       color: buttonColor,
       child: Container(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(radius!),
-        ),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(radius!)),
         child: InkWell(
           onTap: onPressed,
-          borderRadius: const BorderRadius.all(Radius.circular(8)),
+          borderRadius: BorderRadius.all(Radius.circular(radius!)),
           child: SizedBox(
             height: buttonHeight,
             width: buttonWidth,
-            child: Center(child: Text(buttonText ?? "Button", style: Styles().largeBodyTextMedium(AppColors.whiteColor))),
+            child: Center(child: Text(buttonText ?? "Button", style: Styles().largeBodyTextMedium(AppColors.whiteColor).copyWith(fontSize: fontSize,fontWeight: FontWeight.w600))),
           ),
         ),
       ),

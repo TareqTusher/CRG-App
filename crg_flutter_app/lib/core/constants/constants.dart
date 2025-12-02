@@ -1,0 +1,106 @@
+import 'package:flutter/material.dart';
+
+class Constants {
+
+
+  // Sizes
+  static const double h2 = 2.0;
+  static const double h4 = 4.0;
+  static const double h6 = 6.0;
+  static const double h5 = 5.0;
+  static const double h8 = 8.0;
+  static const double h10 = 10.0;
+  static const double h12 = 12.0;
+  static const double h14 = 14.0;
+  static const double h16 = 16.0;
+  static const double h18 = 18.0;
+  static const double h20 = 20.0;
+  static const double h22 = 22.0;
+  static const double h24 = 24.0;
+  static const double h26 = 26.0;
+  static const double h28 = 28.0;
+  static const double h30 = 30.0;
+  static const double h32 = 32.0;
+  static const double h35 = 35.0;
+  static const double h36 = 36.0;
+  static const double h38 = 38.0;
+  static const double h40 = 40.0;
+  static const double h44 = 44.0;
+  static const double h46 = 46.0;
+  static const double h48 = 48.0;
+  static const double h50 = 50.0;
+  static const double h52 = 52.0;
+  static const double h56 = 56.0;
+  static const double h60 = 60.0;
+  static const double h62 = 62.0;
+  static const double h64 = 64.0;
+  static const double h68 = 68.0;
+  static const double h70 = 70.0;
+  static const double h72 = 72.0;
+  static const double h76 = 76.0;
+  static const double h78 = 78.0;
+  static const double h80 = 80.0;
+  static const double h82 = 82.0;
+  static const double h85 = 85.0;
+  static const double h88 = 88.0;
+  static const double h95 = 95.0;
+  static const double h100 = 100.0;
+  static const double h105 = 105.0;
+  static const double h108 = 108.0;
+  static const double h110 = 110.0;
+  static const double h120 = 120.0;
+  static const double h138 = 138.0;
+  static const double h140 = 140.0;
+  static const double h144 = 144.0;
+  static const double h155 = 155.0;
+  static const double h196 = 196.0;
+  static const double h214 = 214.0;
+  static const double h204 = 204.0;
+  static const double h240 = 240.0;
+  static const double h270 = 270.0;
+  static const double h300 = 300.0;
+
+  // Sized box
+  static const h4sizedBox = SizedBox(height: h4);
+  static const h8sizedBox = SizedBox(height: h8);
+  static const h12sizedBox = SizedBox(height: h12);
+  static const h14sizedBox = SizedBox(height: h14);
+  static const h16sizedBox = SizedBox(height: h16);
+  static const h20sizedBox = SizedBox(height: h20);
+  static const h24sizedBox = SizedBox(height: h24);
+  static const h28sizedBox = SizedBox(height: h28);
+  static const h10sizedBox = SizedBox(height: h10);
+  static const h18sizedBox = SizedBox(height: h18);
+  static const h26sizedBox = SizedBox(height: h26);
+  static const h30sizedBox = SizedBox(height: h30);
+  static const h32sizedBox = SizedBox(height: h30);
+  static const h35sizedBox = SizedBox(height: h35);
+  static const h36sizedBox = SizedBox(height: h36);
+  static const h40sizedBox = SizedBox(height: h40);
+  static const h46sizedBox = SizedBox(height: h46);
+  static const h48sizedBox = SizedBox(height: h48);
+  static const h50sizedBox = SizedBox(height: h50);
+  static const h60sizedBox = SizedBox(height: h60);
+  static const h68sizedBox = SizedBox(height: h68);
+  static const h62sizedBox = SizedBox(height: h62);
+  static const h78sizedBox = SizedBox(height: h78);
+  static const h80sizedBox = SizedBox(height: h80);
+  static const h82sizedBox = SizedBox(height: h82);
+  static const h100sizedBox = SizedBox(height: h100);
+  static const h155sizedBox = SizedBox(height: h155);
+  static const h200sizedBox = SizedBox(height: 200);
+  static const h204sizedBox = SizedBox(height: h204);
+  static const h270sizedBox = SizedBox(height: 270);
+  static const bottomSizedBox = SizedBox(height: h38);
+
+  static const w4sizedBox = SizedBox(width: h4);
+  static const w8sizedBox = SizedBox(width: h8);
+  static const w10sizedBox = SizedBox(width: h10);
+  static const w12sizedBox = SizedBox(width: h12);
+  static const w16sizedBox = SizedBox(width: h16);
+  static const w20sizedBox = SizedBox(width: h20);
+  static const w40sizedBox = SizedBox(width: h40);
+  static const w46sizedBox = SizedBox(width: h46);
+  static const w80sizedBox = SizedBox(width: h80);
+  static const w108sizedBox = SizedBox(width: h108);
+}

@@ -26,7 +26,6 @@ class CustomBottomNavBar extends StatelessWidget {
         children: List.generate(items.length, (index) {
           final item = items[index];
           return Expanded(
-            // Use Expanded to divide width equally
             child: Container(
               height: 66,
               decoration: BoxDecoration(
