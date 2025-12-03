@@ -12,4 +12,6 @@ class Strings {
   static const application = "Application";
   static const notification = "Notification";
   static const more = "More";
+  static const searchType = "Search Type";
+  static const property = "Property";
 }
