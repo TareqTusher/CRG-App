@@ -1,8 +1,9 @@
 import 'package:crg_flutter_app/config/theme/colors.dart';
 import 'package:crg_flutter_app/core/constants/strings.dart';
-import 'package:crg_flutter_app/features/auth/screens/home_page.dart';
-import 'package:crg_flutter_app/features/rent/screen/rent_screen.dart';
+import 'package:crg_flutter_app/core/constants/urls.dart';
+import 'package:crg_flutter_app/features/home/screens/home_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
   const CustomBottomNavBar({super.key, this.selectedIndex = 0});
@@ -12,11 +13,11 @@ class CustomBottomNavBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final items = [
-      BottomNavItemData(title: Strings.home, icon: Icons.home),
-      BottomNavItemData(title: Strings.rent, icon: Icons.recent_actors),
-      BottomNavItemData(title: Strings.application, icon: Icons.settings_applications),
-      BottomNavItemData(title: Strings.notification, icon: Icons.notification_add),
-      BottomNavItemData(title: Strings.more, icon: Icons.more),
+      BottomNavItemData(title: Strings.home, icon: SvgUrls.home_filled),
+      BottomNavItemData(title: Strings.rent, icon: SvgUrls.rent),
+      BottomNavItemData(title: Strings.application, icon: SvgUrls.application),
+      BottomNavItemData(title: Strings.notification, icon: SvgUrls.notifications),
+      BottomNavItemData(title: Strings.more, icon: 'assets/svg/more.svg'),
     ];
 
     return Container(
@@ -35,12 +36,12 @@ class CustomBottomNavBar extends StatelessWidget {
                 itemCount: items.length,
                 isClicked: selectedIndex == index,
                 title: item.title,
-                icon: item.icon,
+                img: item.icon,
                 onPressed: () async {
                   if (index == 0) {
                     Navigator.push(context, MaterialPageRoute(builder: (context) => HomePage()));
                   } else if (index == 1) {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => RentScreen()));
+                    Navigator.push(context, MaterialPageRoute(builder: (context) => HomePage()));
                   } else if (index == 2) {
                     Navigator.push(context, MaterialPageRoute(builder: (context) => HomePage()));
                   } else if (index == 3) {
@@ -60,19 +61,20 @@ class CustomBottomNavBar extends StatelessWidget {
 
 class BottomNavItemData {
   final String title;
-  final IconData icon;
+  final String icon;
 
   BottomNavItemData({required this.title, required this.icon});
 }
 
 class BottomNavbarItem extends StatelessWidget {
-  const BottomNavbarItem({super.key, required this.isClicked, required this.title, required this.icon, required this.onPressed, required this.itemCount});
+  const BottomNavbarItem({super.key, required this.isClicked, required this.title, required this.onPressed, required this.itemCount, required this.img});
 
   final bool isClicked;
   final String title;
-  final IconData icon;
+
   final VoidCallback? onPressed;
   final int itemCount;
+  final String img;
 
   @override
   Widget build(BuildContext context) {
@@ -82,7 +84,13 @@ class BottomNavbarItem extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, color: isClicked ? AppColors.primaryColor : AppColors.grey1Color, size: 24),
+          SvgPicture.asset(
+            img,
+            height: 24,
+            width: 24,
+            colorFilter: isClicked ? ColorFilter.mode(AppColors.primaryColor, BlendMode.srcIn) : ColorFilter.mode(AppColors.grey1Color, BlendMode.srcIn),
+            fit: BoxFit.cover,
+          ),
           const SizedBox(height: 4),
           Text(
             title,
