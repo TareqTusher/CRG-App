@@ -9,22 +9,23 @@ class ApplicationRequestSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-        String formattedDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
+    String formattedDate = DateFormat('dd/MM/yyyy').format(DateTime.now());
 
     return Column(
       children: [
-         CommonTitleSection(title: "Application Request", iconText: "See all", onTap: () {}),
-                Constants.h16sizedBox,
-                ListView.separated(
-                  shrinkWrap: true,
-                  itemCount: 5,
-                  itemBuilder: (BuildContext context, index) {
-                    return CustomContainer(title: 'Light Repairing', dateTime: formattedDate);
-                  },
-                  separatorBuilder: (BuildContext context, int index) {
-                    return SizedBox(height: 12);
-                  },
-                ),
+        CommonTitleSection(title: "Application Request", iconText: "See all", onTap: () {}),
+        Constants.h16sizedBox,
+        ListView.separated(
+          shrinkWrap: true,
+          physics: NeverScrollableScrollPhysics(),
+          itemCount: 5,
+          itemBuilder: (BuildContext context, index) {
+            return CustomContainer(title: 'Light Repairing', dateTime: formattedDate);
+          },
+          separatorBuilder: (BuildContext context, int index) {
+            return SizedBox(height: 12);
+          },
+        ),
       ],
     );
   }
