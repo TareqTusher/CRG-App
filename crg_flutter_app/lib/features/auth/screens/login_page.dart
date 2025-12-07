@@ -1,5 +1,6 @@
 import 'package:crg_flutter_app/config/theme/colors.dart';
 import 'package:crg_flutter_app/core/constants/constants.dart';
+import 'package:crg_flutter_app/core/constants/router.dart';
 import 'package:crg_flutter_app/core/constants/strings.dart';
 import 'package:crg_flutter_app/config/theme/styles.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_elevated_button.dart';
@@ -47,7 +48,7 @@ class LoginPage extends StatelessWidget {
                 buttonHeight: 48,
                 buttonWidth: double.infinity,
                 onPressed: () {
-                  Navigator.push(context, MaterialPageRoute(builder: (context) => HomePage()));
+                  router.push("/homePage");
                 },
                 buttonText: Strings.logIn,
               ),
