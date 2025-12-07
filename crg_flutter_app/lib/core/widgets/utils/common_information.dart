@@ -137,7 +137,35 @@ class _CommonInformationState extends State<CommonInformation> {
                     padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 4),
                     child: Column(
                       children: [
-                        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [Text(widget.qMoveData ?? ""), Text(widget.aMoveData ?? "")]),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          
+                           children: [
+                          
+                          Text(widget.qMoveData ?? ""), Text(widget.aMoveData ?? ""),
+                          
+                          
+                          ]),
+
+                           Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          
+                           children: [
+                          
+                          Text(widget.qMoveData ?? ""), Text(widget.aMoveData ?? ""),
+                          
+                          
+                          ]),
+                           Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          
+                           children: [
+                          
+                          Text(widget.qMoveData ?? ""), Text(widget.aMoveData ?? ""),
+                          
+                          
+                          ]),
+                          
                       ],
                     ),
                   ),
