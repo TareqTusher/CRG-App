@@ -5,6 +5,7 @@ class Strings {
   static const email = "Email";
   static const typePass = "Type Password";
   static const pass = "Password";
+  static const details = "Details";
 
   static const welcome = "Welcome,";
   static const home = "Home";
@@ -14,4 +15,6 @@ class Strings {
   static const more = "More";
   static const searchType = "Search Type";
   static const property = "Property";
+  static const propertyManage = "Property Manage";
+  static const propertyDesc = "Property Description";
 }

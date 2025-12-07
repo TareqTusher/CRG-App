@@ -8,5 +8,6 @@ class SvgUrls{
   static const String notifications = 'assets/svg/notifications.svg';
   static const String rent = 'assets/svg/rent.svg';
   static const String application = 'assets/svg/application.svg';
+  static const String add = 'assets/svg/add.svg';
 
 }

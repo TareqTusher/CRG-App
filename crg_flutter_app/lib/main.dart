@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/core/constants/router.dart';
 import 'package:crg_flutter_app/features/auth/screens/login_page.dart';
 import 'package:flutter/material.dart';
 
@@ -10,6 +11,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(debugShowCheckedModeBanner: false, home: LoginPage());
+    return MaterialApp.router(debugShowCheckedModeBanner: false, routerConfig: router);
   }
 }
