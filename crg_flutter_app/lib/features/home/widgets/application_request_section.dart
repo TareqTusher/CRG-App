@@ -20,7 +20,7 @@ class ApplicationRequestSection extends StatelessWidget {
           physics: NeverScrollableScrollPhysics(),
           itemCount: 5,
           itemBuilder: (BuildContext context, index) {
-            return CustomContainer(title: 'Light Repairing', dateTime: formattedDate);
+            return CustomContainer(title: 'Light Repairing', subTitle: formattedDate, images: 'assets/images/house2.jpg', onTap: () {  },);
           },
           separatorBuilder: (BuildContext context, int index) {
             return SizedBox(height: 12);

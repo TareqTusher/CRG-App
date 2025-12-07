@@ -8,7 +8,6 @@ import 'package:crg_flutter_app/core/widgets/utils/custom_container.dart';
 import 'package:crg_flutter_app/features/property_manage/mock_data/property_manage_mock_data.dart';
 import 'package:crg_flutter_app/model/property_manage_model.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 
 class PropertyManagePage extends StatefulWidget {
   const PropertyManagePage({super.key});
@@ -46,7 +45,10 @@ class _PropertyManagePageState extends State<PropertyManagePage> {
               isCenterTitle: true,
               title: Strings.propertyManage,
               action: [Icon(CRGIcon1.add, size: 20, color: AppColors.grey1Color)],
-              onBack: () {},
+              onBack: () {
+
+                //router.push("location")
+              },
             ),
           ),
         ),
