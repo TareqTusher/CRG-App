@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 class Constants {
-
-
+  static const double appBarSize = 72.0;
   // Sizes
   static const double h2 = 2.0;
   static const double h4 = 4.0;
