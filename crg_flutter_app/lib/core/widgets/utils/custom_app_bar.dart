@@ -29,7 +29,7 @@ class CustomAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: 8.0),
+      padding: const EdgeInsets.only(top: 8.0, right: 20, left: 20),
       child: AppBar(
         centerTitle: isCenterTitle ?? true,
         automaticallyImplyLeading: true,

@@ -3,15 +3,17 @@ import 'package:crg_flutter_app/core/theme/styles.dart';
 import 'package:flutter/material.dart';
 
 class CustomTextField extends StatelessWidget {
-  const CustomTextField({super.key, required this.hintText, this.colors = AppColors.grey1Color, this.icons, this.length});
+  const CustomTextField({super.key, required this.hintText, this.colors = AppColors.grey1Color, this.icons, this.length, this.lines});
   final String hintText;
   final Color colors;
   final IconData? icons;
   final int? length;
+  final int?lines;
 
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      maxLines: lines,
       maxLength: length,
       decoration: InputDecoration(
         hintText: hintText,

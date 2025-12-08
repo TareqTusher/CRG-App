@@ -1,3 +1,4 @@
+
 class Strings {
   static const appName = "CRG";
   static const logIn = "Login";
@@ -6,7 +7,6 @@ class Strings {
   static const typePass = "Type Password";
   static const pass = "Password";
   static const details = "Details";
-
   static const welcome = "Welcome,";
   static const home = "Home";
   static const rent = "Rent";
@@ -17,4 +17,27 @@ class Strings {
   static const property = "Property";
   static const propertyManage = "Property Manage";
   static const propertyDesc = "Property Description";
+  static const editDetails = "Edit Details";
+  static const propertyName = "Property Name";
+  static const propertyAddress = "Property Address";
+  static const propertyType = "Property Type";
+  static const propertyStyle = "Property Style";
+  static const yourBuild = "Your Build";
+  static const size = "Size";
+  static const next = "Next";
+  static const rentalRent = "Rental Rent";
+  static const rentalDepositAmount = "Rental Deposit Amount";
+  static const lateFeeAmount= "Late Fee Amount";
+  static const petsAllowed = "Pets Allowed";
+  static const numberOfBedroom = "Number of Bedroom";
+  static const numberOfBathroom = "Number of Bathroom";
+  static const parkingFacility = "Parking Facility";
+  static const airCondition = "Air Condition";
+  static const propertyDescription = "Property Description";
+  static const googleMapURL = "Google Map Embed URL";
+  static const uploadFiles = "Upload Your Files Here";
+  static const browse = "Browse";
+  static const previouslyAddedImage = "Previously Added Image";
+  static const addProperty = "Add Property";
+ 
 }
