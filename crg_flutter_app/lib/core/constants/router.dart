@@ -1,7 +1,7 @@
 import 'package:crg_flutter_app/core/constants/app_route_cons.dart';
 import 'package:crg_flutter_app/features/auth/view/screens/login_page.dart';
 import 'package:crg_flutter_app/features/home/screens/home_page.dart';
-import 'package:crg_flutter_app/features/property_manage/screens/add_property_page.dart';
+import 'package:crg_flutter_app/features/property_manage/widgets/add_property_widget.dart';
 import 'package:crg_flutter_app/features/property_manage/screens/edit_details_page.dart';
 import 'package:crg_flutter_app/features/property_manage/screens/property_details_page.dart';
 import 'package:crg_flutter_app/features/property_manage/screens/property_manage_page.dart';
@@ -44,11 +44,11 @@ GoRouter router = GoRouter(
       pageBuilder: (context, state) => MaterialPage(child: PropertyEditDetailsPage()),
     ),
 
-     GoRoute(
+    GoRoute(
       path: "/addProperty",
 
       name: AppRouteConst.addProperty,
-      pageBuilder: (context, state) => MaterialPage(child: AddPropertyPage()),
+      pageBuilder: (context, state) => MaterialPage(child: AddProperty()),
     ),
     // GoRoute(
     //   path: "/uploadImage",
