@@ -1,4 +1,4 @@
-import 'package:crg_flutter_app/config/theme/colors.dart';
+import 'package:crg_flutter_app/core/theme/colors.dart';
 import 'package:crg_flutter_app/core/constants/constants.dart';
 import 'package:crg_flutter_app/core/constants/router.dart';
 import 'package:crg_flutter_app/core/constants/strings.dart';
