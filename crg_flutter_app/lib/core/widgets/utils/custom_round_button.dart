@@ -1,4 +1,4 @@
-import 'package:crg_flutter_app/config/theme/colors.dart';
+import 'package:crg_flutter_app/core/theme/colors.dart';
 import 'package:flutter/material.dart';
 
 class CustomRoundedButton extends StatelessWidget {

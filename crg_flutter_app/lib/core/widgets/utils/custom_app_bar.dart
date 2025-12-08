@@ -1,5 +1,5 @@
-import 'package:crg_flutter_app/config/theme/colors.dart';
-import 'package:crg_flutter_app/config/theme/styles.dart';
+import 'package:crg_flutter_app/core/theme/colors.dart';
+import 'package:crg_flutter_app/core/theme/styles.dart';
 import 'package:crg_flutter_app/core/icon/crg_icon1.dart';
 
 import 'package:crg_flutter_app/core/widgets/utils/custom_round_button.dart';
