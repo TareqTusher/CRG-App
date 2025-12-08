@@ -11,7 +11,6 @@ import 'package:crg_flutter_app/features/property_manage/widgets/image_carousel.
 import 'package:crg_flutter_app/features/property_manage/widgets/properties_desc_widget.dart';
 import 'package:crg_flutter_app/model/property_details_model.dart';
 import 'package:flutter/material.dart';
-
 import '../widgets/propertt_details_widget.dart';
 
 class PropertyDetailsPage extends StatefulWidget {
@@ -70,7 +69,12 @@ class _PropertyDetailsPageState extends State<PropertyDetailsPage> {
               router.push("/propertyManage");
             },
             action: [
-              Icon(CRGIcon1.edit, size: 20, color: AppColors.grey1Color),
+              InkWell(
+                onTap: () {
+                  router.push("/editDetails");
+                },
+                child: Icon(CRGIcon1.edit, size: 20, color: AppColors.grey1Color),
+              ),
               Constants.w20sizedBox,
               InkWell(
                 onTap: toggleMenu,
