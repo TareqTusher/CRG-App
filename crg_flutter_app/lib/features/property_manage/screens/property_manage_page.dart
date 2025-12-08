@@ -44,11 +44,15 @@ class _PropertyManagePageState extends State<PropertyManagePage> {
             child: CustomAppBar(
               isCenterTitle: true,
               title: Strings.propertyManage,
-              action: [Icon(CRGIcon1.add, size: 20, color: AppColors.grey1Color)],
-              onBack: () {
-
-                //router.push("location")
-              },
+              action: [
+                InkWell(
+                  onTap: () {
+                    router.push("/addProperty");
+                  },
+                  child: Icon(CRGIcon1.add, size: 20, color: AppColors.grey1Color),
+                ),
+              ],
+              onBack: () {},
             ),
           ),
         ),

@@ -32,6 +32,6 @@ class PropertyWidget extends StatelessWidget {
         TextFiledRow(title1: Strings.yourBuild, title2: Strings.size, hintText1: Strings.yourBuild, hintText2: Strings.size),
         Constants.h30sizedBox,
       ],
-    );;
+    );
   }
 }
