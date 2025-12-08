@@ -25,22 +25,22 @@ class PropertyDetailsModel {
 }
 
 class PropertyDetails {
-    String? propertyId;
+    int? propertyId;
     String? status;
     String? location;
     String? propertyType;
-    String? rentalRate;
-    String? rentalDepositAmount;
-    String? lateFeeAmount;
-    String? propertyBuild;
+    int? rentalRate;
+    int? rentalDepositAmount;
+    int? lateFeeAmount;
+    int? propertyBuild;
     String? propertyStyle;
     String? area;
     int? beds;
     int? baths;
-    String? parkingFacility;
-    String? heatingAirCondition;
-    String? petsAllowed;
-    String? currentlyLeased;
+    bool? parkingFacility;
+    bool? heatingAirCondition;
+    bool? petsAllowed;
+    bool? currentlyLeased;
 
     PropertyDetails({
         this.propertyId,

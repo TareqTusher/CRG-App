@@ -1,393 +1,92 @@
+import 'package:crg_flutter_app/core/widgets/utils/common_row_info.dart';
 import 'package:flutter/material.dart';
 
-import '../../../config/theme/colors.dart';
-import '../../../config/theme/styles.dart';
+import '../../../core/theme/colors.dart';
+import '../../../core/theme/styles.dart';
 import '../../../model/property_details_model.dart';
 import '../mock_data/property_details_mock_data.dart';
 
-class PropertyDetailsWidget extends StatefulWidget {
-  const PropertyDetailsWidget({super.key});
+class PropertyDetailsSection extends StatefulWidget {
+  const PropertyDetailsSection({super.key});
 
   @override
-  State<PropertyDetailsWidget> createState() => _PropertyDetailsWidgetState();
+  State<PropertyDetailsSection> createState() => _PropertyDetailsSectionState();
 }
 
-class _PropertyDetailsWidgetState extends State<PropertyDetailsWidget> {
+class _PropertyDetailsSectionState extends State<PropertyDetailsSection> {
+  PropertyDetails? propertyDetails;
+  @override
+  void initState() {
+    super.initState();
+    loadData();
+  }
+
+  Future<void> loadData() async {
+    final data = await DataClass().fetchMockUser();
+    setState(() {
+      propertyDetails = data;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    PropertyDetails? propertyDetails;
-    Future<void> loadData() async {
-      final data = await DataClass().fetchMockUser();
-      setState(() {
-        propertyDetails = data;
-      });
-    }
     return Container(
       padding: EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
-      ),
+      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
       child: Column(
-        //mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                "Property ID:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                //propertyDetails?.status ?? "N/A",
-                propertyDetails?.propertyId?.toString()??"",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          CommonRowInfo(label: "Property ID", value: propertyDetails?.propertyId.toString() ?? "N/A"),
+          SizedBox(height: 12),
+          CommonRowInfo(label: "Status", value: propertyDetails?.status.toString() ?? "N/A"),
 
-            children: [
-              Text(
-                "Status:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.status??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
+          SizedBox(height: 12),
+          CommonRowInfo(label: "Location", value: propertyDetails?.location ?? "N/A"),
 
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          SizedBox(height: 12),
+          CommonRowInfo(label: "Property Type", value: propertyDetails?.propertyType ?? "N/A"),
 
-            children: [
-              Text(
-                "Location:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.location??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
+          SizedBox(height: 12),
+          CommonRowInfo(label: "Rental Rate", value: propertyDetails?.rentalRate.toString() ?? "N/A"),
 
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          SizedBox(height: 12),
+          CommonRowInfo(label: "Rental Deposit Amount", value: propertyDetails?.rentalDepositAmount.toString() ?? "N/A"),
 
-            children: [
-              Text(
-                "Property Type:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.propertyType??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
+          SizedBox(height: 12),
+          CommonRowInfo(label: "Late Fee Amount", value: propertyDetails?.lateFeeAmount.toString() ?? "N/A"),
 
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          SizedBox(height: 12),
+          CommonRowInfo(label: "Property Build:", value: propertyDetails?.propertyBuild.toString() ?? "N/A"),
 
-            children: [
-              Text(
-                "Rental Rate:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.rentalRate??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
+          SizedBox(height: 12),
+          CommonRowInfo(label: "Property Type:", value: propertyDetails?.propertyType.toString() ?? "N/A"),
 
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          SizedBox(height: 12),
 
-            children: [
-              Text(
-                "Rental Deposit Amount:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.rentalDepositAmount??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
+          CommonRowInfo(label: "Property Style:", value: propertyDetails?.propertyStyle.toString() ?? "N/A"),
 
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          SizedBox(height: 12),
+          CommonRowInfo(label: "Area:", value: propertyDetails?.area.toString() ?? "N/A"),
 
-            children: [
-              Text(
-                "Late Fee Amount:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.lateFeeAmount??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
+          SizedBox(height: 12),
+          CommonRowInfo(label: "Beds:", value: propertyDetails?.beds.toString() ?? "N/A"),
 
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          SizedBox(height: 12),
+          CommonRowInfo(label: "Baths:", value: propertyDetails?.baths.toString() ?? "N/A"),
 
-            children: [
-              Text(
-                "Property Build:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.propertyBuild??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
+          SizedBox(height: 12),
+          CommonRowInfo(label: "Parking Facility:", value: propertyDetails?.parkingFacility.toString() ?? "N/A"),
 
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          SizedBox(height: 12),
+          CommonRowInfo(label: "Late Fee Amount:", value: propertyDetails?.lateFeeAmount.toString() ?? "N/A"),
 
-            children: [
-              Text(
-                "Property Type:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.propertyType??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
+          SizedBox(height: 12),
+          CommonRowInfo(label: "Heating/Air Conditions:", value: propertyDetails?.heatingAirCondition.toString() ?? "N/A"),
 
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          SizedBox(height: 12),
+          CommonRowInfo(label: "Pets Allowed:", value: propertyDetails?.petsAllowed.toString() ?? "N/A"),
 
-            children: [
-              Text(
-                "Property Style:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.propertyStyle??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
-            children: [
-              Text(
-                "Area:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.area??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
-            children: [
-              Text(
-                "Beds:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.beds.toString()??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
-            children: [
-              Text(
-                "Baths:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.baths.toString()??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
-            children: [
-              Text(
-                "Parking Facility:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.parkingFacility??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
-            children: [
-              Text(
-                "Late Fee Amount:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.lateFeeAmount??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
-            children: [
-              Text(
-                "Heating/Air Conditions:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.heatingAirCondition??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
-            children: [
-              Text(
-                "Pets Allowed:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.petsAllowed??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
-          SizedBox(height:  12),
-
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-
-            children: [
-              Text(
-                "Currently Leased:",
-                style: Styles().caption1TextRegular(
-                  AppColors.grey1Color,
-                ),
-              ),
-              Text(
-                propertyDetails?.currentlyLeased??"N/A",
-                style: Styles().caption1TextRegular(
-                  AppColors.mainBlackColor,
-                ),
-              ),
-            ],
-          ),
+          SizedBox(height: 12),
+          CommonRowInfo(label: "Currently Leased:", value: propertyDetails?.currentlyLeased.toString() ?? "N/A"),
         ],
       ),
     );
