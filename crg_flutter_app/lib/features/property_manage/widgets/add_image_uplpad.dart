@@ -70,7 +70,7 @@ class AddUploadImage extends ConsumerWidget {
                   Wrap(
                     spacing: 15,
                     runSpacing: 15,
-                    children: List.generate(uploadState.selectedImages!.length, (index) {
+                    children: List.generate(uploadState.selectedImages.length, (index) {
                       final file = uploadState.selectedImages[index];
                       return Stack(
                         clipBehavior: Clip.none,
@@ -80,13 +80,16 @@ class AddUploadImage extends ConsumerWidget {
                             height: 42,
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(8),
-                              image: DecorationImage(image: FileImage(file), fit: BoxFit.cover),
+                              image: DecorationImage(
+                                image: FileImage(file), fit: BoxFit.cover,
+                                
+                                ),
                             ),
                           ),
                           Positioned(
                             top: -8,
                             right: -8,
-                            child: GestureDetector(
+                            child: InkWell(
                               onTap: () => uploadNotifier.removeImage(index),
                               child: Container(
                                 height: 16,

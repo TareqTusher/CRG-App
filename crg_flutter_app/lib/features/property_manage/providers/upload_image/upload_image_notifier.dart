@@ -8,7 +8,7 @@ class UploadImageNotifier extends StateNotifier<UploadImageState> {
   UploadImageNotifier() : super(UploadImageState(selectedImages: []));
 
   final ImagePicker _picker = ImagePicker();
-  final int maxImageSet = 5;
+  final int maxSetImage = 5;
 
   Future<void> pickImages() async {
     final List<XFile>? images = await _picker.pickMultiImage();
@@ -17,23 +17,19 @@ class UploadImageNotifier extends StateNotifier<UploadImageState> {
 
     final newImages = images.map((e) => File(e.path)).toList();
 
-    final totalImages = state.selectedImages!.length + newImages.length;
+    final totalImages = state.selectedImages.length + newImages.length;
 
-    if (totalImages > maxImageSet) {
-      final allowed = maxImageSet - state.selectedImages!.length;
-
-      if (allowed > 0) {
-        state = state.copyWith(selectedImages: state.selectedImages! + newImages.take(allowed).toList());
-      }
+    if (totalImages > maxSetImage) {
+      maxSetImage - state.selectedImages.length;
 
       return;
     }
 
-    state = state.copyWith(selectedImages: state.selectedImages! + newImages);
+    state = state.copyWith(selectedImages: state.selectedImages + newImages);
   }
 
   void removeImage(int index) {
-    final updatedImages = List<File>.from(state.selectedImages!);
+    final updatedImages = List<File>.from(state.selectedImages);
     updatedImages.removeAt(index);
     state = state.copyWith(selectedImages: updatedImages);
   }

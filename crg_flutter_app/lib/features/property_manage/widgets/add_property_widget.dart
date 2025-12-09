@@ -105,7 +105,7 @@ class _AddPropertyState extends State<AddProperty> {
           child: SizedBox(
             height: 48,
             width: 190,
-            child: CustomElevatedButton(onPressed: () {}, buttonText: Strings.next),
+            child: CustomElevatedButton(onPressed: () {}, buttonText: Strings.submit),
           ),
         ),
       ),
