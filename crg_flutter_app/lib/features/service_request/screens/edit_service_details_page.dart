@@ -1,4 +1,5 @@
 import 'package:crg_flutter_app/core/constants/constants.dart';
+import 'package:crg_flutter_app/core/constants/router.dart';
 import 'package:crg_flutter_app/core/constants/strings.dart';
 import 'package:crg_flutter_app/core/icon/crg_icon1.dart';
 import 'package:crg_flutter_app/core/theme/colors.dart';
@@ -19,7 +20,12 @@ class EditServiceDetailsPage extends StatelessWidget {
         backgroundColor: AppColors.grey2Color,
         appBar: PreferredSize(
           preferredSize: Size.fromHeight(Constants.appBarSize),
-          child: CustomAppBar(onBack: () {}, title: Strings.editDetails),
+          child: CustomAppBar(
+            onBack: () {
+              router.push("/serviceRequestDetails");
+            },
+            title: Strings.editDetails,
+          ),
         ),
         body: SingleChildScrollView(
           child: Padding(

@@ -21,7 +21,7 @@ class ServiceRequestDetailsPage extends StatelessWidget {
         appBar: PreferredSize(
           preferredSize: Size.fromHeight(Constants.appBarSize),
           child: CustomAppBar(
-            onBack: () {},
+            onBack: () => router.push("/serviceRequestListPage"),
             title: Strings.serviceRequestDetails,
             action: [InkWell(onTap: () => router.push("/editServiceDetails"), child: Icon(CRGIcon1.edit))],
           ),
