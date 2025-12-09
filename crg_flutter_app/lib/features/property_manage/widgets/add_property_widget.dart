@@ -7,8 +7,6 @@ import 'package:crg_flutter_app/core/widgets/utils/custom_elevated_button.dart';
 import 'package:crg_flutter_app/features/property_manage/widgets/add_image_uplpad.dart';
 import 'package:crg_flutter_app/features/property_manage/widgets/add_rental_widget.dart';
 import 'package:crg_flutter_app/features/property_manage/widgets/edit_property_widget.dart';
-import 'package:crg_flutter_app/features/property_manage/widgets/edit_rental_widget.dart';
-import 'package:crg_flutter_app/features/property_manage/widgets/edit_upload_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_breadcrumb/flutter_breadcrumb.dart';
 

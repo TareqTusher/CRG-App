@@ -5,7 +5,6 @@ import 'package:crg_flutter_app/core/theme/colors.dart';
 import 'package:crg_flutter_app/core/theme/styles.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 
 class UploadImageWidget extends StatefulWidget {
   const UploadImageWidget({super.key});
@@ -31,7 +30,7 @@ class _UploadImageWidgetState extends State<UploadImageWidget> {
           Constants.h8sizedBox,
 
           DottedBorder(
-            options: RoundedRectDottedBorderOptions(radius: Radius.circular(8), color: AppColors.primaryColor),
+            options: RoundedRectDottedBorderOptions(radius: Radius.circular(8), color: AppColors.primaryColor, dashPattern: [6, 3]),
 
             child: Container(
               padding: EdgeInsets.symmetric(vertical: 12),

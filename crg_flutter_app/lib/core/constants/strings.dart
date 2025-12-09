@@ -39,5 +39,6 @@ class Strings {
   static const browse = "Browse";
   static const previouslyAddedImage = "Previously Added Image";
   static const addProperty = "Add Property";
+  static const uploadImage = "Uploading Image";
  
 }
