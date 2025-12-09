@@ -43,9 +43,6 @@ class _PropertyDetailsPageState extends State<PropertyDetailsPage> {
     });
   }
 
-
- 
-
   List<String> menuItems = ["Rent Payment History", "Lease History", "Application History", "Service History", "Notification History"];
 
   List<String> propertyImages = ["assets/images/house2.jpg", "assets/images/house2.jpg", "assets/images/house2.jpg", "assets/images/house2.jpg"];
@@ -55,28 +52,25 @@ class _PropertyDetailsPageState extends State<PropertyDetailsPage> {
       backgroundColor: AppColors.grey2Color,
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(Constants.appBarSize),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0),
-          child: CustomAppBar(
-            backgroundColor: AppColors.grey2Color,
-            title: Strings.details,
-            onBack: () {
-              router.push("/propertyManage");
-            },
-            action: [
-              InkWell(
-                onTap: () {
-                  router.push("/editDetails");
-                },
-                child: Icon(CRGIcon1.edit, size: 20, color: AppColors.grey1Color),
-              ),
-              Constants.w20sizedBox,
-              InkWell(
-                onTap: toggleMenu,
-                child: Icon(CRGIcon1.more, size: 20, color: AppColors.grey1Color),
-              ),
-            ],
-          ),
+        child: CustomAppBar(
+          backgroundColor: AppColors.grey2Color,
+          title: Strings.details,
+          onBack: () {
+            router.push("/propertyManage");
+          },
+          action: [
+            InkWell(
+              onTap: () {
+                router.push("/editDetails");
+              },
+              child: Icon(CRGIcon1.edit, size: 20, color: AppColors.grey1Color),
+            ),
+            Constants.w20sizedBox,
+            InkWell(
+              onTap: toggleMenu,
+              child: Icon(CRGIcon1.more, size: 20, color: AppColors.grey1Color),
+            ),
+          ],
         ),
       ),
       body: Stack(

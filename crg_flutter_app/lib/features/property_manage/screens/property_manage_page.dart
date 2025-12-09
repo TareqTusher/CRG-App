@@ -39,21 +39,18 @@ class _PropertyManagePageState extends State<PropertyManagePage> {
         backgroundColor: AppColors.grey2Color,
         appBar: PreferredSize(
           preferredSize: Size.fromHeight(Constants.appBarSize),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20.0),
-            child: CustomAppBar(
-              isCenterTitle: true,
-              title: Strings.propertyManage,
-              action: [
-                InkWell(
-                  onTap: () {
-                    router.push("/addProperty");
-                  },
-                  child: Icon(CRGIcon1.add, size: 20, color: AppColors.grey1Color),
-                ),
-              ],
-              onBack: () {},
-            ),
+          child: CustomAppBar(
+            isCenterTitle: true,
+            title: Strings.propertyManage,
+            action: [
+              InkWell(
+                onTap: () {
+                  router.push("/addProperty");
+                },
+                child: Icon(CRGIcon1.add, size: 20, color: AppColors.grey1Color),
+              ),
+            ],
+            onBack: () {},
           ),
         ),
 
