@@ -1,8 +1,5 @@
 import 'package:crg_flutter_app/core/widgets/utils/common_row_info.dart';
 import 'package:flutter/material.dart';
-
-import '../../../core/theme/colors.dart';
-import '../../../core/theme/styles.dart';
 import '../../../model/property_details_model.dart';
 import '../mock_data/property_details_mock_data.dart';
 

@@ -6,10 +6,9 @@ import 'package:crg_flutter_app/core/constants/strings.dart';
 import 'package:crg_flutter_app/core/icon/crg_icon1.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_app_bar.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_elevated_button.dart';
-import 'package:crg_flutter_app/features/property_manage/mock_data/property_details_mock_data.dart';
 import 'package:crg_flutter_app/features/property_manage/widgets/image_carousel.dart';
 import 'package:crg_flutter_app/features/property_manage/widgets/properties_desc_widget.dart';
-import 'package:crg_flutter_app/model/property_details_model.dart';
+import 'package:crg_flutter_app/features/service_request/screens/service_request_list_page.dart';
 import 'package:flutter/material.dart';
 import '../widgets/property_details_widget.dart';
 
@@ -21,6 +20,7 @@ class PropertyDetailsPage extends StatefulWidget {
 }
 
 class _PropertyDetailsPageState extends State<PropertyDetailsPage> {
+  final int currentIndex = 0;
   int currentPage = 0;
   bool isMenuOpen = false;
   final PageController _pageController = PageController(initialPage: 0);
@@ -43,15 +43,10 @@ class _PropertyDetailsPageState extends State<PropertyDetailsPage> {
     });
   }
 
-  PropertyDetails? propertyDetails;
-  Future<void> loadData() async {
-    final data = await DataClass().fetchMockUser();
-    setState(() {
-      propertyDetails = data;
-    });
-  }
 
-  final List<String> menuItems = ["Rent Payment History", "Lease History", "Application History", "Service History", "Notification History"];
+ 
+
+  List<String> menuItems = ["Rent Payment History", "Lease History", "Application History", "Service History", "Notification History"];
 
   List<String> propertyImages = ["assets/images/house2.jpg", "assets/images/house2.jpg", "assets/images/house2.jpg", "assets/images/house2.jpg"];
   @override
@@ -84,75 +79,85 @@ class _PropertyDetailsPageState extends State<PropertyDetailsPage> {
           ),
         ),
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            SingleChildScrollView(
-              child: Padding(
-                padding: const EdgeInsets.all(16.0),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Constants.h24sizedBox,
-                    ImageCarousel(),
-                    Constants.h12sizedBox,
-                    PropertyDetailsSection(),
+      body: Stack(
+        children: [
+          SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Constants.h24sizedBox,
+                  ImageCarousel(),
+                  Constants.h12sizedBox,
+                  PropertyDetailsSection(),
 
-                    Constants.h24sizedBox,
-                    PropertiesDescriptionSection(),
-                    Constants.h20sizedBox,
-                    Center(
-                      child: SizedBox(
-                        width: 190,
-                        height: 48,
-                        child: Center(
-                          child: CustomElevatedButton(onPressed: () {}, buttonText: "Delete", buttonColor: AppColors.redColor),
-                        ),
+                  Constants.h24sizedBox,
+                  PropertiesDescriptionSection(),
+                  Constants.h20sizedBox,
+                  Center(
+                    child: SizedBox(
+                      width: 190,
+                      height: 48,
+                      child: Center(
+                        child: CustomElevatedButton(onPressed: () {}, buttonText: "Delete", buttonColor: AppColors.redColor),
                       ),
                     ),
-                    SizedBox(height: 24),
-                  ],
-                ),
+                  ),
+                  SizedBox(height: 24),
+                ],
               ),
             ),
+          ),
 
-            if (isMenuOpen)
-              GestureDetector(
-                onTap: closeMenu,
-                child: Align(
-                  alignment: Alignment.topRight,
-                  child: GestureDetector(
-                    onTap: () {},
-                    child: Container(
-                      width: 200,
+          if (isMenuOpen)
+            InkWell(
+              onTap: closeMenu,
+              child: Align(
+                alignment: Alignment.topRight,
+                child: InkWell(
+                  onTap: () {},
+                  child: Container(
+                    width: 200,
+                    height: 280,
+                    decoration: BoxDecoration(color: AppColors.whiteColor, borderRadius: BorderRadius.circular(10)),
+                    child: Column(
+                      children: menuItems.asMap().entries.map((item) {
+                        int index = item.key;
+                        String value = item.value;
 
-                      decoration: BoxDecoration(color: AppColors.whiteColor, borderRadius: BorderRadius.circular(10)),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: menuItems.map((item) {
-                          return Column(
-                            children: [
-                              InkWell(
-                                onTap: () {
-                                  closeMenu();
-                                },
-                                child: Container(
-                                  width: double.infinity,
-                                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-                                  child: Text(item, style: Styles().smallBodyTextBold(AppColors.mainBlackColor)),
+                        return Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            InkWell(
+                              onTap: () {
+                                if (index == 1) {
+                                  Navigator.push(context, MaterialPageRoute(builder: (context) => ServiceRequestListPage()));
+                                }
+                              },
+                              child: Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+                                child: InkWell(
+                                  onTap: () {
+                                    if (currentIndex == 2) {
+                                      Navigator.push(context, MaterialPageRoute(builder: (context) => ServiceRequestListPage()));
+                                    }
+                                  },
+                                  child: Text(value, style: Styles().smallBodyTextBold(AppColors.mainBlackColor)),
                                 ),
                               ),
-                              if (item != menuItems.last) Divider(height: 1, color: AppColors.grey3Color, thickness: 1),
-                            ],
-                          );
-                        }).toList(),
-                      ),
+                            ),
+                            if (item != menuItems.last) Divider(height: 1, color: AppColors.grey3Color, thickness: 1),
+                          ],
+                        );
+                      }).toList(),
                     ),
                   ),
                 ),
               ),
-          ],
-        ),
+            ),
+        ],
       ),
     );
   }
