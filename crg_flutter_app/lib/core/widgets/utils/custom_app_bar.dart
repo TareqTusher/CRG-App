@@ -12,7 +12,7 @@ class CustomAppBar extends StatelessWidget {
     this.action,
     required this.onBack,
     this.isCenterTitle,
-    // this.systemUiOverlayStyle,
+    
     this.leadingWidget,
     this.iconData,
     this.backgroundColor = AppColors.grey2Color,
@@ -38,7 +38,13 @@ class CustomAppBar extends StatelessWidget {
         title: (title is String) ? Text(title.toString(), style: Styles().subTitleSemiBold(AppColors.mainBlackColor)) : title,
         leading:
             leadingWidget ??
-            (onBack != null ? CustomRoundedButton(buttonColor: backgroundColor, onPressed: onBack, widget: Icon(CRGIcon1.leftArrow, size: 20)) : null),
+            (onBack != null
+                ? CustomRoundedButton(
+                    buttonColor: backgroundColor,
+                    onPressed: onBack,
+                    widget: InkWell(onTap: onBack, child: Icon(CRGIcon1.leftArrow, size: 20)),
+                  )
+                : null),
         actions: action,
       ),
     );

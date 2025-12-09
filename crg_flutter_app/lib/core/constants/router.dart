@@ -5,6 +5,9 @@ import 'package:crg_flutter_app/features/property_manage/widgets/add_property_wi
 import 'package:crg_flutter_app/features/property_manage/screens/edit_details_page.dart';
 import 'package:crg_flutter_app/features/property_manage/screens/property_details_page.dart';
 import 'package:crg_flutter_app/features/property_manage/screens/property_manage_page.dart';
+import 'package:crg_flutter_app/features/service_request/screens/edit_service_details_page.dart';
+import 'package:crg_flutter_app/features/service_request/screens/service_request_details_page.dart';
+import 'package:crg_flutter_app/features/service_request/screens/service_request_list_page.dart';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -50,11 +53,26 @@ GoRouter router = GoRouter(
       name: AppRouteConst.addProperty,
       pageBuilder: (context, state) => MaterialPage(child: AddProperty()),
     ),
-    // GoRoute(
-    //   path: "/uploadImage",
+    GoRoute(
+      path: "/serviceRequestListPage",
 
-    //   name: AppRouteConst.uploadImages,
-    //   pageBuilder: (context, state) => MaterialPage(child: UploadImageScreen()),
-    // ),
+      name: AppRouteConst.serviceHistory,
+      pageBuilder: (context, state) => MaterialPage(child: ServiceRequestListPage()),
+    ),
+    
+    GoRoute(
+      path: "/serviceRequestDetails",
+
+      name: AppRouteConst.serviceRequestDetails,
+      pageBuilder: (context, state) => MaterialPage(child: ServiceRequestDetailsPage()),
+    ),
+
+
+     GoRoute(
+      path: "/editServiceDetails",
+
+      name: AppRouteConst.editServiceDetails,
+      pageBuilder: (context, state) => MaterialPage(child: EditServiceDetailsPage()),
+    ),
   ],
 );

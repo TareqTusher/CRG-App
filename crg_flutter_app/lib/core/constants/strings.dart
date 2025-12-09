@@ -1,4 +1,3 @@
-
 class Strings {
   static const appName = "CRG";
   static const logIn = "Login";
@@ -27,7 +26,7 @@ class Strings {
   static const next = "Next";
   static const rentalRent = "Rental Rent";
   static const rentalDepositAmount = "Rental Deposit Amount";
-  static const lateFeeAmount= "Late Fee Amount";
+  static const lateFeeAmount = "Late Fee Amount";
   static const petsAllowed = "Pets Allowed";
   static const numberOfBedroom = "Number of Bedroom";
   static const numberOfBathroom = "Number of Bathroom";
@@ -40,5 +39,16 @@ class Strings {
   static const previouslyAddedImage = "Previously Added Image";
   static const addProperty = "Add Property";
   static const uploadImage = "Uploading Image";
- 
+  static const serviceRequestList = "Service Request List";
+  static const serviceRequestDetails = "Service Request Details";
+  static const title = "Title";
+  static const description = "Description";
+  static const note = "Note";
+  static const delete = "Delete";
+  static const serviceInfo = "Service Info";
+  static const serviceRequestStatus = "Service Request Status";
+  static const serviceNote = "Service Note";
+  static const selectStatus = "Select Status";
+  static const writeHere = "Write Here...";
+  static const submit = "Submit";
 }

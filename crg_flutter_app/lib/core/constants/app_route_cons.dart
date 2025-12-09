@@ -7,4 +7,8 @@ class AppRouteConst {
   static const String rental = "rental";
   static const String uploadImages = "uploadImages";
   static const String addProperty = "addProperty";
+  static const String serviceHistory = "serviceHistory";
+  static const String serviceRequestDetails = "serviceRequestDetails";
+  static const String editServiceDetails = "editServiceDetails";
+ 
 }
