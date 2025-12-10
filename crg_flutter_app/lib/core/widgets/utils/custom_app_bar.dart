@@ -12,7 +12,7 @@ class CustomAppBar extends StatelessWidget {
     this.action,
     required this.onBack,
     this.isCenterTitle,
-    
+
     this.leadingWidget,
     this.iconData,
     this.backgroundColor = AppColors.grey2Color,
@@ -28,25 +28,24 @@ class CustomAppBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 8.0, right: 20, left: 20),
-      child: AppBar(
-        centerTitle: isCenterTitle ?? true,
-        automaticallyImplyLeading: true,
-
-        backgroundColor: backgroundColor,
-        title: (title is String) ? Text(title.toString(), style: Styles().subTitleSemiBold(AppColors.mainBlackColor)) : title,
-        leading:
-            leadingWidget ??
-            (onBack != null
-                ? CustomRoundedButton(
-                    buttonColor: backgroundColor,
+    return AppBar(
+      centerTitle: isCenterTitle ?? true,
+      automaticallyImplyLeading: true,
+      elevation: 0,
+      backgroundColor: backgroundColor,
+      title: (title is String) ? Text(title.toString(), style: Styles().subTitleSemiBold(AppColors.mainBlackColor)) : title,
+      leading:
+          leadingWidget ??
+          (onBack != null
+              ? Center(
+                  child: CustomRoundedButton(
+                    buttonColor: AppColors.mainBlackColor,
                     onPressed: onBack,
-                    widget: InkWell(onTap: onBack, child: Icon(CRGIcon1.leftArrow, size: 20)),
-                  )
-                : null),
-        actions: action,
-      ),
+                    widget: Icon(CRGIcon1.leftArrow, size: 20, color: AppColors.mainBlackColor),
+                  ),
+                )
+              : null),
+      actions: action,
     );
   }
 }

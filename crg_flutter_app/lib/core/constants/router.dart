@@ -17,62 +17,61 @@ GoRouter router = GoRouter(
     GoRoute(
       path: "/",
       name: AppRouteConst.loginPage,
-      pageBuilder: (context, state) => MaterialPage(child: LoginPage()),
+      pageBuilder: (context, state) => NoTransitionPage(child: LoginPage()),
     ),
 
     GoRoute(
       path: "/homePage",
 
       name: AppRouteConst.homePage,
-      pageBuilder: (context, state) => MaterialPage(child: HomePage()),
+      pageBuilder: (context, state) => NoTransitionPage(child: HomePage()),
     ),
 
     GoRoute(
       path: "/propertyDetails",
 
       name: AppRouteConst.propertyDetails,
-      pageBuilder: (context, state) => MaterialPage(child: PropertyDetailsPage()),
+      pageBuilder: (context, state) => NoTransitionPage(child: PropertyDetailsPage()),
     ),
 
     GoRoute(
       path: "/propertyManage",
 
       name: AppRouteConst.propertyManage,
-      pageBuilder: (context, state) => MaterialPage(child: PropertyManagePage()),
+      pageBuilder: (context, state) => NoTransitionPage(child: PropertyManagePage()),
     ),
     GoRoute(
       path: "/editDetails",
 
       name: AppRouteConst.editDetails,
-      pageBuilder: (context, state) => MaterialPage(child: PropertyEditDetailsPage()),
+      pageBuilder: (context, state) => NoTransitionPage(child: PropertyEditDetailsPage()),
     ),
 
     GoRoute(
       path: "/addProperty",
 
       name: AppRouteConst.addProperty,
-      pageBuilder: (context, state) => MaterialPage(child: AddProperty()),
+      pageBuilder: (context, state) => NoTransitionPage(child: AddProperty()),
     ),
     GoRoute(
       path: "/serviceRequestListPage",
 
       name: AppRouteConst.serviceHistory,
-      pageBuilder: (context, state) => MaterialPage(child: ServiceRequestListPage()),
+      pageBuilder: (context, state) => NoTransitionPage(child: ServiceRequestListPage()),
     ),
-    
+
     GoRoute(
       path: "/serviceRequestDetails",
 
       name: AppRouteConst.serviceRequestDetails,
-      pageBuilder: (context, state) => MaterialPage(child: ServiceRequestDetailsPage()),
+      pageBuilder: (context, state) => NoTransitionPage(child: ServiceRequestDetailsPage()),
     ),
 
-
-     GoRoute(
+    GoRoute(
       path: "/editServiceDetails",
 
       name: AppRouteConst.editServiceDetails,
-      pageBuilder: (context, state) => MaterialPage(child: EditServiceDetailsPage()),
+      pageBuilder: (context, state) => NoTransitionPage(child: EditServiceDetailsPage()),
     ),
   ],
 );
