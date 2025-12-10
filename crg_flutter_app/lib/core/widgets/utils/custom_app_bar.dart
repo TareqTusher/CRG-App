@@ -40,8 +40,10 @@ class CustomAppBar extends StatelessWidget {
               ? Center(
                   child: CustomRoundedButton(
                     buttonColor: AppColors.mainBlackColor,
-                    onPressed: onBack,
-                    widget: Icon(CRGIcon1.leftArrow, size: 20, color: AppColors.mainBlackColor),
+                    widget: IconButton(
+                      onPressed: onBack,
+                      icon: Icon(CRGIcon1.leftArrow, size: 20, color: AppColors.mainBlackColor),
+                    ),
                   ),
                 )
               : null),

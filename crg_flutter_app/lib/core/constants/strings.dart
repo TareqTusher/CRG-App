@@ -51,4 +51,16 @@ class Strings {
   static const selectStatus = "Select Status";
   static const writeHere = "Write Here...";
   static const submit = "Submit";
+  static const rentPaymentHistory = "Rent Payment History";
+  static const leaseHistory = "Lease History";
+  static const applicationHistory = "Application History";
+  static const serviceHistory = "Service History";
+  static const notificationHistory = "Notification History";
+
 }
+
+
+
+
+
+

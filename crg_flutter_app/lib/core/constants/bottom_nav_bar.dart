@@ -1,7 +1,7 @@
+import 'package:crg_flutter_app/core/constants/router.dart';
 import 'package:crg_flutter_app/core/theme/colors.dart';
 import 'package:crg_flutter_app/core/constants/strings.dart';
 import 'package:crg_flutter_app/core/constants/urls.dart';
-import 'package:crg_flutter_app/features/home/screens/home_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -39,15 +39,16 @@ class CustomBottomNavBar extends StatelessWidget {
                 img: item.icon,
                 onPressed: () async {
                   if (index == 0) {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => HomePage()));
+                    // router.go performs navigation itself (returns void), so call it directly
+                    router.go("/homePage");
                   } else if (index == 1) {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => HomePage()));
+                    router.go("/homePage");
                   } else if (index == 2) {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => HomePage()));
+                    router.go("/homePage");
                   } else if (index == 3) {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => HomePage()));
+                    router.go("/homePage");
                   } else {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => HomePage()));
+                    router.go("/homePage");
                   }
                 },
               ),
