@@ -1,25 +1,17 @@
 import 'package:crg_flutter_app/model/property_manage_model.dart';
 
-class PropertyManageState {
+class PropertyState {
   final List<PropertyManageModel> properties;
-  final bool isLoading;
-  final String? error;
 
-  PropertyManageState({
-    this.properties = const [],
-    this.isLoading = false,
-    this.error,
+  PropertyState({
+    required this.properties,
   });
 
-  PropertyManageState copyWith({
+  PropertyState copyWith({
     List<PropertyManageModel>? properties,
-    bool? isLoading,
-    String? error,
   }) {
-    return PropertyManageState(
+    return PropertyState(
       properties: properties ?? this.properties,
-      isLoading: isLoading ?? this.isLoading,
-      error: error ?? this.error,
     );
   }
 }

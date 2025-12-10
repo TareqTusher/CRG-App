@@ -5,35 +5,17 @@ import 'package:crg_flutter_app/core/constants/strings.dart';
 import 'package:crg_flutter_app/core/icon/crg_icon1.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_app_bar.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_container.dart';
-import 'package:crg_flutter_app/features/property_manage/mock_data/property_manage_mock_data.dart';
-import 'package:crg_flutter_app/model/property_manage_model.dart';
+import 'package:crg_flutter_app/features/property_manage/providers/property_manage/property_manage_notifier.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class PropertyManagePage extends StatefulWidget {
+class PropertyManagePage extends ConsumerWidget {
   const PropertyManagePage({super.key});
 
   @override
-  State<PropertyManagePage> createState() => _PropertyManagePageState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final propertyState = ref.watch(propertyProvider);
 
-class _PropertyManagePageState extends State<PropertyManagePage> {
-  List<PropertyManageModel> propertyManage = [];
-
-  Future<void> data() async {
-    final dataList = await MockData().fetchMockUser();
-    setState(() {
-      propertyManage.addAll(dataList);
-    });
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    data();
-  }
-
-  @override
-  Widget build(BuildContext context) {
     return SafeArea(
       top: false,
       child: Scaffold(
@@ -44,22 +26,24 @@ class _PropertyManagePageState extends State<PropertyManagePage> {
             isCenterTitle: true,
             title: Strings.propertyManage,
             action: [
-              InkWell(
-                onTap: () {
-                  router.push("/addProperty");
-                },
-                child: Icon(CRGIcon1.add, size: 20, color: AppColors.grey1Color),
+              Padding(
+                padding: const EdgeInsets.only(right: 8.0),
+                child: IconButton(
+                  onPressed: () {
+                    router.push("/addProperty");
+                  },
+                  icon: Icon(CRGIcon1.add, size: 20, color: AppColors.grey1Color),
+                ),
               ),
             ],
-            onBack: () {},
+            onBack: () => router.push("/homePage"),
           ),
         ),
-
         body: ListView.separated(
-          itemCount: propertyManage.length,
-          padding: EdgeInsets.all(8),
+          itemCount: propertyState.properties.length,
+          padding: EdgeInsets.all(16),
           itemBuilder: (context, index) {
-            final property = propertyManage[index];
+            final property = propertyState.properties[index];
             return CustomContainer(
               onTap: () => router.push("/propertyDetails"),
               title: property.name.toString(),
