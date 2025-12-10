@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/core/constants/app_route_cons.dart';
 import 'package:crg_flutter_app/core/theme/colors.dart';
 import 'package:crg_flutter_app/core/constants/constants.dart';
 import 'package:crg_flutter_app/core/constants/router.dart';
@@ -5,7 +6,6 @@ import 'package:crg_flutter_app/core/constants/strings.dart';
 import 'package:crg_flutter_app/core/theme/styles.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_elevated_button.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_text_field.dart';
-import 'package:crg_flutter_app/features/home/screens/home_page.dart';
 import 'package:flutter/material.dart';
 
 class LoginPage extends StatelessWidget {
@@ -48,7 +48,8 @@ class LoginPage extends StatelessWidget {
                 buttonHeight: 48,
                 buttonWidth: double.infinity,
                 onPressed: () {
-                  router.push("/homePage");
+                  // router.push("/homePage");
+                  router.push(Routes.homePage);
                 },
                 buttonText: Strings.logIn,
               ),
