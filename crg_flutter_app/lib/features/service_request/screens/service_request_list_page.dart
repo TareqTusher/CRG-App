@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/core/constants/app_route_cons.dart';
 import 'package:crg_flutter_app/core/constants/constants.dart';
 import 'package:crg_flutter_app/core/constants/router.dart';
 import 'package:crg_flutter_app/core/constants/strings.dart';
@@ -22,7 +23,7 @@ class ServiceRequestListPage extends StatelessWidget {
           preferredSize: Size.fromHeight(Constants.appBarSize),
           child: CustomAppBar(
             onBack: () {
-              router.push("/propertyDetails");
+             router.push(Routes.propertyDetails);
             },
             title: Strings.serviceRequestList,
           ),
@@ -42,7 +43,7 @@ class ServiceRequestListPage extends StatelessWidget {
                         title: "Electricity Problem",
                         subTitle: formattedDate,
                         images: "assets/images/house2.jpg",
-                        onTap: () => router.push("/serviceRequestDetails"),
+                        onTap: () => router.push(Routes.serviceRequestDetails),
                       ),
                     );
                   },

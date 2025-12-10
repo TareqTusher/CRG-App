@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/core/constants/app_route_cons.dart';
 import 'package:crg_flutter_app/core/constants/constants.dart';
 import 'package:crg_flutter_app/core/constants/router.dart';
 import 'package:crg_flutter_app/core/constants/strings.dart';
@@ -31,7 +32,7 @@ class PropertyEditDetailsPage extends ConsumerWidget {
           child: CustomAppBar(
             backgroundColor: AppColors.grey2Color,
             onBack: () {
-              router.push("/propertyDetails");
+             router.push(Routes.propertyDetails);
             },
             title: Strings.editDetails,
           ),
@@ -107,7 +108,7 @@ class PropertyEditDetailsPage extends ConsumerWidget {
               buttonHeight: 48,
               buttonWidth: 190,
               onPressed: () {
-                if ( propertyDetailsState. currentIndex == 2) return router.push("/propertyDetails");
+                if ( propertyDetailsState. currentIndex == 2) return router.push(Routes.propertyDetails);
               },
               buttonText: propertyDetailsState. currentIndex == 0 || propertyDetailsState. currentIndex == 1 ? Strings.next : Strings.submit,
             ),

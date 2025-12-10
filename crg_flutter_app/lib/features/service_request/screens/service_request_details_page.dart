@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/core/constants/app_route_cons.dart';
 import 'package:crg_flutter_app/core/constants/constants.dart';
 import 'package:crg_flutter_app/core/constants/router.dart';
 import 'package:crg_flutter_app/core/constants/strings.dart';
@@ -21,9 +22,9 @@ class ServiceRequestDetailsPage extends StatelessWidget {
         appBar: PreferredSize(
           preferredSize: Size.fromHeight(Constants.appBarSize),
           child: CustomAppBar(
-            onBack: () => router.push("/serviceRequestListPage"),
+            onBack: () => router.push(Routes.serviceRequestPage),
             title: Strings.serviceRequestDetails,
-            action: [InkWell(onTap: () => router.push("/editServiceDetails"), child: Icon(CRGIcon1.edit))],
+            action: [InkWell(onTap: () => router.push(Routes.editServiceDetails), child: Icon(CRGIcon1.edit))],
           ),
         ),
         body: SingleChildScrollView(

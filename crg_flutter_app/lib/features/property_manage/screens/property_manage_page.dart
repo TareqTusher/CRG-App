@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/core/constants/app_route_cons.dart';
 import 'package:crg_flutter_app/core/theme/colors.dart';
 import 'package:crg_flutter_app/core/constants/constants.dart';
 import 'package:crg_flutter_app/core/constants/router.dart';
@@ -14,10 +15,9 @@ class PropertyManagePage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final propertyState = ref.watch(propertyProvider);
+    final propertyState = ref.watch(propertyManageProvider);
 
     return SafeArea(
-      top: false,
       child: Scaffold(
         backgroundColor: AppColors.grey2Color,
         appBar: PreferredSize(
@@ -30,24 +30,24 @@ class PropertyManagePage extends ConsumerWidget {
                 padding: const EdgeInsets.only(right: 8.0),
                 child: IconButton(
                   onPressed: () {
-                    router.push("/addProperty");
+                   router.push(Routes.addProperty);
                   },
                   icon: Icon(CRGIcon1.add, size: 20, color: AppColors.grey1Color),
                 ),
               ),
             ],
-            onBack: () => router.push("/homePage"),
+            onBack: () => router.push(Routes.homePage),
           ),
         ),
         body: ListView.separated(
-          itemCount: propertyState.properties.length,
+          itemCount: propertyState.properties?.length ?? 0,
           padding: EdgeInsets.all(16),
           itemBuilder: (context, index) {
-            final property = propertyState.properties[index];
+            final property = propertyState.properties?[index];
             return CustomContainer(
-              onTap: () => router.push("/propertyDetails"),
-              title: property.name.toString(),
-              subTitle: property.address.toString(),
+              onTap: () => router.push(Routes.propertyDetails),
+              title: property!.name.toString(),
+              subTitle: property!.address.toString(),
               status: property.status,
               images: 'assets/images/house2.jpg',
             );

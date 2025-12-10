@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/core/constants/app_route_cons.dart';
 import 'package:crg_flutter_app/core/theme/colors.dart';
 import 'package:crg_flutter_app/core/constants/constants.dart';
 import 'package:crg_flutter_app/core/constants/router.dart';
@@ -34,14 +35,14 @@ class PropertyDetailsPage extends StatelessWidget {
             backgroundColor: AppColors.grey2Color,
             title: Strings.details,
             onBack: () {
-              router.push("/propertyManage");
+             router.push(Routes.propertyManage);
             },
             action: [
               IconButton(
                 constraints: const BoxConstraints(),
 
                 splashRadius: 5,
-                onPressed: () => router.push("/editDetails"),
+                onPressed: () => router.push(Routes.editDetails),
                 icon: Icon(CRGIcon1.edit, size: 20, color: AppColors.grey1Color),
               ),
 
@@ -60,7 +61,7 @@ class PropertyDetailsPage extends StatelessWidget {
                   PopupMenuItem(child: PopUpMenuItems(text: Strings.leaseHistory)),
                   PopupMenuItem(child: PopUpMenuItems(text: Strings.applicationHistory)),
                   PopupMenuItem(
-                    onTap: () => router.push("/serviceRequestListPage"),
+                    onTap: () => router.push(Routes.serviceRequestPage),
                     child: PopUpMenuItems(text: Strings.serviceHistory),
                   ),
                   PopupMenuItem(child: PopUpMenuItems(text: Strings.notificationHistory)),

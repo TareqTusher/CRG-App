@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/core/constants/app_route_cons.dart';
 import 'package:crg_flutter_app/core/constants/constants.dart';
 import 'package:crg_flutter_app/core/constants/router.dart';
 import 'package:crg_flutter_app/core/constants/strings.dart';
@@ -22,7 +23,8 @@ class EditServiceDetailsPage extends StatelessWidget {
           preferredSize: Size.fromHeight(Constants.appBarSize),
           child: CustomAppBar(
             onBack: () {
-              router.push("/serviceRequestDetails");
+              //router.push("/serviceRequestDetails");
+              router.push(Routes.serviceRequestDetails);
             },
             title: Strings.editDetails,
           ),
