@@ -7,8 +7,20 @@ class AppRouteConst {
   static const String rental = "rental";
   static const String uploadImages = "uploadImages";
   static const String addProperty = "addProperty";
-  static const String serviceHistory = "serviceHistory";
+  static const String serviceRequestListPage = "ServiceRequestListPage";
   static const String serviceRequestDetails = "serviceRequestDetails";
   static const String editServiceDetails = "editServiceDetails";
- 
+}
+
+class Routes {
+  static const String splashScreen = "/";
+  static const String homePage = "/homePage";
+  static const String propertyDetails = "/propertyDetails";
+  static const String propertyManage = "/propertyManage";
+  static const String editDetails = "/editDetails";
+  static const String addProperty = "/addProperty";
+  static const String serviceRequestPage = "/serviceRequestListPage";
+  static const String serviceRequestDetails = "/serviceRequestDetails";
+  static const String editServiceDetails = "/editServiceDetails";
+  //static const String serviceRequestDetails = "/serviceRequestDetails";
 }

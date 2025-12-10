@@ -9,66 +9,65 @@ import 'package:crg_flutter_app/features/service_request/screens/edit_service_de
 import 'package:crg_flutter_app/features/service_request/screens/service_request_details_page.dart';
 import 'package:crg_flutter_app/features/service_request/screens/service_request_list_page.dart';
 
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 GoRouter router = GoRouter(
   routes: [
     GoRoute(
-      path: "/",
+      path: Routes.splashScreen,
       name: AppRouteConst.loginPage,
       pageBuilder: (context, state) => NoTransitionPage(child: LoginPage()),
     ),
 
     GoRoute(
-      path: "/homePage",
+      path: Routes.homePage,
 
       name: AppRouteConst.homePage,
       pageBuilder: (context, state) => NoTransitionPage(child: HomePage()),
     ),
 
     GoRoute(
-      path: "/propertyDetails",
+      path: Routes.propertyDetails,
 
       name: AppRouteConst.propertyDetails,
       pageBuilder: (context, state) => NoTransitionPage(child: PropertyDetailsPage()),
     ),
 
     GoRoute(
-      path: "/propertyManage",
+      path: Routes.propertyManage,
 
       name: AppRouteConst.propertyManage,
       pageBuilder: (context, state) => NoTransitionPage(child: PropertyManagePage()),
     ),
     GoRoute(
-      path: "/editDetails",
+      path: Routes.editDetails,
 
       name: AppRouteConst.editDetails,
       pageBuilder: (context, state) => NoTransitionPage(child: PropertyEditDetailsPage()),
     ),
 
     GoRoute(
-      path: "/addProperty",
+      path: Routes.addProperty,
 
       name: AppRouteConst.addProperty,
       pageBuilder: (context, state) => NoTransitionPage(child: AddProperty()),
     ),
     GoRoute(
-      path: "/serviceRequestListPage",
+      path: Routes.serviceRequestPage,
 
-      name: AppRouteConst.serviceHistory,
+      name: AppRouteConst.serviceRequestListPage,
       pageBuilder: (context, state) => NoTransitionPage(child: ServiceRequestListPage()),
     ),
 
     GoRoute(
-      path: "/serviceRequestDetails",
+      path: Routes.serviceRequestDetails,
 
       name: AppRouteConst.serviceRequestDetails,
       pageBuilder: (context, state) => NoTransitionPage(child: ServiceRequestDetailsPage()),
     ),
 
     GoRoute(
-      path: "/editServiceDetails",
+      path: Routes.editServiceDetails,
 
       name: AppRouteConst.editServiceDetails,
       pageBuilder: (context, state) => NoTransitionPage(child: EditServiceDetailsPage()),
