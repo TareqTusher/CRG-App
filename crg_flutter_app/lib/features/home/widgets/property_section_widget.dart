@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/core/constants/app_route_cons.dart';
 import 'package:crg_flutter_app/core/constants/constants.dart';
 import 'package:crg_flutter_app/core/constants/router.dart';
 import 'package:crg_flutter_app/core/widgets/utils/common_card.dart';
@@ -13,7 +14,7 @@ class PropertySectionWidget extends StatelessWidget {
       children: [
          CommonTitleSection(title: "Property", iconText: "See All", onTap: () {
 
-          router.push("/propertyManage");
+          router.push(Routes.propertyManage);
          }),
 
                 Constants.h16sizedBox,

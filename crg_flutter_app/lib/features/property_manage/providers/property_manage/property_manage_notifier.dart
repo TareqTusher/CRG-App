@@ -3,16 +3,20 @@ import 'package:crg_flutter_app/features/property_manage/mock_data/property_mana
 import 'package:flutter_riverpod/legacy.dart';
 
 class PropertyNotifier extends StateNotifier<PropertyState> {
-  PropertyNotifier() : super(PropertyState(properties: [])) {
+  PropertyNotifier() : super(PropertyState()) {
     fetchProperties();
   }
 
+  Future<void> setIndex(index) async {
+    state = state.copyWith(currentIndex: index);
+  }
+
   Future<void> fetchProperties() async {
-    final dataList = await MockData().fetchMockUser();
-    state = state.copyWith(properties: dataList);
+    final data = await MockData().fetchMockUser();
+    state = state.copyWith(properties: data);
   }
 }
 
-final propertyProvider = StateNotifierProvider<PropertyNotifier, PropertyState>((ref) {
+final propertyManageProvider = StateNotifierProvider<PropertyNotifier, PropertyState>((ref) {
   return PropertyNotifier();
 });
