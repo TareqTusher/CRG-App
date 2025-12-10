@@ -4,24 +4,25 @@ import 'package:crg_flutter_app/core/constants/strings.dart';
 import 'package:crg_flutter_app/core/theme/colors.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_app_bar.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_elevated_button.dart';
+import 'package:crg_flutter_app/features/property_manage/providers/property_details/property_details_notifier.dart';
 import 'package:crg_flutter_app/features/property_manage/widgets/edit_property_widget.dart';
 import 'package:crg_flutter_app/features/property_manage/widgets/edit_rental_widget.dart';
 import 'package:crg_flutter_app/features/property_manage/widgets/edit_upload_image_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_breadcrumb/flutter_breadcrumb.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class PropertyEditDetailsPage extends StatefulWidget {
-  const PropertyEditDetailsPage({Key? key}) : super(key: key);
+// ignore: must_be_immutable
+class PropertyEditDetailsPage extends ConsumerWidget {
+  PropertyEditDetailsPage({Key? key}) : super(key: key);
 
-  @override
-  State<PropertyEditDetailsPage> createState() => _PropertyEditDetailsPageState();
-}
-
-class _PropertyEditDetailsPageState extends State<PropertyEditDetailsPage> {
   int currentIndex = 0;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final propertyDetailsNotifier = ref.read(propertyDetailsProvider.notifier);
+    final propertyDetailsState = ref.watch(propertyDetailsProvider);
+
     return SafeArea(
       child: Scaffold(
         backgroundColor: AppColors.grey2Color,
@@ -32,7 +33,7 @@ class _PropertyEditDetailsPageState extends State<PropertyEditDetailsPage> {
             onBack: () {
               router.push("/propertyDetails");
             },
-            title: Text("Edit Details"),
+            title: Strings.editDetails,
           ),
         ),
         body: SingleChildScrollView(
@@ -47,55 +48,52 @@ class _PropertyEditDetailsPageState extends State<PropertyEditDetailsPage> {
                     BreadCrumbItem(
                       content: Text(
                         'Property',
-                        style: TextStyle(color: AppColors.primaryColor, fontSize: 16, fontWeight: currentIndex == 0 ? FontWeight.w600 : FontWeight.w400),
+                        style: TextStyle(color: AppColors.primaryColor, fontSize: 16, fontWeight: propertyDetailsState. currentIndex == 0 ? FontWeight.w600 : FontWeight.w400),
                       ),
                       onTap: () {
-                        setState(() {
-                          currentIndex = 0;
-                        });
+                        // setState(() {
+                        //   currentIndex = 0;
+                        // });
+                        propertyDetailsNotifier.setIndex(0);
                       },
                     ),
                     BreadCrumbItem(
                       content: Text(
                         'Rental',
                         style: TextStyle(
-                          color: currentIndex == 1 || currentIndex == 2 ? AppColors.primaryColor : AppColors.grey1Color,
+                          color: propertyDetailsState. currentIndex == 1 || propertyDetailsState. currentIndex == 2 ? AppColors.primaryColor : AppColors.grey1Color,
                           fontSize: 16,
-                          fontWeight: currentIndex == 1 ? FontWeight.w600 : FontWeight.w400,
+                          fontWeight: propertyDetailsState. currentIndex == 1 ? FontWeight.w600 : FontWeight.w400,
                         ),
                       ),
                       onTap: () {
-                        setState(() {
-                          currentIndex = 1;
-                        });
+                       propertyDetailsNotifier.setIndex(1);
                       },
                     ),
                     BreadCrumbItem(
                       content: Text(
                         'Upload Image',
                         style: TextStyle(
-                          color: currentIndex == 2 ? AppColors.primaryColor : AppColors.grey1Color,
+                          color: propertyDetailsState. currentIndex == 2 ? AppColors.primaryColor : AppColors.grey1Color,
                           fontSize: 16,
-                          fontWeight: currentIndex == 2 ? FontWeight.w600 : FontWeight.w400,
+                          fontWeight: propertyDetailsState. currentIndex == 2 ? FontWeight.w600 : FontWeight.w400,
                         ),
                       ),
                       onTap: () {
-                        setState(() {
-                          currentIndex = 2;
-                        });
+                       propertyDetailsNotifier.setIndex(2);
                       },
                     ),
                   ],
                   divider: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Icon(Icons.chevron_right, size: 20, color: currentIndex == 1 || currentIndex == 2 ? AppColors.primaryColor : AppColors.grey1Color),
+                    child: Icon(Icons.chevron_right, size: 20, color: propertyDetailsState. currentIndex == 1 || propertyDetailsState. currentIndex == 2 ? AppColors.primaryColor : AppColors.grey1Color),
                   ),
                 ),
                 Constants.h30sizedBox,
 
-                if (currentIndex == 0) PropertyWidget(),
-                if (currentIndex == 1) RentalWidget(),
-                if (currentIndex == 2) UploadImageWidget(),
+                if (propertyDetailsState. currentIndex == 0) PropertyWidget(),
+                if (propertyDetailsState. currentIndex == 1) RentalWidget(),
+                if (propertyDetailsState. currentIndex == 2) UploadImageWidget(),
               ],
             ),
           ),
@@ -105,7 +103,14 @@ class _PropertyEditDetailsPageState extends State<PropertyEditDetailsPage> {
           padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20),
           child: SizedBox(
             width: 190,
-            child: CustomElevatedButton(buttonHeight: 48, buttonWidth: 190, onPressed: () {}, buttonText: Strings.next),
+            child: CustomElevatedButton(
+              buttonHeight: 48,
+              buttonWidth: 190,
+              onPressed: () {
+                if ( propertyDetailsState. currentIndex == 2) return router.push("/propertyDetails");
+              },
+              buttonText: propertyDetailsState. currentIndex == 0 || propertyDetailsState. currentIndex == 1 ? Strings.next : Strings.submit,
+            ),
           ),
         ),
       ),

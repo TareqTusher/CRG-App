@@ -1,89 +1,55 @@
 import 'package:crg_flutter_app/core/widgets/utils/common_row_info.dart';
+import 'package:crg_flutter_app/features/property_manage/providers/property_details/property_details_notifier.dart';
 import 'package:flutter/material.dart';
-import '../../../model/property_details_model.dart';
-import '../mock_data/property_details_mock_data.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-class PropertyDetailsSection extends StatefulWidget {
+class PropertyDetailsSection extends ConsumerWidget {
   const PropertyDetailsSection({super.key});
 
   @override
-  State<PropertyDetailsSection> createState() => _PropertyDetailsSectionState();
-}
+  Widget build(BuildContext context, WidgetRef ref) {
+    final propertyDetailsState = ref.watch(propertyDetailsProvider);
 
-class _PropertyDetailsSectionState extends State<PropertyDetailsSection> {
-  PropertyDetails? propertyDetails;
-  @override
-  void initState() {
-    super.initState();
-    loadData();
-  }
-
-  Future<void> loadData() async {
-    final data = await DataClass().fetchMockUser();
-    setState(() {
-      propertyDetails = data;
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(16),
       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(10)),
       child: Column(
         children: [
-          CommonRowInfo(label: "Property ID", value: propertyDetails?.propertyId.toString() ?? "N/A"),
+          CommonRowInfo(label: "Property ID", value: propertyDetailsState.propertyDetails?.propertyId.toString() ?? "N/A"),
           SizedBox(height: 12),
-          CommonRowInfo(label: "Status", value: propertyDetails?.status.toString() ?? "N/A"),
-
+          CommonRowInfo(label: "Status", value: propertyDetailsState.propertyDetails?.status.toString() ?? "N/A"),
           SizedBox(height: 12),
-          CommonRowInfo(label: "Location", value: propertyDetails?.location ?? "N/A"),
-
+          CommonRowInfo(label: "Location", value: propertyDetailsState.propertyDetails?.location ?? "N/A"),
           SizedBox(height: 12),
-          CommonRowInfo(label: "Property Type", value: propertyDetails?.propertyType ?? "N/A"),
-
+          CommonRowInfo(label: "Property Type", value: propertyDetailsState.propertyDetails?.propertyType ?? "N/A"),
           SizedBox(height: 12),
-          CommonRowInfo(label: "Rental Rate", value: propertyDetails?.rentalRate.toString() ?? "N/A"),
-
+          CommonRowInfo(label: "Rental Rate", value: propertyDetailsState.propertyDetails?.rentalRate.toString() ?? "N/A"),
           SizedBox(height: 12),
-          CommonRowInfo(label: "Rental Deposit Amount", value: propertyDetails?.rentalDepositAmount.toString() ?? "N/A"),
-
+          CommonRowInfo(label: "Rental Deposit Amount", value: propertyDetailsState.propertyDetails?.rentalDepositAmount.toString() ?? "N/A"),
           SizedBox(height: 12),
-          CommonRowInfo(label: "Late Fee Amount", value: propertyDetails?.lateFeeAmount.toString() ?? "N/A"),
-
+          CommonRowInfo(label: "Late Fee Amount", value: propertyDetailsState.propertyDetails?.lateFeeAmount.toString() ?? "N/A"),
           SizedBox(height: 12),
-          CommonRowInfo(label: "Property Build:", value: propertyDetails?.propertyBuild.toString() ?? "N/A"),
-
+          CommonRowInfo(label: "Property Build:", value: propertyDetailsState.propertyDetails?.propertyBuild.toString() ?? "N/A"),
           SizedBox(height: 12),
-          CommonRowInfo(label: "Property Type:", value: propertyDetails?.propertyType.toString() ?? "N/A"),
-
+          CommonRowInfo(label: "Property Type:", value: propertyDetailsState.propertyDetails?.propertyType.toString() ?? "N/A"),
           SizedBox(height: 12),
-
-          CommonRowInfo(label: "Property Style:", value: propertyDetails?.propertyStyle.toString() ?? "N/A"),
-
+          CommonRowInfo(label: "Property Style:", value: propertyDetailsState.propertyDetails?.propertyStyle.toString() ?? "N/A"),
           SizedBox(height: 12),
-          CommonRowInfo(label: "Area:", value: propertyDetails?.area.toString() ?? "N/A"),
-
+          CommonRowInfo(label: "Area:", value: propertyDetailsState.propertyDetails?.area.toString() ?? "N/A"),
           SizedBox(height: 12),
-          CommonRowInfo(label: "Beds:", value: propertyDetails?.beds.toString() ?? "N/A"),
-
+          CommonRowInfo(label: "Beds:", value: propertyDetailsState.propertyDetails?.beds.toString() ?? "N/A"),
           SizedBox(height: 12),
-          CommonRowInfo(label: "Baths:", value: propertyDetails?.baths.toString() ?? "N/A"),
-
+          CommonRowInfo(label: "Baths:", value: propertyDetailsState.propertyDetails?.baths.toString() ?? "N/A"),
           SizedBox(height: 12),
-          CommonRowInfo(label: "Parking Facility:", value: propertyDetails?.parkingFacility.toString() ?? "N/A"),
-
+          CommonRowInfo(label: "Parking Facility:", value: propertyDetailsState.propertyDetails?.parkingFacility.toString() ?? "N/A"),
           SizedBox(height: 12),
-          CommonRowInfo(label: "Late Fee Amount:", value: propertyDetails?.lateFeeAmount.toString() ?? "N/A"),
-
+          CommonRowInfo(label: "Late Fee Amount:", value: propertyDetailsState.propertyDetails?.lateFeeAmount.toString() ?? "N/A"),
           SizedBox(height: 12),
-          CommonRowInfo(label: "Heating/Air Conditions:", value: propertyDetails?.heatingAirCondition.toString() ?? "N/A"),
-
+          CommonRowInfo(label: "Heating/Air Conditions:", value: propertyDetailsState.propertyDetails?.heatingAirCondition.toString() ?? "N/A"),
           SizedBox(height: 12),
-          CommonRowInfo(label: "Pets Allowed:", value: propertyDetails?.petsAllowed.toString() ?? "N/A"),
-
+          CommonRowInfo(label: "Pets Allowed:", value: propertyDetailsState.propertyDetails?.petsAllowed.toString() ?? "N/A"),
           SizedBox(height: 12),
-          CommonRowInfo(label: "Currently Leased:", value: propertyDetails?.currentlyLeased.toString() ?? "N/A"),
+          CommonRowInfo(label: "Currently Leased:", value: propertyDetailsState.propertyDetails?.currentlyLeased.toString() ?? "N/A"),
         ],
       ),
     );
