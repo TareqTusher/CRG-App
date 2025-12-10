@@ -35,6 +35,7 @@ class _PropertyManagePageState extends State<PropertyManagePage> {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
+      top: false,
       child: Scaffold(
         backgroundColor: AppColors.grey2Color,
         appBar: PreferredSize(

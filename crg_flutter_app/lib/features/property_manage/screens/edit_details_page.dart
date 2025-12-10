@@ -100,17 +100,15 @@ class _PropertyEditDetailsPageState extends State<PropertyEditDetailsPage> {
             ),
           ),
         ),
-        bottomSheet: Padding(
-          padding: const EdgeInsets.only(bottom: 20.0),
+
+        bottomNavigationBar: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 20.0, horizontal: 20),
           child: SizedBox(
-            height: 48,
             width: 190,
-            child: CustomElevatedButton(onPressed: () {}, buttonText: Strings.next),
+            child: CustomElevatedButton(buttonHeight: 48, buttonWidth: 190, onPressed: () {}, buttonText: Strings.next),
           ),
         ),
       ),
     );
   }
-
-
 }
