@@ -10,12 +10,13 @@ class CustomAppBar extends StatelessWidget {
     super.key,
     this.title,
     this.action,
-    required this.onBack,
+    this.onBack,
     this.isCenterTitle,
 
     this.leadingWidget,
     this.iconData,
     this.backgroundColor = AppColors.grey2Color,
+    this.leftBackButton,
   });
 
   final dynamic title;
@@ -25,6 +26,7 @@ class CustomAppBar extends StatelessWidget {
   final bool? isCenterTitle;
   final IconData? iconData;
   final Color? backgroundColor;
+  final VoidCallback? leftBackButton;
 
   @override
   Widget build(BuildContext context) {
@@ -41,7 +43,7 @@ class CustomAppBar extends StatelessWidget {
                   child: CustomRoundedButton(
                     buttonColor: AppColors.mainBlackColor,
                     widget: IconButton(
-                      onPressed: onBack,
+                      onPressed: leftBackButton,
                       icon: Icon(CRGIcon1.leftArrow, size: 20, color: AppColors.mainBlackColor),
                     ),
                   ),

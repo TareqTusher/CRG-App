@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/core/constants/app_route_cons.dart';
 import 'package:crg_flutter_app/core/constants/router.dart';
 import 'package:crg_flutter_app/core/theme/colors.dart';
 import 'package:crg_flutter_app/core/constants/strings.dart';
@@ -6,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
-  const CustomBottomNavBar({super.key, this.selectedIndex = 0});
+  const CustomBottomNavBar({super.key,required this.selectedIndex});
 
   final int selectedIndex;
 
@@ -39,12 +40,11 @@ class CustomBottomNavBar extends StatelessWidget {
                 img: item.icon,
                 onPressed: () async {
                   if (index == 0) {
-                    // router.go performs navigation itself (returns void), so call it directly
-                    router.go("/homePage");
+                    router.go(Routes.homePage);
                   } else if (index == 1) {
                     router.go("/homePage");
                   } else if (index == 2) {
-                    router.go("/homePage");
+                    router.go(Routes.applicationManage);
                   } else if (index == 3) {
                     router.go("/homePage");
                   } else {

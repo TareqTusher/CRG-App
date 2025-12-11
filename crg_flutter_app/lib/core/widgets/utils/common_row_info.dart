@@ -1,6 +1,6 @@
 import 'package:crg_flutter_app/core/theme/colors.dart';
 import 'package:crg_flutter_app/core/theme/styles.dart';
-import 'package:crg_flutter_app/model/property_details_model.dart';
+import 'package:crg_flutter_app/model/property_manage/property_details_model.dart';
 import 'package:flutter/material.dart';
 
 class CommonRowInfo extends StatelessWidget {

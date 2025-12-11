@@ -15,12 +15,13 @@ class CustomContainer extends StatelessWidget {
     this.icons,
     required this.images,
     required this.onTap,
+    this.arrowIcon,
   });
 
   final String title;
   final String? status;
   final String? subTitle;
-  final IconData? icons;
+  final IconData? icons, arrowIcon;
   final String images;
   final double height;
   final Color color;
@@ -58,7 +59,7 @@ class CustomContainer extends StatelessWidget {
                         ),
                       ),
 
-                      if (icons != null) Positioned(right: -2, top: -2, child: Icon(icons, size: 14, color: AppColors.primaryColor)),
+                      if (icons != null) Positioned(right: -6, top: 1, child: Icon(icons, size: 8, color: AppColors.primaryColor)),
                     ],
                   ),
 
@@ -66,15 +67,24 @@ class CustomContainer extends StatelessWidget {
 
                   SizedBox(
                     width: status != null ? 170 : 190,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(title, style: Styles().smallBodyTextMedium(AppColors.mainBlackColor), overflow: TextOverflow.ellipsis),
-                        Constants.h4sizedBox,
-                        Text(subTitle ?? "", style: Styles().caption1TextRegular(AppColors.mainBlackColor), overflow: TextOverflow.ellipsis),
-                      ],
-                    ),
+                    child: subTitle != null
+                        ? Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(title, style: Styles().smallBodyTextMedium(AppColors.mainBlackColor), overflow: TextOverflow.ellipsis),
+                              Constants.h4sizedBox,
+                              Text(subTitle ?? "", style: Styles().caption1TextRegular(AppColors.mainBlackColor), overflow: TextOverflow.ellipsis),
+                            ],
+                          )
+                        : Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text(title, style: Styles().smallBodyTextMedium(AppColors.mainBlackColor), overflow: TextOverflow.ellipsis),
+
+                              Icon(arrowIcon ?? null, size: 20, color: AppColors.grey1Color),
+                            ],
+                          ),
                   ),
                 ],
               ),

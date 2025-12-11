@@ -1,5 +1,4 @@
 import 'package:crg_flutter_app/core/theme/colors.dart';
-import 'package:crg_flutter_app/core/theme/styles.dart';
 import 'package:flutter/material.dart';
 
 class CustomElevatedButton extends StatelessWidget {
@@ -12,14 +11,17 @@ class CustomElevatedButton extends StatelessWidget {
     this.buttonText,
     this.radius = 10,
     this.fontSize,
+    this.borderColor = AppColors.primaryColor,
+    this.buttonTextColor = AppColors.whiteColor,
   });
 
   final double? buttonHeight, buttonWidth;
   final Function()? onPressed;
-  final Color? buttonColor;
+  final Color buttonColor, borderColor;
   final dynamic buttonText;
   final double? radius;
   final double? fontSize;
+  final Color buttonTextColor;
 
   @override
   Widget build(BuildContext context) {
@@ -29,14 +31,17 @@ class CustomElevatedButton extends StatelessWidget {
       child: Container(
         height: buttonHeight,
         width: buttonWidth,
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(radius!)),
+        decoration: BoxDecoration(
+          border: Border.all(color: borderColor),
+          borderRadius: BorderRadius.circular(radius!),
+        ),
         child: InkWell(
           onTap: onPressed,
           borderRadius: BorderRadius.all(Radius.circular(radius!)),
           child: Center(
             child: Text(
               buttonText ?? "Button",
-              style: Styles().largeBodyTextMedium(AppColors.whiteColor).copyWith(fontSize: fontSize, fontWeight: FontWeight.w600),
+              style: TextStyle(color: buttonTextColor, fontWeight: FontWeight.w500, fontSize: 16),
             ),
           ),
         ),

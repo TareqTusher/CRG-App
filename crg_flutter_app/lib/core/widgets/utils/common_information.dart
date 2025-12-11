@@ -1,85 +1,15 @@
+import 'package:crg_flutter_app/core/constants/constants.dart';
 import 'package:crg_flutter_app/core/theme/colors.dart';
 import 'package:crg_flutter_app/core/theme/styles.dart';
 import 'package:flutter/material.dart';
 
 class CommonInformation extends StatefulWidget {
-  const CommonInformation({
-    super.key,
-    required this.title,
-    this.qCity,
-    this.aCity,
-    this.qAddressOrEmployee,
-    this.aAddressOrEmployee,
-    this.qPosition,
-    this.aPosition,
-    this.qState,
-    this.aState,
-    this.qZip,
-    this.aZip,
-    this.qLandlord,
-    this.aLandlord,
-    this.qLandlordPhn,
-    this.aLandlordPhn,
-    this.qLandlordCity,
-    this.aLandlordCity,
-    this.qLandlordState,
-    this.aLandlordState,
-    this.qLandlordZip,
-    this.aLandlordZip,
-    this.qVocating,
-    this.aVocating,
-    this.qHaveVocate,
-    this.aHaveVocate,
-    this.qLegalNotice,
-    this.aLegalNotice,
-    this.qCurrentResidence,
-    this.aCurrentResidence,
-    this.qMoveData,
-    this.aMoveData,
-    this.qMoveOutData,
-    this.aMoveOutData,
-    this.qMonthlyDate,
-    this.aMonthlyDate,
-    this.qSupervisorName,
-    this.aSupervisorName,
-  });
+  const CommonInformation({super.key, required this.title, this.list1, this.subtitle, this.description});
+
   final String title;
-  final String? qAddressOrEmployee;
-  final String? aAddressOrEmployee;
-  final String? qCity;
-  final String? aCity;
-  final String? qPosition;
-  final String? aPosition;
-  final String? qState;
-  final String? aState;
-  final String? qZip;
-  final String? aZip;
-  final String? qLandlord;
-  final String? aLandlord;
-  final String? qLandlordPhn;
-  final String? aLandlordPhn;
-  final String? qLandlordCity;
-  final String? aLandlordCity;
-  final String? qLandlordState;
-  final String? aLandlordState;
-  final String? qLandlordZip;
-  final String? aLandlordZip;
-  final String? qVocating;
-  final String? aVocating;
-  final String? qHaveVocate;
-  final String? aHaveVocate;
-  final String? qLegalNotice;
-  final String? aLegalNotice;
-  final String? qCurrentResidence;
-  final String? aCurrentResidence;
-  final String? qMoveData;
-  final String? aMoveData;
-  final String? qMoveOutData;
-  final String? aMoveOutData;
-  final String? qMonthlyDate;
-  final String? aMonthlyDate;
-  final String? qSupervisorName;
-  final String? aSupervisorName;
+  final String? description;
+  final String? subtitle;
+  final List<Widget>? list1;
 
   @override
   State<CommonInformation> createState() => _CommonInformationState();
@@ -104,21 +34,21 @@ class _CommonInformationState extends State<CommonInformation> {
             ),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12.0),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text(widget.title, style: Styles().smallBodyTextSemibold(AppColors.mainBlackColor)),
-                  InkWell(
-                    onTap: () {
-                      setState(() {});
-                      isExpanded = !isExpanded;
-                    },
-
-                    child: isExpanded
+              child: InkWell(
+                onTap: () {
+                  setState(() {
+                    isExpanded = !isExpanded;
+                  });
+                },
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(widget.title, style: Styles().smallBodyTextSemibold(AppColors.mainBlackColor)),
+                    isExpanded
                         ? Icon(Icons.expand_more, size: 22, color: AppColors.grey1Color)
                         : Icon(Icons.expand_less, size: 22, color: AppColors.grey1Color),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -134,40 +64,29 @@ class _CommonInformationState extends State<CommonInformation> {
                     borderRadius: BorderRadius.only(bottomLeft: Radius.circular(10), bottomRight: Radius.circular(10)),
                   ),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 4),
-                    child: Column(
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          
-                           children: [
-                          
-                          Text(widget.qMoveData ?? ""), Text(widget.aMoveData ?? ""),
-                          
-                          
-                          ]),
+                    padding: EdgeInsets.all(12),
+                    child: widget.list1 != null
+                        ? Column(children: widget.list1!)
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(widget.subtitle!, style: Styles().smallBodyTextRegular(AppColors.mainBlackColor)),
 
-                           Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          
-                           children: [
-                          
-                          Text(widget.qMoveData ?? ""), Text(widget.aMoveData ?? ""),
-                          
-                          
-                          ]),
-                           Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          
-                           children: [
-                          
-                          Text(widget.qMoveData ?? ""), Text(widget.aMoveData ?? ""),
-                          
-                          
-                          ]),
-                          
-                      ],
-                    ),
+                              Constants.h8sizedBox,
+                              Container(
+                                //: EdgeInsets.all(12),
+                                width: double.infinity,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(color: AppColors.grey3Color),
+                                ),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(12.0),
+                                  child: Text(widget.description!, style: Styles().caption1TextRegular(AppColors.grey1Color).copyWith(height: 1.4)),
+                                ),
+                              ),
+                            ],
+                          ),
                   ),
                 ),
               )
