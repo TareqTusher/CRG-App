@@ -35,7 +35,7 @@ class PropertyDetailsPage extends StatelessWidget {
             backgroundColor: AppColors.grey2Color,
             title: Strings.details,
             onBack: () {
-             router.push(Routes.propertyManage);
+              router.push(Routes.propertyManage);
             },
             action: [
               IconButton(
@@ -55,16 +55,22 @@ class PropertyDetailsPage extends StatelessWidget {
                 elevation: 2,
                 enabled: true,
                 iconSize: 20,
-                itemBuilder: (context) => [
-                  PopupMenuItem(child: PopUpMenuItems(text: Strings.rentPaymentHistory)),
+                itemBuilder: (context) => <PopupMenuEntry<int>>[
+                  PopupMenuItem<int>(value: 0, child: PopUpMenuItems(text: Strings.rentPaymentHistory)),
+                  PopupMenuDivider(),
 
-                  PopupMenuItem(child: PopUpMenuItems(text: Strings.leaseHistory)),
-                  PopupMenuItem(child: PopUpMenuItems(text: Strings.applicationHistory)),
-                  PopupMenuItem(
+                  PopupMenuItem<int>(value: 1, child: PopUpMenuItems(text: Strings.leaseHistory)),
+                  PopupMenuDivider(),
+
+                  PopupMenuItem<int>(value: 2, child: PopUpMenuItems(text: Strings.applicationHistory)),
+                  PopupMenuDivider(),
+
+                  PopupMenuItem<int>(
+                    value: 3,
                     onTap: () => router.push(Routes.serviceRequestPage),
                     child: PopUpMenuItems(text: Strings.serviceHistory),
                   ),
-                  PopupMenuItem(child: PopUpMenuItems(text: Strings.notificationHistory)),
+                  PopupMenuItem<int>(value: 4, child: PopUpMenuItems(text: Strings.notificationHistory)),
                 ],
               ),
             ],

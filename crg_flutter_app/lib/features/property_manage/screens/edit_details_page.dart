@@ -32,7 +32,7 @@ class PropertyEditDetailsPage extends ConsumerWidget {
           child: CustomAppBar(
             backgroundColor: AppColors.grey2Color,
             onBack: () {
-             router.push(Routes.propertyDetails);
+              router.push(Routes.propertyDetails);
             },
             title: Strings.editDetails,
           ),
@@ -49,12 +49,14 @@ class PropertyEditDetailsPage extends ConsumerWidget {
                     BreadCrumbItem(
                       content: Text(
                         'Property',
-                        style: TextStyle(color: AppColors.primaryColor, fontSize: 16, fontWeight: propertyDetailsState. currentIndex == 0 ? FontWeight.w600 : FontWeight.w400),
+                        style: TextStyle(
+                          color: AppColors.primaryColor,
+                          fontSize: 16,
+                          fontWeight: propertyDetailsState.currentIndex == 0 ? FontWeight.w600 : FontWeight.w400,
+                        ),
                       ),
                       onTap: () {
-                        // setState(() {
-                        //   currentIndex = 0;
-                        // });
+                    
                         propertyDetailsNotifier.setIndex(0);
                       },
                     ),
@@ -62,39 +64,45 @@ class PropertyEditDetailsPage extends ConsumerWidget {
                       content: Text(
                         'Rental',
                         style: TextStyle(
-                          color: propertyDetailsState. currentIndex == 1 || propertyDetailsState. currentIndex == 2 ? AppColors.primaryColor : AppColors.grey1Color,
+                          color: propertyDetailsState.currentIndex == 1 || propertyDetailsState.currentIndex == 2
+                              ? AppColors.primaryColor
+                              : AppColors.grey1Color,
                           fontSize: 16,
-                          fontWeight: propertyDetailsState. currentIndex == 1 ? FontWeight.w600 : FontWeight.w400,
+                          fontWeight: propertyDetailsState.currentIndex == 1 ? FontWeight.w600 : FontWeight.w400,
                         ),
                       ),
                       onTap: () {
-                       propertyDetailsNotifier.setIndex(1);
+                        propertyDetailsNotifier.setIndex(1);
                       },
                     ),
                     BreadCrumbItem(
                       content: Text(
                         'Upload Image',
                         style: TextStyle(
-                          color: propertyDetailsState. currentIndex == 2 ? AppColors.primaryColor : AppColors.grey1Color,
+                          color: propertyDetailsState.currentIndex == 2 ? AppColors.primaryColor : AppColors.grey1Color,
                           fontSize: 16,
-                          fontWeight: propertyDetailsState. currentIndex == 2 ? FontWeight.w600 : FontWeight.w400,
+                          fontWeight: propertyDetailsState.currentIndex == 2 ? FontWeight.w600 : FontWeight.w400,
                         ),
                       ),
                       onTap: () {
-                       propertyDetailsNotifier.setIndex(2);
+                        propertyDetailsNotifier.setIndex(2);
                       },
                     ),
                   ],
                   divider: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 8),
-                    child: Icon(Icons.chevron_right, size: 20, color: propertyDetailsState. currentIndex == 1 || propertyDetailsState. currentIndex == 2 ? AppColors.primaryColor : AppColors.grey1Color),
+                    child: Icon(
+                      Icons.chevron_right,
+                      size: 20,
+                      color: propertyDetailsState.currentIndex == 1 || propertyDetailsState.currentIndex == 2 ? AppColors.primaryColor : AppColors.grey1Color,
+                    ),
                   ),
                 ),
                 Constants.h30sizedBox,
 
-                if (propertyDetailsState. currentIndex == 0) PropertyWidget(),
-                if (propertyDetailsState. currentIndex == 1) RentalWidget(),
-                if (propertyDetailsState. currentIndex == 2) UploadImageWidget(),
+                if (propertyDetailsState.currentIndex == 0) PropertyWidget(),
+                if (propertyDetailsState.currentIndex == 1) RentalWidget(),
+                if (propertyDetailsState.currentIndex == 2) UploadImageWidget(),
               ],
             ),
           ),
@@ -108,9 +116,9 @@ class PropertyEditDetailsPage extends ConsumerWidget {
               buttonHeight: 48,
               buttonWidth: 190,
               onPressed: () {
-                if ( propertyDetailsState. currentIndex == 2) return router.push(Routes.propertyDetails);
+                if (propertyDetailsState.currentIndex == 2) return router.push(Routes.propertyDetails);
               },
-              buttonText: propertyDetailsState. currentIndex == 0 || propertyDetailsState. currentIndex == 1 ? Strings.next : Strings.submit,
+              buttonText: propertyDetailsState.currentIndex == 0 || propertyDetailsState.currentIndex == 1 ? Strings.next : Strings.submit,
             ),
           ),
         ),

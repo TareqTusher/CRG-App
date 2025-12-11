@@ -23,7 +23,6 @@ class EditServiceDetailsPage extends StatelessWidget {
           preferredSize: Size.fromHeight(Constants.appBarSize),
           child: CustomAppBar(
             onBack: () {
-              //router.push("/serviceRequestDetails");
               router.push(Routes.serviceRequestDetails);
             },
             title: Strings.editDetails,
@@ -38,7 +37,6 @@ class EditServiceDetailsPage extends StatelessWidget {
               children: [
                 TextFieldTitle(text: Strings.serviceRequestStatus, required: "*"),
                 Constants.h8sizedBox,
-                //CustomTextField(hintText: Strings.selectStatus, icons: CRGIcon1.expandLess, redOnly: true),
                 InputContainer(height: 56, labelText: Strings.selectStatus, icons: CRGIcon1.expandLess),
                 Constants.h16sizedBox,
                 TextFieldTitle(text: Strings.serviceNote, required: "*"),

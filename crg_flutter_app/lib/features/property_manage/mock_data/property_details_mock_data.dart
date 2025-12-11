@@ -1,4 +1,4 @@
-import 'package:crg_flutter_app/model/property_details_model.dart';
+import 'package:crg_flutter_app/model/property_manage/property_details_model.dart';
 
 const propertiesDetailsData = 
   {
