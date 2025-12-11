@@ -1,9 +1,8 @@
+import 'package:crg_flutter_app/core/constants/app_route_cons.dart';
 import 'package:crg_flutter_app/core/constants/constants.dart';
 import 'package:crg_flutter_app/core/constants/router.dart';
 import 'package:crg_flutter_app/core/constants/strings.dart';
 import 'package:crg_flutter_app/core/theme/colors.dart';
-import 'package:crg_flutter_app/core/widgets/utils/common_information.dart';
-
 import 'package:crg_flutter_app/core/widgets/utils/custom_app_bar.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_container.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_elevated_button.dart';
@@ -23,7 +22,7 @@ class ApplicationPersonalInfo extends StatelessWidget {
       child: Scaffold(
         appBar: PreferredSize(
           preferredSize: Size.fromHeight(Constants.appBarSize),
-          child: CustomAppBar(onBack: () => router.pop(), title: Strings.name),
+          child: CustomAppBar(leftBackButton: () => router.push(Routes.applicationDetails), onBack: () {}, title: Strings.name),
         ),
         body: SingleChildScrollView(
           child: Padding(

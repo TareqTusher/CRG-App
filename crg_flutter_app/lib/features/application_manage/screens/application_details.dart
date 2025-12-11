@@ -7,11 +7,13 @@ import 'package:crg_flutter_app/core/theme/styles.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_app_bar.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_container.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_elevated_button.dart';
+import 'package:crg_flutter_app/core/widgets/utils/show_dialog.dart';
 import 'package:crg_flutter_app/features/application_manage/widgets/application_information_widget.dart';
 import 'package:flutter/material.dart';
 
 class ApplicationDetails extends StatelessWidget {
-  const ApplicationDetails({super.key});
+  const ApplicationDetails({super.key, this.contentText});
+  final String? contentText;
 
   @override
   Widget build(BuildContext context) {
@@ -21,15 +23,32 @@ class ApplicationDetails extends StatelessWidget {
         appBar: PreferredSize(
           preferredSize: Size.fromHeight(Constants.appBarSize),
           child: CustomAppBar(
-            onBack: () => router.pop(),
+            onBack: () {},
+            leftBackButton: () => router.push(Routes.applicationManage),
             title: Strings.applicationDetails,
             action: [
-              Padding(
-                padding: const EdgeInsets.only(right: 8.0),
-                child: IconButton(
-                  onPressed: () {},
-                  icon: Icon(Icons.message, color: AppColors.grey1Color),
-                ),
+              IconButton(
+                onPressed: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) {
+                      return CommonAD(
+                        onClose: () => router.pop(),
+
+                        title: "Add Remarks",
+                        actions: [
+                          Center(
+                            child: Padding(
+                              padding: const EdgeInsets.only(bottom: 12.0),
+                              child: CustomElevatedButton(buttonHeight: 48, buttonWidth: 120, onPressed: () {}, buttonText: Strings.save),
+                            ),
+                          ),
+                        ],
+                      );
+                    },
+                  );
+                },
+                icon: Icon(Icons.message, color: AppColors.grey1Color),
               ),
             ],
           ),
@@ -53,7 +72,38 @@ class ApplicationDetails extends StatelessWidget {
         bottomNavigationBar: Padding(
           padding: EdgeInsets.all(20),
 
-          child: CustomElevatedButton(buttonHeight: 48, onPressed: () {}, buttonText: Strings.delete, buttonColor: AppColors.redColor),
+          child: CustomElevatedButton(
+            buttonHeight: 48,
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (context) {
+                  return CommonAD(
+                    onClose: () => router.pop(),
+                    title: "Confirmation",
+                    actions: [
+                      Center(
+                        child: Padding(
+                          padding: const EdgeInsets.only(bottom: 12.0),
+                          child: CustomElevatedButton(
+                            borderColor: AppColors.redColor,
+                            buttonHeight: 48,
+                            buttonWidth: 120,
+                            onPressed: () {},
+                            buttonText: Strings.save,
+                            buttonColor: AppColors.redColor,
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                },
+              );
+            },
+            borderColor: AppColors.redColor,
+            buttonText: Strings.delete,
+            buttonColor: AppColors.redColor,
+          ),
         ),
       ),
     );

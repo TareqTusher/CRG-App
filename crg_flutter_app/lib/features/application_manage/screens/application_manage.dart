@@ -21,7 +21,7 @@ class ApplicationManage extends ConsumerWidget {
         bottomNavigationBar: CustomBottomNavBar(selectedIndex: 2),
         appBar: PreferredSize(
           preferredSize: Size.fromHeight(Constants.appBarSize),
-          child: CustomAppBar(onBack: () => Routes.homePage, title: Strings.applicationManage),
+          child: CustomAppBar( title: Strings.applicationManage),
         ),
         body: ListView.separated(
           itemCount: applicationManageState.applicationModel?.length ?? 0,
