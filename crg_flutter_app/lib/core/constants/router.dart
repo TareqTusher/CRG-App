@@ -1,4 +1,7 @@
 import 'package:crg_flutter_app/core/constants/app_route_cons.dart';
+import 'package:crg_flutter_app/features/application_manage/screens/application_details.dart';
+import 'package:crg_flutter_app/features/application_manage/screens/application_manage.dart';
+import 'package:crg_flutter_app/features/application_manage/screens/application_personal_info.dart';
 import 'package:crg_flutter_app/features/auth/view/screens/login_page.dart';
 import 'package:crg_flutter_app/features/home/screens/home_page.dart';
 import 'package:crg_flutter_app/features/property_manage/widgets/add_property_widget.dart';
@@ -71,6 +74,26 @@ GoRouter router = GoRouter(
 
       name: AppRouteConst.editServiceDetails,
       pageBuilder: (context, state) => NoTransitionPage(child: EditServiceDetailsPage()),
+    ),
+    GoRoute(
+      path: Routes.applicationManage,
+
+      name: AppRouteConst.applicationManage,
+      pageBuilder: (context, state) => NoTransitionPage(child: ApplicationManage()),
+    ),
+
+    GoRoute(
+      path: Routes.applicationDetails,
+
+      name: AppRouteConst.applicationDetails,
+      pageBuilder: (context, state) => NoTransitionPage(child: ApplicationDetails()),
+    ),
+
+    GoRoute(
+      path: Routes.applicationPersonalInfo,
+
+      name: AppRouteConst.applicationPersonalInfo,
+      pageBuilder: (context, state) => NoTransitionPage(child: ApplicationPersonalInfo()),
     ),
   ],
 );

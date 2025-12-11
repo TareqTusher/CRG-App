@@ -10,6 +10,9 @@ class AppRouteConst {
   static const String serviceRequestListPage = "ServiceRequestListPage";
   static const String serviceRequestDetails = "serviceRequestDetails";
   static const String editServiceDetails = "editServiceDetails";
+  static const String applicationManage = "applicationManage";
+  static const String applicationDetails = "applicationDetails";
+  static const String applicationPersonalInfo = "applicationPersonalInfo";
 }
 
 class Routes {
@@ -22,5 +25,7 @@ class Routes {
   static const String serviceRequestPage = "/serviceRequestListPage";
   static const String serviceRequestDetails = "/serviceRequestDetails";
   static const String editServiceDetails = "/editServiceDetails";
-  //static const String serviceRequestDetails = "/serviceRequestDetails";
+  static const String applicationManage = "/applicationManage";
+  static const String applicationDetails = "/applicationDetails";
+  static const String applicationPersonalInfo = "/applicationPersonalInfo";
 }

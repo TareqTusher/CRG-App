@@ -56,6 +56,15 @@ class Strings {
   static const applicationHistory = "Application History";
   static const serviceHistory = "Service History";
   static const notificationHistory = "Notification History";
+  static const applicationManage = "Application Manage";
+  static const applicationDetails = "Application Details";
+  static const applicationInfo = "Application Information";
+  static const name = "Shohag Noor";
+  static const currentResidence = "Current Residence";
+  static const currentEmployee = "Current Employee Information";
+  static const action = "Action";
+  static const applicationRemarks = "Application Remarks";
+  static const save = "Save";
 
 }
 
