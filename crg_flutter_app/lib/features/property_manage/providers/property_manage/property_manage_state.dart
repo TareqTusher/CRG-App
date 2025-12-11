@@ -1,4 +1,4 @@
-import 'package:crg_flutter_app/model/property_manage_model.dart';
+import 'package:crg_flutter_app/model/property_manage/property_manage_model.dart';
 
 class PropertyState {
   final List<PropertyManageModel>? properties;

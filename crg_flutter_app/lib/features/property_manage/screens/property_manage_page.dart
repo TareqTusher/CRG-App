@@ -47,7 +47,7 @@ class PropertyManagePage extends ConsumerWidget {
             return CustomContainer(
               onTap: () => router.push(Routes.propertyDetails),
               title: property!.name.toString(),
-              subTitle: property!.address.toString(),
+              subTitle: property.address.toString(),
               status: property.status,
               images: 'assets/images/house2.jpg',
             );

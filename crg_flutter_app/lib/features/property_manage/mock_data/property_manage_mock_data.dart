@@ -1,4 +1,4 @@
-import 'package:crg_flutter_app/model/property_manage_model.dart';
+import 'package:crg_flutter_app/model/property_manage/property_manage_model.dart';
 
 const profileManageMockDataList = [
   {"id": 1, "name": "Heaven Villa Houston", "address": "20/4, Pallabi, Mirpur-12", "status": "Available", "image": "property_image_url_1"},
