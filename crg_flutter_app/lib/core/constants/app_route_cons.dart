@@ -13,6 +13,7 @@ class AppRouteConst {
   static const String applicationManage = "applicationManage";
   static const String applicationDetails = "applicationDetails";
   static const String applicationPersonalInfo = "applicationPersonalInfo";
+  static const String leaseProperty = "leaseProperty";
 }
 
 class Routes {
@@ -28,4 +29,5 @@ class Routes {
   static const String applicationManage = "/applicationManage";
   static const String applicationDetails = "/applicationDetails";
   static const String applicationPersonalInfo = "/applicationPersonalInfo";
+  static const String leaseProperty = "/leaseProperty";
 }

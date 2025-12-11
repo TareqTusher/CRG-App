@@ -59,7 +59,11 @@ class PropertyDetailsPage extends StatelessWidget {
                   PopupMenuItem<int>(value: 0, child: PopUpMenuItems(text: Strings.rentPaymentHistory)),
                   PopupMenuDivider(),
 
-                  PopupMenuItem<int>(value: 1, child: PopUpMenuItems(text: Strings.leaseHistory)),
+                  PopupMenuItem<int>(
+                    value: 1,
+                    child: PopUpMenuItems(text: Strings.leaseHistory),
+                    onTap: () => router.push(Routes.leaseProperty),
+                  ),
                   PopupMenuDivider(),
 
                   PopupMenuItem<int>(value: 2, child: PopUpMenuItems(text: Strings.applicationHistory)),

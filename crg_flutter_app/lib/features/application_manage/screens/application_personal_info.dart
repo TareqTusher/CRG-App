@@ -63,7 +63,7 @@ class ApplicationPersonalInfo extends StatelessWidget {
                 buttonText: "Reject",
                 buttonTextColor: AppColors.redColor,
               ),
-              CustomElevatedButton(buttonHeight: 48, buttonWidth: 120, onPressed: () {}, buttonText: "Reject"),
+              CustomElevatedButton(buttonHeight: 48, buttonWidth: 120, onPressed: () {}, buttonText: "Accept"),
             ],
           ),
         ),

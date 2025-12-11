@@ -65,6 +65,7 @@ class Strings {
   static const action = "Action";
   static const applicationRemarks = "Application Remarks";
   static const save = "Save";
+  static const leasedProperty = "Leased Property";
 
 }
 
