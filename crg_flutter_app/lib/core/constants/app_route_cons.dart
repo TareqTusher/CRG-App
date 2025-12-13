@@ -15,11 +15,16 @@ class AppRouteConst {
   static const String applicationPersonalInfo = "applicationPersonalInfo";
   static const String leaseProperty = "leaseProperty";
   static const String addLeaseProperty = "addLeaseProperty";
-   static const String leasedDetails = "leasedDetails";
-   static const String rentList = "rentList";
-   static const String rentDetailst = "rentDetails";
-   static const String editRentdetails = "editRentdetails";
-     static const String addNewPayment = "addNewPayment";
+  static const String leasedDetails = "leasedDetails";
+  static const String rentList = "rentList";
+  static const String rentDetailst = "rentDetails";
+  static const String editRentDetails = "editRentdetails";
+  static const String addNewPayment = "addNewPayment";
+  static const String rentMangeList = "rentManageList";
+  static const String rentMangeDetails = "rentManageDetails";
+  static const String rentDetails = "rentDetailsManage";
+  static const String rentEdiDetails = "rentEditDetails";
+  static const String rentAddNewPayment = "rentAddNewPayment";
 }
 
 class Routes {
@@ -42,4 +47,9 @@ class Routes {
   static const String rentDetailst = "/rentDetails";
   static const String editRentdetails = "/editRentdetails";
   static const String addNewPayment = "/addNewPayment";
+  static const String rentMangeList = "/rentManageList";
+  static const String rentMangeDetails = "/rentManageDetails";
+  static const String rentDetails = "/rentDetailsManage";
+   static const String rentEdiDetails = "/rentEditDetails";
+  static const String rentAddNewPayment = "/rentAddNewPayment";
 }

@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 
 class CustomBottomNavBar extends StatelessWidget {
-  const CustomBottomNavBar({super.key,required this.selectedIndex});
+  const CustomBottomNavBar({super.key, required this.selectedIndex});
 
   final int selectedIndex;
 
@@ -42,7 +42,7 @@ class CustomBottomNavBar extends StatelessWidget {
                   if (index == 0) {
                     router.go(Routes.homePage);
                   } else if (index == 1) {
-                    router.go("/homePage");
+                    router.go(Routes.rentMangeList);
                   } else if (index == 2) {
                     router.go(Routes.applicationManage);
                   } else if (index == 3) {

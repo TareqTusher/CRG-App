@@ -15,6 +15,11 @@ import 'package:crg_flutter_app/features/property_manage/widgets/add_property_wi
 import 'package:crg_flutter_app/features/property_manage/screens/edit_details_page.dart';
 import 'package:crg_flutter_app/features/property_manage/screens/property_details_page.dart';
 import 'package:crg_flutter_app/features/property_manage/screens/property_manage_page.dart';
+import 'package:crg_flutter_app/features/rent_manage/screen/rent_manage_details.dart';
+import 'package:crg_flutter_app/features/rent_manage/screen/rent_edit_details_page.dart';
+import 'package:crg_flutter_app/features/rent_manage/screen/rent_add_new_payment.dart';
+import 'package:crg_flutter_app/features/rent_manage/screen/rent_details_page.dart';
+import 'package:crg_flutter_app/features/rent_manage/screen/rent_list_page.dart';
 import 'package:crg_flutter_app/features/service_request/screens/edit_service_details_page.dart';
 import 'package:crg_flutter_app/features/service_request/screens/service_request_details_page.dart';
 import 'package:crg_flutter_app/features/service_request/screens/service_request_list_page.dart';
@@ -110,13 +115,13 @@ GoRouter router = GoRouter(
       pageBuilder: (context, state) => NoTransitionPage(child: LeasedPropertyPage()),
     ),
 
-     GoRoute(
+    GoRoute(
       path: Routes.addLeaseProperty,
 
       name: AppRouteConst.addLeaseProperty,
       pageBuilder: (context, state) => NoTransitionPage(child: AddLeasedAgreementPage()),
     ),
-     GoRoute(
+    GoRoute(
       path: Routes.leasedDetails,
 
       name: AppRouteConst.leasedDetails,
@@ -139,14 +144,46 @@ GoRouter router = GoRouter(
     GoRoute(
       path: Routes.editRentdetails,
 
-      name: AppRouteConst.editRentdetails,
+      name: AppRouteConst.editRentDetails,
       pageBuilder: (context, state) => NoTransitionPage(child: RentEditDetailsPage()),
     ),
-     GoRoute(
+    GoRoute(
       path: Routes.addNewPayment,
 
       name: AppRouteConst.addNewPayment,
       pageBuilder: (context, state) => NoTransitionPage(child: AddNewPayment()),
+    ),
+
+    GoRoute(
+      path: Routes.rentMangeList,
+
+      name: AppRouteConst.rentMangeList,
+      pageBuilder: (context, state) => NoTransitionPage(child: RentManageListPage()),
+    ),
+
+    GoRoute(
+      path: Routes.rentMangeDetails,
+
+      name: AppRouteConst.rentMangeDetails,
+      pageBuilder: (context, state) => NoTransitionPage(child: RentManageDetailsPage()),
+    ),
+    GoRoute(
+      path: Routes.rentDetails,
+
+      name: AppRouteConst.rentDetails,
+      pageBuilder: (context, state) => NoTransitionPage(child: RentDetailsManageDetailsPage()),
+    ),
+    GoRoute(
+      path: Routes.rentEdiDetails,
+
+      name: AppRouteConst.rentEdiDetails,
+      pageBuilder: (context, state) => NoTransitionPage(child: RentManageEditDetailsPage()),
+    ),
+    GoRoute(
+      path: Routes.rentAddNewPayment,
+
+      name: AppRouteConst.rentAddNewPayment,
+      pageBuilder: (context, state) => NoTransitionPage(child: RentAddNewPaymentPage()),
     ),
   ],
 );
