@@ -11,7 +11,7 @@ class UploadImageNotifier extends StateNotifier<UploadImageState> {
   final int maxSetImage = 5;
 
   Future<void> pickImages() async {
-    final List<XFile>? images = await _picker.pickMultiImage();
+    final List<XFile> images = await _picker.pickMultiImage();
 
     if (images == null) return;
 

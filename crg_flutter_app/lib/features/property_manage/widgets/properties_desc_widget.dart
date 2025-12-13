@@ -1,3 +1,4 @@
+import 'package:crg_flutter_app/core/constants/constants.dart';
 import 'package:crg_flutter_app/core/theme/colors.dart';
 import 'package:crg_flutter_app/core/theme/styles.dart';
 import 'package:crg_flutter_app/core/constants/strings.dart';
@@ -11,7 +12,8 @@ class PropertiesDescriptionSection extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(Strings.propertyDesc, style: Styles().largeBodyTextMedium(AppColors.mainBlackColor)),
+        Text(Strings.paymentNote, style: Styles().largeBodyTextMedium(AppColors.mainBlackColor)),
+        Constants.h8sizedBox,
         Container(
           padding: EdgeInsets.all(16),
           height: 158,

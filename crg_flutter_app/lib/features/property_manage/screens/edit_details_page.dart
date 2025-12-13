@@ -15,7 +15,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 // ignore: must_be_immutable
 class PropertyEditDetailsPage extends ConsumerWidget {
-  PropertyEditDetailsPage({Key? key}) : super(key: key);
+  PropertyEditDetailsPage({super.key});
 
   int currentIndex = 0;
 
