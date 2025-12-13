@@ -15,7 +15,6 @@ class LeasedPropertyPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context,WidgetRef ref) {
-    final leasedPropertyNotifier=ref.read(leaseManageProvider.notifier);
     final leasedPropertyState=ref.watch(leaseManageProvider);
     return SafeArea(
       child: Scaffold(
@@ -26,7 +25,10 @@ class LeasedPropertyPage extends ConsumerWidget {
             title: Strings.leasedProperty,
             action: [
               IconButton(
-                onPressed: () {},
+                onPressed: () {
+
+                  router.push(Routes.addLeaseProperty);
+                },
                 icon: Icon(CRGIcon1.add, size: 20, color: AppColors.grey1Color),
               ),
             ],
@@ -39,7 +41,7 @@ class LeasedPropertyPage extends ConsumerWidget {
           itemBuilder: (context, index) {
             final leased = leasedPropertyState.leasedPropertyModel?[index];
             return CustomContainer(
-              onTap: () => router.push(Routes.propertyDetails),
+              onTap: () => router.push(Routes.leasedDetails),
               title: leased!.propertyName.toString(),
               subTitle: leased.tenantName.toString(),
               //status: leased.status,
