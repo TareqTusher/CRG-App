@@ -82,7 +82,7 @@ class CustomContainer extends StatelessWidget {
                             children: [
                               Text(title, style: Styles().smallBodyTextMedium(AppColors.mainBlackColor), overflow: TextOverflow.ellipsis),
 
-                              Icon(arrowIcon ?? null, size: 20, color: AppColors.grey1Color),
+                              Icon(arrowIcon, size: 20, color: AppColors.grey1Color),
                             ],
                           ),
                   ),

@@ -1,4 +1,3 @@
-import 'package:crg_flutter_app/core/constants/strings.dart';
 import 'package:crg_flutter_app/core/theme/colors.dart';
 import 'package:crg_flutter_app/core/theme/styles.dart';
 import 'package:flutter/material.dart';

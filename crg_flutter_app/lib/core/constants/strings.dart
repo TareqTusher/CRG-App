@@ -66,6 +66,15 @@ class Strings {
   static const applicationRemarks = "Application Remarks";
   static const save = "Save";
   static const leasedProperty = "Leased Property";
+static const addLeasedAgreement = "Add Leased Agreement";
+static const add = "Add";
+static const leaseAgreementInfo = "Lease Agreement Info";
+static const paymentNote = "Payment Note";
+static const rentList = "Rent List";
+static const rentDetails = "Rent Details";
+static const saveChange = "Save Chnage";
+static const addNewPayment = "Add New Payment";
+
 
 }
 

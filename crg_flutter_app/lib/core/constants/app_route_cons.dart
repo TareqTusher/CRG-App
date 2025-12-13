@@ -14,6 +14,12 @@ class AppRouteConst {
   static const String applicationDetails = "applicationDetails";
   static const String applicationPersonalInfo = "applicationPersonalInfo";
   static const String leaseProperty = "leaseProperty";
+  static const String addLeaseProperty = "addLeaseProperty";
+   static const String leasedDetails = "leasedDetails";
+   static const String rentList = "rentList";
+   static const String rentDetailst = "rentDetails";
+   static const String editRentdetails = "editRentdetails";
+     static const String addNewPayment = "addNewPayment";
 }
 
 class Routes {
@@ -30,4 +36,10 @@ class Routes {
   static const String applicationDetails = "/applicationDetails";
   static const String applicationPersonalInfo = "/applicationPersonalInfo";
   static const String leaseProperty = "/leaseProperty";
+  static const String addLeaseProperty = "/addLeaseProperty";
+  static const String leasedDetails = "/leasedDetails";
+  static const String rentList = "/rentList";
+  static const String rentDetailst = "/rentDetails";
+  static const String editRentdetails = "/editRentdetails";
+  static const String addNewPayment = "/addNewPayment";
 }

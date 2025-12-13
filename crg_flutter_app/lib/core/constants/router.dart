@@ -4,7 +4,13 @@ import 'package:crg_flutter_app/features/application_manage/screens/application_
 import 'package:crg_flutter_app/features/application_manage/screens/application_personal_info.dart';
 import 'package:crg_flutter_app/features/auth/view/screens/login_page.dart';
 import 'package:crg_flutter_app/features/home/screens/home_page.dart';
+import 'package:crg_flutter_app/features/lease_manage/screens/add_leased_agreement.dart';
+import 'package:crg_flutter_app/features/lease_manage/screens/add_new_payment.dart';
+import 'package:crg_flutter_app/features/lease_manage/screens/edit_details_page.dart';
+import 'package:crg_flutter_app/features/lease_manage/screens/leased-details.dart';
 import 'package:crg_flutter_app/features/lease_manage/screens/leased_property.dart';
+import 'package:crg_flutter_app/features/lease_manage/screens/rent_details.dart';
+import 'package:crg_flutter_app/features/lease_manage/screens/rent_list.dart';
 import 'package:crg_flutter_app/features/property_manage/widgets/add_property_widget.dart';
 import 'package:crg_flutter_app/features/property_manage/screens/edit_details_page.dart';
 import 'package:crg_flutter_app/features/property_manage/screens/property_details_page.dart';
@@ -102,6 +108,45 @@ GoRouter router = GoRouter(
 
       name: AppRouteConst.leaseProperty,
       pageBuilder: (context, state) => NoTransitionPage(child: LeasedPropertyPage()),
+    ),
+
+     GoRoute(
+      path: Routes.addLeaseProperty,
+
+      name: AppRouteConst.addLeaseProperty,
+      pageBuilder: (context, state) => NoTransitionPage(child: AddLeasedAgreementPage()),
+    ),
+     GoRoute(
+      path: Routes.leasedDetails,
+
+      name: AppRouteConst.leasedDetails,
+      pageBuilder: (context, state) => NoTransitionPage(child: LeasedDetailsPage()),
+    ),
+
+    GoRoute(
+      path: Routes.rentList,
+
+      name: AppRouteConst.rentList,
+      pageBuilder: (context, state) => NoTransitionPage(child: RentListPage()),
+    ),
+    GoRoute(
+      path: Routes.rentDetailst,
+
+      name: AppRouteConst.rentDetailst,
+      pageBuilder: (context, state) => NoTransitionPage(child: RentDetailsPage()),
+    ),
+
+    GoRoute(
+      path: Routes.editRentdetails,
+
+      name: AppRouteConst.editRentdetails,
+      pageBuilder: (context, state) => NoTransitionPage(child: RentEditDetailsPage()),
+    ),
+     GoRoute(
+      path: Routes.addNewPayment,
+
+      name: AppRouteConst.addNewPayment,
+      pageBuilder: (context, state) => NoTransitionPage(child: AddNewPayment()),
     ),
   ],
 );
