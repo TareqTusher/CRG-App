@@ -74,6 +74,12 @@ static const rentList = "Rent List";
 static const rentDetails = "Rent Details";
 static const saveChange = "Save Chnage";
 static const addNewPayment = "Add New Payment";
+static const notificationManage = "Notification Manage";
+static const notificationInfo = "Notification Info";
+static const writeEmail = "Write Email";
+static const share = "Share";
+static const confirmation = "Confirmation";
+static const deleteConfirmationText = "Would you like to delete this notification?";
 
 
 }

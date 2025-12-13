@@ -12,7 +12,6 @@ class CustomAppBar extends StatelessWidget {
     this.action,
     this.onBack,
     this.isCenterTitle,
-
     this.leadingWidget,
     this.iconData,
     this.backgroundColor = AppColors.grey2Color,
@@ -31,6 +30,7 @@ class CustomAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
+      
       centerTitle: isCenterTitle ?? true,
       automaticallyImplyLeading: true,
       elevation: 0,

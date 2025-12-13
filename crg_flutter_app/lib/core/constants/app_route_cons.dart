@@ -25,6 +25,8 @@ class AppRouteConst {
   static const String rentDetails = "rentDetailsManage";
   static const String rentEdiDetails = "rentEditDetails";
   static const String rentAddNewPayment = "rentAddNewPayment";
+  static const String notificationManage = "notificationManage";
+  static const String notificationDetails = "notificationDetails";
 }
 
 class Routes {
@@ -50,6 +52,9 @@ class Routes {
   static const String rentMangeList = "/rentManageList";
   static const String rentMangeDetails = "/rentManageDetails";
   static const String rentDetails = "/rentDetailsManage";
-   static const String rentEdiDetails = "/rentEditDetails";
+  static const String rentEdiDetails = "/rentEditDetails";
   static const String rentAddNewPayment = "/rentAddNewPayment";
+  static const String notificationManage = "/notificationManage";
+
+  static const String notificationDetails = "/notificationDetails";
 }

@@ -46,7 +46,7 @@ class CustomBottomNavBar extends StatelessWidget {
                   } else if (index == 2) {
                     router.go(Routes.applicationManage);
                   } else if (index == 3) {
-                    router.go("/homePage");
+                    router.go(Routes.notificationManage);
                   } else {
                     router.go("/homePage");
                   }
