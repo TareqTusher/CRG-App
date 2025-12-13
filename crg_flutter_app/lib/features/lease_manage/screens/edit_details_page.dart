@@ -19,54 +19,43 @@ class RentEditDetailsPage extends StatelessWidget {
     return SafeArea(
       top: false,
       child: Scaffold(
-
-        appBar: PreferredSize(preferredSize: Size.fromHeight(Constants.appBarSize), child: CustomAppBar(onBack: (){},
-        leftBackButton: () => router.push(Routes.rentDetailst),
-        title: Strings.addLeasedAgreement,
-        )),
+        appBar: PreferredSize(
+          preferredSize: Size.fromHeight(Constants.appBarSize),
+          child: CustomAppBar(onBack: () {}, leftBackButton: () => router.push(Routes.rentDetailst), title: Strings.addLeasedAgreement),
+        ),
         body: SingleChildScrollView(
           child: Padding(
             padding: const EdgeInsets.all(20.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
-                TextFieldTitle(text: "User",required: "*",),
+                TextFieldTitle(text: "User", required: "*"),
                 Constants.h8sizedBox,
-                InputContainer(
-                  height: 56,
-                  labelText: "Select Property",icons: CRGIcon1.expandLess,),
-                  Constants.h16sizedBox,
-                   TextFieldTitle(text: "Payment For",required: "*",),
+                InputContainer(height: 56, labelText: "Select Property", icons: CRGIcon1.expandLess),
+                Constants.h16sizedBox,
+                TextFieldTitle(text: "Payment For", required: "*"),
                 Constants.h8sizedBox,
-                InputContainer(
-                  height: 56,
-                  labelText: "Select Property",icons: CRGIcon1.expandLess,),
-                                  Constants.h16sizedBox,
+                InputContainer(height: 56, labelText: "Select Property", icons: CRGIcon1.expandLess),
+                Constants.h16sizedBox,
 
-
-TextFiledRow(title1: "Rent From", title2: "Rent To", hintText1: "\$1000", hintText2: "\$10"),
-                                  Constants.h16sizedBox,
-                                  TextFiledRow(title1: "Rent Amount", title2: "Deposit Amount", hintText1: "\$1000", hintText2: "\$10"),
-                                  Constants.h16sizedBox,
-                                  TextFiledRow(title1: "Late Fee", title2: "Payment Deadline", hintText1: "\$1000", hintText2: "\$10"),
-                                                                    Constants.h16sizedBox,
-                                                                     TextFieldTitle(text: "Payment Note",required: "*",),
-                                                                     Constants.h8sizedBox,
-CustomTextField(hintText: Strings.writeHere,lines: 5,)
+                TextFiledRow(title1: "Rent From", title2: "Rent To", hintText1: "\$1000", hintText2: "\$10"),
+                Constants.h16sizedBox,
+                TextFiledRow(title1: "Rent Amount", title2: "Deposit Amount", hintText1: "\$1000", hintText2: "\$10"),
+                Constants.h16sizedBox,
+                TextFiledRow(title1: "Late Fee", title2: "Payment Deadline", hintText1: "\$1000", hintText2: "\$10"),
+                Constants.h16sizedBox,
+                TextFieldTitle(text: "Payment Note", required: "*"),
+                Constants.h8sizedBox,
+                CustomTextField(hintText: Strings.writeHere, lines: 5),
               ],
             ),
           ),
         ),
-        bottomNavigationBar: Padding(padding: EdgeInsets.all(20),
-        child: CustomElevatedButton(
-          
-          buttonHeight: 48,
-          buttonWidth: 120,
-          onPressed: (){},
-        
-        buttonText: Strings.saveChange,),
+        bottomNavigationBar: Padding(
+          padding: EdgeInsets.all(20),
+          child: CustomElevatedButton(buttonHeight: 48, buttonWidth: 120, onPressed: () {}, buttonText: Strings.saveChange),
         ),
-      ));
+      ),
+    );
   }
 }
