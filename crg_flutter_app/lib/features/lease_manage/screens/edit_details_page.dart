@@ -1,4 +1,6 @@
+import 'package:crg_flutter_app/core/constants/app_route_cons.dart';
 import 'package:crg_flutter_app/core/constants/constants.dart';
+import 'package:crg_flutter_app/core/constants/router.dart';
 import 'package:crg_flutter_app/core/constants/strings.dart';
 import 'package:crg_flutter_app/core/icon/crg_icon1.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_app_bar.dart';
@@ -19,7 +21,7 @@ class RentEditDetailsPage extends StatelessWidget {
       child: Scaffold(
 
         appBar: PreferredSize(preferredSize: Size.fromHeight(Constants.appBarSize), child: CustomAppBar(onBack: (){},
-        
+        leftBackButton: () => router.push(Routes.rentDetailst),
         title: Strings.addLeasedAgreement,
         )),
         body: SingleChildScrollView(

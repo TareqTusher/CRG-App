@@ -4,11 +4,9 @@ import 'package:crg_flutter_app/core/constants/router.dart';
 import 'package:crg_flutter_app/core/constants/strings.dart';
 import 'package:crg_flutter_app/core/icon/crg_icon1.dart';
 import 'package:crg_flutter_app/core/theme/colors.dart';
-import 'package:crg_flutter_app/core/theme/styles.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_app_bar.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_container.dart';
-import 'package:crg_flutter_app/core/widgets/utils/custom_elevated_button.dart';
-import 'package:crg_flutter_app/core/widgets/utils/show_dialog.dart';
+
 import 'package:crg_flutter_app/features/lease_manage/widgets/payment_note_section.dart';
 import 'package:crg_flutter_app/features/lease_manage/widgets/rent_details_information_section.dart';
 import 'package:flutter/material.dart';
@@ -26,14 +24,16 @@ class RentDetailsPage extends StatelessWidget {
           preferredSize: Size.fromHeight(Constants.appBarSize),
           child: CustomAppBar(
             onBack: () {},
-            leftBackButton: () => router.push(Routes.applicationManage),
+            leftBackButton: () => router.push(Routes.rentList),
             title: Strings.rentDetails,
             action: [
-                     Padding(
-                       padding: const EdgeInsets.only(right:  8.0),
-                       child: IconButton(onPressed: ()=>router.push(Routes.editRentdetails) ,  icon: Icon(CRGIcon1.edit, color: AppColors.grey1Color),),
-                     )                                    
-
+              Padding(
+                padding: const EdgeInsets.only(right: 8.0),
+                child: IconButton(
+                  onPressed: () => router.push(Routes.editRentdetails),
+                  icon: Icon(CRGIcon1.edit, color: AppColors.grey1Color),
+                ),
+              ),
             ],
           ),
         ),
@@ -45,16 +45,14 @@ class RentDetailsPage extends StatelessWidget {
               children: [
                 CustomContainer(title: "Shohag Noor", images: "assets/images/house2.jpg", onTap: () => router.push(Routes.applicationPersonalInfo)),
 
-                
-               
                 Constants.h12sizedBox,
-RentDetailsInformatinSection(),  
-Constants.h16sizedBox ,
-PaymentNoteSection(),           ],
+                RentDetailsInformatinSection(),
+                Constants.h16sizedBox,
+                PaymentNoteSection(),
+              ],
             ),
           ),
         ),
-        
       ),
     );
   }

@@ -14,8 +14,8 @@ class LeasedPropertyPage extends ConsumerWidget {
   const LeasedPropertyPage({super.key});
 
   @override
-  Widget build(BuildContext context,WidgetRef ref) {
-    final leasedPropertyState=ref.watch(leaseManageProvider);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final leasedPropertyState = ref.watch(leaseManageProvider);
     return SafeArea(
       child: Scaffold(
         appBar: PreferredSize(
@@ -26,22 +26,20 @@ class LeasedPropertyPage extends ConsumerWidget {
             action: [
               IconButton(
                 onPressed: () {
-
                   router.push(Routes.addLeaseProperty);
                 },
                 icon: Icon(CRGIcon1.add, size: 20, color: AppColors.grey1Color),
               ),
             ],
           ),
-          
         ),
-        body:ListView.separated(
+        body: ListView.separated(
           itemCount: leasedPropertyState.leasedPropertyModel?.length ?? 0,
           padding: EdgeInsets.all(16),
           itemBuilder: (context, index) {
             final leased = leasedPropertyState.leasedPropertyModel?[index];
             return CustomContainer(
-              onTap: () => router.push(Routes.leasedDetails),
+              onTap: () => router.push(Routes.addLeaseProperty),
               title: leased!.propertyName.toString(),
               subTitle: leased.tenantName.toString(),
               //status: leased.status,
