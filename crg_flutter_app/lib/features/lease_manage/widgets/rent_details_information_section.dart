@@ -1,5 +1,4 @@
 import 'package:crg_flutter_app/core/constants/constants.dart';
-import 'package:crg_flutter_app/core/constants/strings.dart';
 import 'package:crg_flutter_app/core/widgets/utils/common_row_info.dart';
 import 'package:crg_flutter_app/features/property_manage/providers/leased_manage/leased_manage_notifier.dart';
 import 'package:flutter/material.dart';
