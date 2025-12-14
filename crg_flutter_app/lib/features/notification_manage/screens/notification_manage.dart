@@ -58,7 +58,7 @@ class NotificationManagePage extends StatelessWidget {
             child: TabBarView(
               children: [
                 ToMeListSection(),
-                SingleChildScrollView(child: Column(children: [Text("Tab bar view 2")])),
+                ToMeListSection(),
               ],
             ),
           ),
