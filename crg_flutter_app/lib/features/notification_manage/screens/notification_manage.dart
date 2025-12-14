@@ -1,4 +1,6 @@
+import 'package:crg_flutter_app/core/constants/app_route_cons.dart';
 import 'package:crg_flutter_app/core/constants/bottom_nav_bar.dart';
+import 'package:crg_flutter_app/core/constants/router.dart';
 import 'package:crg_flutter_app/core/constants/strings.dart';
 import 'package:crg_flutter_app/core/icon/crg_icon1.dart';
 import 'package:crg_flutter_app/core/theme/colors.dart';
@@ -34,7 +36,7 @@ class NotificationManagePage extends StatelessWidget {
                   Padding(
                     padding: const EdgeInsets.only(top: 8.0),
                     child: IconButton(
-                      onPressed: () {},
+                      onPressed: () => router.push(Routes.createNewNotificationDetails),
                       icon: Icon(CRGIcon1.add, size: 20, color: AppColors.mainBlackColor),
                     ),
                   ),
@@ -55,12 +57,7 @@ class NotificationManagePage extends StatelessWidget {
           ),
           body: Padding(
             padding: const EdgeInsets.all(20.0),
-            child: TabBarView(
-              children: [
-                ToMeListSection(),
-                ToMeListSection(),
-              ],
-            ),
+            child: TabBarView(children: [ToMeListSection(), ToMeListSection()]),
           ),
         ),
       ),

@@ -57,7 +57,11 @@ class NotificationDetailsPage extends StatelessWidget {
             padding: const EdgeInsets.all(16.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [NotificationInfoSection(), Constants.h16sizedBox, TitleDescriptionSection()],
+              children: [
+                
+                NotificationInfoSection(), 
+                
+                Constants.h16sizedBox, TitleDescriptionSection()],
             ),
           ),
         ),

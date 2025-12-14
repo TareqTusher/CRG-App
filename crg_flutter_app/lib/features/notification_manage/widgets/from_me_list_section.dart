@@ -1,4 +1,3 @@
-
 import 'package:crg_flutter_app/core/constants/app_route_cons.dart';
 import 'package:crg_flutter_app/core/constants/router.dart';
 import 'package:crg_flutter_app/core/widgets/utils/custom_container.dart';
@@ -17,7 +16,12 @@ class ToMeListSection extends ConsumerWidget {
       itemBuilder: (context, index) {
         final fromMeData = notificationManageState.fromMeDetailsModel?[index];
 
-        return CustomContainer(title: fromMeData?.propertyName ?? toString(), subTitle: fromMeData?.propertyName ?? "", images: "assets/images/house2.jpg", onTap: ()=>router.push(Routes.notificationDetails));
+        return CustomContainer(
+          title: fromMeData?.propertyName ?? toString(),
+          subTitle: fromMeData?.propertyName ?? "",
+          images: "assets/images/house2.jpg",
+          onTap: () => router.push(Routes.fromMeNotificationDetails),
+        );
       },
       separatorBuilder: (context, index) {
         return SizedBox(height: 12);
