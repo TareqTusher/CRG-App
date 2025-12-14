@@ -11,8 +11,10 @@ import 'package:crg_flutter_app/features/lease_manage/screens/leased-details.dar
 import 'package:crg_flutter_app/features/lease_manage/screens/leased_property.dart';
 import 'package:crg_flutter_app/features/lease_manage/screens/rent_details.dart';
 import 'package:crg_flutter_app/features/lease_manage/screens/rent_list.dart';
+import 'package:crg_flutter_app/features/notification_manage/screens/create_new_notification.dart';
 import 'package:crg_flutter_app/features/notification_manage/screens/notification_details.dart';
 import 'package:crg_flutter_app/features/notification_manage/screens/notification_manage.dart';
+import 'package:crg_flutter_app/features/notification_manage/widgets/from_me_notification_details.dart';
 import 'package:crg_flutter_app/features/property_manage/widgets/add_property_widget.dart';
 import 'package:crg_flutter_app/features/property_manage/screens/edit_details_page.dart';
 import 'package:crg_flutter_app/features/property_manage/screens/property_details_page.dart';
@@ -199,6 +201,18 @@ GoRouter router = GoRouter(
 
       name: AppRouteConst.notificationDetails,
       pageBuilder: (context, state) => NoTransitionPage(child: NotificationDetailsPage()),
+    ),
+    GoRoute(
+      path: Routes.fromMeNotificationDetails,
+
+      name: AppRouteConst.fromMeNotificationDetails,
+      pageBuilder: (context, state) => NoTransitionPage(child: FromMeNotificationDetailsPage()),
+    ),
+       GoRoute(
+      path: Routes.createNewNotificationDetails,
+
+      name: AppRouteConst.createNewNotificationDetails,
+      pageBuilder: (context, state) => NoTransitionPage(child: CreateNewNotificationPage()),
     ),
   ],
 );

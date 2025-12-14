@@ -1,3 +1,5 @@
+import 'package:crg_flutter_app/features/notification_manage/screens/create_new_notification.dart';
+
 class Strings {
   static const appName = "CRG";
   static const logIn = "Login";
@@ -80,6 +82,11 @@ static const writeEmail = "Write Email";
 static const share = "Share";
 static const confirmation = "Confirmation";
 static const deleteConfirmationText = "Would you like to delete this notification?";
+static const createNewNotificationPage = "Create New Notification";
+static const leasedUser = "Leased User";
+static const selectUser = "Select User";
+static const writeTitle = "Write Title";
+
 
 
 }
