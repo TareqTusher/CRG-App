@@ -1,4 +1,5 @@
 import 'package:crg_flutter_app/features/notification_manage/widgets/from_me_mock_data.dart';
+import 'package:crg_flutter_app/features/notification_manage/widgets/notification_details_mock_data.dart';
 import 'package:crg_flutter_app/features/notification_manage/widgets/notification_manage_mock_data.dart';
 import 'package:crg_flutter_app/features/property_manage/providers/notification_manage/notofication_manage.state.dart';
 
@@ -17,14 +18,14 @@ class PropertyNotifier extends StateNotifier<NotificationManageState> {
   }
 
   Future<void> fetchNotificationDetailsData() async {
-    final data = await NotificationManageData().fetchMockUser();
-    state = state.copyWith(notificationModel: data);
+    final data = await NotificationDetailsData().fetchMockUser();
+    state = state.copyWith(notificationDetailsModel: data);
   }
+
   Future<void> fetchFromMeDetailsData() async {
     final data = await FromMeData().fetchMockUser();
-   
-      state = state.copyWith(fromMeDetailsModel:data);
-    
+
+    state = state.copyWith(fromMeDetailsModel: data);
   }
 }
 
